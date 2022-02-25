@@ -1,0 +1,26 @@
+import request from '@/utils/request'
+// 地产信息接口
+// 查询地产信息列表
+export function fetchBuildingList(data) {
+  return request({
+    url: '/estateManage/getBusinessRealEstateList',
+    method: 'post',
+    data,
+  })
+}
+// 查询单个地产信息
+export function fetchSingleBuilding(floorId) {
+  return request({
+    url: '/estateManage/getBusinessRealEstateInfo',
+    method: 'get',
+    params: { floorId },
+  })
+}
+// 新增地产信息
+export function createBuilding(businessRealEstateVO) {
+  return request({
+    url: '/estateManage/createBusinessRealEstateInfo',
+    method: 'post',
+    data: businessRealEstateVO,
+  })
+}
