@@ -12,7 +12,7 @@
         <el-button type="primary" @click="testMessage">baseMessage</el-button>
         <el-button type="primary" @click="testALert">baseAlert</el-button>
         <el-button type="primary" @click="testConfirm">baseConfirm</el-button> -->
-        <el-button type="primary" @click="testNotify">baseNotify</el-button>
+        <el-button type="primary" @click="testNotify">通知</el-button>
       </vab-query-form-left-panel>
       <vab-query-form-right-panel>
         <el-form
@@ -257,6 +257,7 @@
           const { data, totalSize } = body
           this.total = totalSize
           this.list = data
+          this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
           console.log(data)
         }
         // this.list.floorId = data.floorId
@@ -272,7 +273,7 @@
         this.listLoading = false
       },
       testNotify() {
-        this.$baseNotify('测试消息提示', 'test', 'success', 'bottom-right')
+        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
       },
     },
   }

@@ -13,7 +13,7 @@ export function fetchHouseList(pageQueryVO) {
   return request({
     url: '/estateManage/getEstateInfoList',
     method: 'post',
-    params: pageQueryVO,
+    data: pageQueryVO,
   })
 }
 // 创建地产信息
@@ -37,6 +37,6 @@ export function reviewRealEstate(realEstateVO) {
   return request({
     url: '/estateManage/reviewRealEstate',
     method: 'post',
-    realEstateVO,
+    data: realEstateVO,
   })
 }

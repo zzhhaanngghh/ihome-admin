@@ -46,7 +46,7 @@ router.beforeResolve(async (to, from, next) => {
             permissions = ['admin']
           } else {
             // permissions = await store.dispatch('user/getUserInfo')
-            await store.dispatch('user/getUserInfo')
+            // await store.dispatch('user/getUserInfo')
             await store.dispatch('user/setPermissions', ['admin'])
             permissions = ['admin']
           }

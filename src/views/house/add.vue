@@ -13,7 +13,7 @@
         <el-col :span="12">
           <el-form-item label="地产名称" prop="building">
             <el-input
-              v-model="houseInfoFormData.building"
+              v-model="houseInfoFormData.estateName"
               placeholder="请输入地产名称"
               clearable
               :style="{ width: '100%' }"
@@ -181,6 +181,11 @@
       createHouse() {
         this.$refs['houseInfoForm'].validate((valid) => {
           if (valid) {
+            this.houseInfoFormData.unit = Number(this.houseInfoFormData.unit)
+            this.houseInfoFormData.num = Number(this.houseInfoFormData.num)
+            this.houseInfoFormData.building = Number(
+              this.houseInfoFormData.building
+            )
             createHouseInfo(this.houseInfoFormData).then(() => {
               this.$notify({
                 title: 'Success',

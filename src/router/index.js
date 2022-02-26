@@ -191,6 +191,7 @@ export const asyncRoutes = [
     component: Layout,
     redirect: 'noRedirect',
     name: 'Vab',
+    hidden: true,
     alwaysShow: true,
     meta: { title: '组件', icon: 'box-open' },
     children: [
@@ -392,6 +393,7 @@ export const asyncRoutes = [
     path: '/personnelManagement',
     component: Layout,
     redirect: 'noRedirect',
+    hidden: true,
     name: 'PersonnelManagement',
     meta: { title: '配置', icon: 'users-cog', permissions: ['admin'] },
     children: [
