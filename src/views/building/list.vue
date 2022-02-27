@@ -22,7 +22,7 @@
           @submit.native.prevent
         >
           <el-form-item>
-            <el-input v-model="queryForm.title" placeholder="标题" />
+            <el-input v-model="queryBean.floorName" placeholder="楼盘名称" />
           </el-form-item>
           <el-form-item>
             <el-button
@@ -185,8 +185,9 @@
         queryForm: {
           pageNum: 1,
           pageSize: 20,
+          queryBean: {},
         },
-        queryBean: {},
+        queryBean: { floorName: '' },
       }
     },
     computed: {
@@ -246,11 +247,16 @@
       },
       handleQuery() {
         this.queryForm.pageNum = 1
+        if (this.queryBean.floorName == '') {
+          this.queryForm.queryBean = {}
+        } else {
+          this.queryForm.queryBean = this.queryBean
+        }
         this.fetchData()
       },
       async fetchData() {
         this.listLoading = true
-        this.queryForm.queryBean = this.queryBean
+        // const
         const { data } = await fetchBuildingList(this.queryForm)
         const { body, message } = data
         if (message == '成功') {

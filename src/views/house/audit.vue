@@ -9,7 +9,7 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryForm.title" placeholder="标题" />
+          <el-input v-model="queryBean.title" placeholder="提交人" />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -33,19 +33,13 @@
     >
       <el-table-column
         show-overflow-tooltip
-        prop="estateId"
-        label="房源ID"
-        width="100"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        prop="projectName"
+        prop="realEstate.projectName"
         label="项目名称"
         width="100"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        prop="estateName"
+        prop="realEstate.estateName"
         label="地产名称"
         width="100"
       ></el-table-column>
@@ -53,11 +47,11 @@
       <el-table-column
         show-overflow-tooltip
         label="房屋类型"
-        prop="estateType"
+        prop="realEstate.estateType"
         width="120"
       ></el-table-column>
 
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="楼栋"
         prop="building"
@@ -75,11 +69,29 @@
         label="房间号"
         prop="num"
         width="80"
+      ></el-table-column> -->
+      <el-table-column
+        show-overflow-tooltip
+        prop="realEstate.address"
+        label="地址"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        prop="address"
-        label="地址"
+        prop="realEstateReview.isPass"
+        label="审核状态"
+        width="80"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        prop="realEstateReview.reviewTime"
+        label="审核时间"
+        width="100"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        width="80"
+        prop="userInfo.userName"
+        label="提交人"
       ></el-table-column>
     </el-table>
     <el-pagination
@@ -94,7 +106,8 @@
   </div>
 </template>
 <script>
-  import { fetchHouseList } from '@/api/house'
+  import { getPreviewList } from '@/api/house'
+  import { isBlank } from '@/utils/validate'
   import store from '@/store'
   export default {
     name: 'Audit',
@@ -121,12 +134,10 @@
         queryForm: {
           pageNum: 1,
           pageSize: 10,
+          queryBean: '',
         },
         queryBean: {
-          userId: '',
-          phone: '',
-          headerUrl: '',
-          userName: '',
+          // userId: '',
         },
         show: true,
         house: {},
@@ -208,10 +219,18 @@
         this.listLoading = true
         this.queryForm.queryBean = {}
         console.log(this.queryForm)
-        const { data } = await fetchHouseList(this.queryForm)
+        const { data } = await getPreviewList(this.queryForm)
         const { body, totalSize } = data
-        console.log(body.data)
-        this.list = body.data
+
+        const temp = body.data
+        console.log(temp)
+        // for (let i = 0; i < temp.length; i++) {
+        //   if (temp[i].realEstateReview.isPass.isBlank()) {
+        //     temp[i].realEstateReview.isPass = '待审核'
+        //   }
+        // }
+
+        this.list = temp
         // data.forEach((item, index) => {})
         this.total = totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')

@@ -17,10 +17,10 @@ export function fetchSingleBuilding(floorId) {
   })
 }
 // 新增地产信息
-export function createBuilding(businessRealEstateVO) {
+export function createBuilding(data) {
   return request({
     url: '/estateManage/createBusinessRealEstateInfo',
     method: 'post',
-    data: businessRealEstateVO,
+    data,
   })
 }

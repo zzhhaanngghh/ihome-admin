@@ -8,8 +8,11 @@
         :inline="true"
         @submit.native.prevent
       >
+        <!-- <el-form-item>
+          <el-input v-model="queryBean.building" placeholder="楼栋号" />
+        </el-form-item> -->
         <el-form-item>
-          <el-input v-model="queryForm.title" placeholder="标题" />
+          <el-input v-model="queryBean.estateName" placeholder="房源名称" />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -121,13 +124,9 @@
         queryForm: {
           pageNum: 1,
           pageSize: 10,
+          queryBean: {},
         },
-        queryBean: {
-          userId: '',
-          phone: '',
-          headerUrl: '',
-          userName: '',
-        },
+        queryBean: { estateName: '' },
         show: true,
         house: {},
       }
@@ -201,12 +200,16 @@
         this.fetchData()
       },
       handleQuery() {
+        if (this.queryBean.estateName == '') {
+          this.queryForm.queryBean = {}
+        } else {
+          this.queryForm.queryBean = this.queryBean
+        }
         this.queryForm.pageNum = 1
         this.fetchData()
       },
       async fetchData() {
         this.listLoading = true
-        this.queryForm.queryBean = {}
         console.log(this.queryForm)
         const { data } = await fetchHouseList(this.queryForm)
         const { body, totalSize } = data

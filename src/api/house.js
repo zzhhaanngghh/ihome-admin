@@ -25,11 +25,11 @@ export function createHouseInfo(realEstateVO) {
   })
 }
 // 获取房产审核列表
-export function getPreviewList(estateReviewQueryVO) {
+export function getPreviewList(data) {
   return request({
     url: '/estateManage/getPreviewList',
     method: 'post',
-    estateReviewQueryVO,
+    data,
   })
 }
 // 审核房产信息

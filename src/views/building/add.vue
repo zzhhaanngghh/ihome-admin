@@ -313,14 +313,14 @@
             schoolAround: '',
           },
           sellInfo: {
-            developerId: '',
+            developerId: 0,
             developerName: '',
-            floorSpace: '',
-            greeningRate: '',
+            floorSpace: 0,
+            greeningRate: 0,
             constructionArea: '',
-            houseHoldsNum: '',
+            houseHoldsNum: 0,
             property: '',
-            volume: '',
+            volume: 0,
           },
         },
         buildingInfoFormRules: {
@@ -532,18 +532,21 @@
               this.buildingInfoFormData.developerId
             this.formatFormData.sellInfo.developerName =
               this.buildingInfoFormData.developerName
-            this.formatFormData.sellInfo.floorSpace =
-              this.buildingInfoFormData.floorSpace
-            this.formatFormData.sellInfo.greeningRate =
-              this.buildingInfoFormData.greeningRate
-            this.formatFormData.sellInfo.constructionArea =
+            this.formatFormData.sellInfo.floorSpace = Number()
+            this.buildingInfoFormData.floorSpace
+            this.formatFormData.sellInfo.greeningRate = Number()
+            this.buildingInfoFormData.greeningRate
+            this.formatFormData.sellInfo.constructionArea = Number(
               this.buildingInfoFormData.constructionArea
-            this.formatFormData.sellInfo.houseHoldsNum =
+            )
+            this.formatFormData.sellInfo.houseHoldsNum = Number(
               this.buildingInfoFormData.houseHoldsNum
+            )
             this.formatFormData.sellInfo.property =
               this.buildingInfoFormData.property
-            this.formatFormData.sellInfo.volume =
+            this.formatFormData.sellInfo.volume = Number(
               this.buildingInfoFormData.volume
+            )
 
             createBuilding(this.formatFormData).then(() => {
               this.$notify({

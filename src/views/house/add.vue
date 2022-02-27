@@ -106,14 +106,14 @@
     data() {
       return {
         houseInfoFormData: {
-          building: '',
+          building: 0,
           projectName: '',
           address: '',
-          building: '',
+          estateName: '',
           estateId: '',
           estateType: '',
-          num: '',
-          unit: '',
+          num: 0,
+          unit: 0,
         },
         houseInfoFormRules: {
           building: [
