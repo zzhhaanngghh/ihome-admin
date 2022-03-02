@@ -1,5 +1,5 @@
 /**
- * @author chuzhixin 1204505056@qq.com （不想保留author可删除）
+
  * @description router全局配置，如有必要可分文件抽离，其中asyncRoutes只有在intelligence模式下才会用到，vip文档中已提供路由的基础图标与小清新图标的配置方案，请仔细阅读
  */
 
@@ -65,7 +65,7 @@ export const asyncRoutes = [
     children: [
       {
         path: 'list',
-        name: 'UsersManagement',
+        name: 'UsersList',
         component: () => import('@/views/users/list'),
         meta: {
           title: '用户列表',
@@ -75,11 +75,21 @@ export const asyncRoutes = [
       },
       {
         path: 'suggest',
-        name: 'UsersManagement',
+        name: 'UsersSuggest',
         component: () => import('@/views/users/suggest'),
         meta: {
           title: '用户建议',
           icon: 'hands-helping',
+          permissions: ['admin'],
+        },
+      },
+      {
+        path: 'resident',
+        name: 'UsersResident',
+        component: () => import('@/views/users/resident'),
+        meta: {
+          title: '驻场人员',
+          icon: 'people-carry',
           permissions: ['admin'],
         },
       },
