@@ -1,15 +1,19 @@
 <template>
   <div class="list-container">
     <el-divider>展示所有驻场人员信息</el-divider>
-    <!-- <vab-query-form>
+
+    <vab-query-form>
       <el-form
         ref="form"
-        :model="queryForm"
+        :model="queryBean"
         :inline="true"
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryForm.title" placeholder="标题" />
+          <el-input v-model="queryBean.userId" placeholder="用户ID" />
+        </el-form-item>
+        <el-form-item>
+          <el-input v-model="queryBean.userName" placeholder="用户名" />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -22,7 +26,7 @@
           </el-button>
         </el-form-item>
       </el-form>
-    </vab-query-form> -->
+    </vab-query-form>
     <el-table
       ref="tableSort"
       v-loading="listLoading"
@@ -89,12 +93,14 @@
         queryForm: {
           pageNum: 1,
           pageSize: 10,
+          queryBean: {
+            roleId: '4',
+          },
         },
         queryBean: {
           userId: '',
-          phone: '',
-          headerUrl: '',
           userName: '',
+          roleId: '4',
         },
       }
     },
@@ -105,20 +111,9 @@
     },
     created() {
       this.fetchData()
-      this.getBean()
     },
     mounted() {},
     methods: {
-      getBean() {
-        let userId = store.getters['user/userId']
-        let phone = store.getters['user/phone']
-        let headerUrl = store.getters['user/headerUrl']
-        let userName = store.getters['user/username']
-        this.queryBean.userId = userId
-        this.queryBean.phone = phone
-        this.queryBean.headerUrl = headerUrl
-        this.queryBean.userName = userName
-      },
       setSelectRows(val) {
         this.selectRows = val
       },
@@ -159,11 +154,15 @@
       },
       handleQuery() {
         this.queryForm.pageNum = 1
+        if (this.queryBean.userName.trim() == '') {
+          this.queryForm.queryBean = {}
+        } else {
+          this.queryForm.queryBean = this.queryBean
+        }
         this.fetchData()
       },
       async fetchData() {
         this.listLoading = true
-        this.queryForm.queryBean = {}
         console.log(this.queryForm)
         const { data } = await getUserList(this.queryForm)
         const { body, totalSize } = data

@@ -4,12 +4,25 @@
     <vab-query-form>
       <el-form
         ref="form"
-        :model="queryForm"
+        :model="queryForm.queryBean"
         :inline="true"
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryBean.title" placeholder="提交人" />
+          <el-input
+            v-model="queryForm.queryBean.userName"
+            placeholder="提交人"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-select
+            v-model="queryForm.queryBean.isPass"
+            placeholder="审核状态"
+          >
+            <el-option label="已通过" value="1"></el-option>
+            <el-option label="未通过" value="2"></el-option>
+            <el-option label="待审核" value="0"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button
@@ -50,26 +63,6 @@
         prop="realEstate.estateType"
         width="120"
       ></el-table-column>
-
-      <!-- <el-table-column
-        show-overflow-tooltip
-        label="楼栋"
-        prop="building"
-        width="80"
-      ></el-table-column>
-
-      <el-table-column
-        show-overflow-tooltip
-        label="单元"
-        prop="unit"
-        width="80"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="房间号"
-        prop="num"
-        width="80"
-      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         prop="realEstate.address"
@@ -80,7 +73,13 @@
         prop="realEstateReview.isPass"
         label="审核状态"
         width="80"
-      ></el-table-column>
+      >
+        <template slot-scope="{ row }">
+          <el-tag :type="row.isPass | statusFilter">
+            {{ row.isPass }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
         prop="realEstateReview.reviewTime"
@@ -114,9 +113,9 @@
     filters: {
       statusFilter(status) {
         const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
+          1: 'success',
+          0: 'info',
+          2: 'error',
         }
         return statusMap[status]
       },
@@ -134,10 +133,7 @@
         queryForm: {
           pageNum: 1,
           pageSize: 10,
-          queryBean: '',
-        },
-        queryBean: {
-          // userId: '',
+          queryBean: {},
         },
         show: true,
         house: {},
@@ -159,7 +155,7 @@
     },
     created() {
       this.fetchData()
-      this.getBean()
+      // this.getBean()
     },
     mounted() {},
     methods: {

@@ -1,15 +1,31 @@
 <template>
   <div class="list-container">
-    <el-divider>展示所有用户信息，可根据手机号操作查询</el-divider>
+    <!-- <el-divider>展示所有用户信息，可根据手机号操作查询</el-divider> -->
     <vab-query-form>
       <el-form
         ref="form"
-        :model="queryForm"
+        :model="queryForm.queryBean"
         :inline="true"
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryForm.title" placeholder="标题" />
+          <el-input v-model="queryForm.queryBean.userId" placeholder="用户ID" />
+        </el-form-item>
+        <el-form-item>
+          <el-input
+            v-model="queryForm.queryBean.userName"
+            placeholder="用户名"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-select
+            v-model="queryForm.queryBean.roleId"
+            placeholder="用户类型"
+          >
+            <el-option label="游客" value="1"></el-option>
+            <el-option label="开发商" value="3"></el-option>
+            <el-option label="驻场人员" value="4"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button
@@ -47,6 +63,11 @@
         show-overflow-tooltip
         label="用户ID"
         prop="userId"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="用户类型"
+        prop="roleId"
       ></el-table-column>
     </el-table>
     <el-pagination
@@ -89,13 +110,15 @@
         queryForm: {
           pageNum: 1,
           pageSize: 10,
+          queryBean: {},
         },
-        queryBean: {
-          userId: '',
-          phone: '',
-          headerUrl: '',
-          userName: '',
-        },
+        // queryBean: {
+        //   userId: '',
+        //   // phone: '',
+        //   // headerUrl: '',
+        //   userName: '',
+        //   roleId: '',
+        // },
       }
     },
     computed: {
@@ -105,19 +128,21 @@
     },
     created() {
       this.fetchData()
-      this.getBean()
+      // this.getBean()
     },
     mounted() {},
     methods: {
+      //获取管理员的状态
       getBean() {
-        let userId = store.getters['user/userId']
-        let phone = store.getters['user/phone']
-        let headerUrl = store.getters['user/headerUrl']
+        // let userId = store.getters['user/userId']
+        // let phone = store.getters['user/phone']
+        // let headerUrl = store.getters['user/headerUrl']
         let userName = store.getters['user/username']
-        this.queryBean.userId = userId
-        this.queryBean.phone = phone
-        this.queryBean.headerUrl = headerUrl
+        // this.queryBean.userId = userId
+        // this.queryBean.phone = phone
+        // this.queryBean.headerUrl = headerUrl
         this.queryBean.userName = userName
+        // this.queryBean.roleId = '1'
       },
       setSelectRows(val) {
         this.selectRows = val
@@ -159,12 +184,21 @@
       },
       handleQuery() {
         this.queryForm.pageNum = 1
+        // if (this.queryForm.userName. != '') {
+        //   this.queryForm.queryBean.userName = this.queryForm.userName
+        // }
+        // if (this.queryForm.userId != '') {
+        //   this.queryForm.queryBean.userId = this.queryForm.userId
+        // }
+        // if (this.queryForm.roleId != '') {
+        //   this.queryForm.queryBean.roleId = this.queryForm.roleId
+        // }
+        console.log(this.queryForm)
         this.fetchData()
       },
       async fetchData() {
         this.listLoading = true
-        this.queryForm.queryBean = {}
-        console.log(this.queryForm)
+        // console.log(this.queryForm)
         const { data } = await getUserList(this.queryForm)
         const { body, totalSize } = data
         console.log(body.data)

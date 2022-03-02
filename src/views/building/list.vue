@@ -2,40 +2,28 @@
   <div class="list-container">
     <el-divider>展示所有已添加好的楼盘信息，可操作查询</el-divider>
     <vab-query-form>
-      <vab-query-form-left-panel>
-        <!-- <el-button icon="el-icon-plus" type="primary" @click="handleAdd">
-          添加
-        </el-button>
-        <el-button icon="el-icon-delete" type="danger" @click="handleDelete">
-          删除
-        </el-button>
-        <el-button type="primary" @click="testMessage">baseMessage</el-button>
-        <el-button type="primary" @click="testALert">baseAlert</el-button>
-        <el-button type="primary" @click="testConfirm">baseConfirm</el-button> -->
-        <el-button type="primary" @click="testNotify">通知</el-button>
-      </vab-query-form-left-panel>
-      <vab-query-form-right-panel>
-        <el-form
-          ref="form"
-          :model="queryForm"
-          :inline="true"
-          @submit.native.prevent
-        >
-          <el-form-item>
-            <el-input v-model="queryBean.floorName" placeholder="楼盘名称" />
-          </el-form-item>
-          <el-form-item>
-            <el-button
-              icon="el-icon-search"
-              type="primary"
-              native-type="submit"
-              @click="handleQuery"
-            >
-              查询
-            </el-button>
-          </el-form-item>
-        </el-form>
-      </vab-query-form-right-panel>
+      <!-- <vab-query-form-right-panel> -->
+      <el-form
+        ref="form"
+        :model="queryForm"
+        :inline="true"
+        @submit.native.prevent
+      >
+        <el-form-item>
+          <el-input v-model="queryBean.floorName" placeholder="楼盘名称" />
+        </el-form-item>
+        <el-form-item>
+          <el-button
+            icon="el-icon-search"
+            type="primary"
+            native-type="submit"
+            @click="handleQuery"
+          >
+            查询
+          </el-button>
+        </el-form-item>
+      </el-form>
+      <!-- </vab-query-form-right-panel> -->
     </vab-query-form>
     <el-table
       ref="tableSort"

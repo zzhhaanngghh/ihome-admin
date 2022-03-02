@@ -48,7 +48,7 @@ module.exports = {
   devServer: {
     proxy: {
       '/': {
-        target: 'http://note.zjut.club',
+        target: 'https://note.zjut.club',
         ws: true,
         changeOrigin: true,
       },
