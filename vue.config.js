@@ -46,11 +46,8 @@ module.exports = {
 
   transpileDependencies,
   devServer: {
-    // devMiddleware: {
-    //   index: false, // specify to enable root proxying
-    // },
     proxy: {
-      '/*': {
+      '/': {
         target: 'http://note.zjut.club',
         ws: true,
         changeOrigin: true,
