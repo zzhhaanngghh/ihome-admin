@@ -4,15 +4,27 @@
     <vab-query-form>
       <el-form
         ref="form"
-        :model="queryForm"
+        :model="queryForm.queryBean"
         :inline="true"
         @submit.native.prevent
       >
-        <!-- <el-form-item>
-          <el-input v-model="queryBean.building" placeholder="楼栋号" />
-        </el-form-item> -->
         <el-form-item>
-          <el-input v-model="queryBean.estateName" placeholder="房源名称" />
+          <el-input
+            v-model="queryForm.queryBean.estateType"
+            placeholder="房源类型"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-input
+            v-model="queryForm.queryBean.building"
+            placeholder="楼栋号"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-input
+            v-model="queryForm.queryBean.estateName"
+            placeholder="房源名称"
+          />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -126,7 +138,7 @@
           pageSize: 10,
           queryBean: {},
         },
-        queryBean: { estateName: '' },
+        // queryBean: { estateName: '' },
         show: true,
         house: {},
       }
@@ -147,20 +159,9 @@
     },
     created() {
       this.fetchData()
-      this.getBean()
     },
     mounted() {},
     methods: {
-      getBean() {
-        let userId = store.getters['user/userId']
-        let phone = store.getters['user/phone']
-        let headerUrl = store.getters['user/headerUrl']
-        let userName = store.getters['user/username']
-        this.queryBean.userId = userId
-        this.queryBean.phone = phone
-        this.queryBean.headerUrl = headerUrl
-        this.queryBean.userName = userName
-      },
       setSelectRows(val) {
         this.selectRows = val
       },
@@ -200,11 +201,6 @@
         this.fetchData()
       },
       handleQuery() {
-        if (this.queryBean.estateName == '') {
-          this.queryForm.queryBean = {}
-        } else {
-          this.queryForm.queryBean = this.queryBean
-        }
         this.queryForm.pageNum = 1
         this.fetchData()
       },

@@ -33,10 +33,10 @@ export function getPreviewList(data) {
   })
 }
 // 审核房产信息
-export function reviewRealEstate(realEstateVO) {
+export function reviewRealEstate(data) {
   return request({
     url: '/estateManage/reviewRealEstate',
     method: 'post',
-    data: realEstateVO,
+    data,
   })
 }

@@ -201,7 +201,7 @@ export const asyncRoutes = [
     component: Layout,
     redirect: 'noRedirect',
     name: 'Vab',
-    hidden: true,
+    // hidden: true,
     alwaysShow: true,
     meta: { title: '组件', icon: 'box-open' },
     children: [

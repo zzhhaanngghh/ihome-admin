@@ -10,8 +10,14 @@
       >
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.userName"
-            placeholder="提交人"
+            v-model="queryForm.queryBean.userId"
+            placeholder="提交人ID"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-input
+            v-model="queryForm.queryBean.reviewId"
+            placeholder="审核单ID"
           />
         </el-form-item>
         <el-form-item>
@@ -92,6 +98,12 @@
         prop="userInfo.userName"
         label="提交人"
       ></el-table-column>
+      <el-table-column show-overflow-tooltip label="操作" width="180px">
+        <template #default="{ row }">
+          <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+          <el-button type="text" @click="handleDelete(row)">删除</el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <el-pagination
       :background="background"
@@ -102,14 +114,19 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination>
+    <bind-edit ref="edit"></bind-edit>
   </div>
 </template>
 <script>
   import { getPreviewList } from '@/api/house'
   import { isBlank } from '@/utils/validate'
+  import BindEdit from './components/BindEdit'
   import store from '@/store'
   export default {
     name: 'Audit',
+    components: {
+      BindEdit,
+    },
     filters: {
       statusFilter(status) {
         const statusMap = {
@@ -138,15 +155,6 @@
         show: true,
         house: {},
       }
-
-      // "address": "string",
-      //   "building": 0,
-      //   "estateId": "string",
-      //   "estateName": "string",
-      //   "estateType": "string",
-      //   "num": 0,
-      //   "projectName": "string",
-      //   "unit": 0
     },
     computed: {
       height() {
@@ -155,29 +163,18 @@
     },
     created() {
       this.fetchData()
-      // this.getBean()
     },
     mounted() {},
     methods: {
-      getBean() {
-        let userId = store.getters['user/userId']
-        let phone = store.getters['user/phone']
-        let headerUrl = store.getters['user/headerUrl']
-        let userName = store.getters['user/username']
-        this.queryBean.userId = userId
-        this.queryBean.phone = phone
-        this.queryBean.headerUrl = headerUrl
-        this.queryBean.userName = userName
-      },
       setSelectRows(val) {
         this.selectRows = val
       },
       // handleAdd() {
       //   this.$refs['edit'].showEdit()
       // },
-      // handleEdit(row) {
-      //   this.$refs['edit'].showEdit(row)
-      // },
+      handleEdit(row) {
+        this.$refs['edit'].showEdit(row)
+      },
       handleDelete(row) {
         if (row.id) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
