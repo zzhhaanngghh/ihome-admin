@@ -138,9 +138,6 @@
         }
         return statusMap[status]
       },
-      // typeFilter(type) {
-      //   return calendarTypeKeyValue[type]
-      // },
     },
     data() {
       return {

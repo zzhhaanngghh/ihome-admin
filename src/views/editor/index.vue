@@ -6,8 +6,8 @@
       </el-form-item>
       <el-form-item label="所属模块" prop="module">
         <el-select v-model="form.module">
-          <el-option label="新闻动态" value="1"></el-option>
-          <el-option label="实时热点" value="2"></el-option>
+          <el-option label="资讯动态" value="1"></el-option>
+          <el-option label="隐私权限" value="2"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="内容" prop="content" class="vab-quill-content">

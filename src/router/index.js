@@ -194,6 +194,17 @@ export const asyncRoutes = [
           icon: 'shield-alt',
         },
       },
+      {
+        path: 'edit',
+        name: 'Editor',
+        component: () => import('@/views/editor/index'),
+        meta: {
+          title: '文章编写',
+          permissions: ['admin'],
+          badge: 'New',
+          icon: 'edit',
+        },
+      },
     ],
   },
   {
@@ -215,30 +226,6 @@ export const asyncRoutes = [
         },
       },
       {
-        path: 'icon',
-        component: EmptyLayout,
-        redirect: 'noRedirect',
-        name: 'Icon',
-        meta: {
-          title: '图标',
-          permissions: ['admin'],
-        },
-        children: [
-          {
-            path: 'awesomeIcon',
-            name: 'AwesomeIcon',
-            component: () => import('@/views/vab/icon/index'),
-            meta: { title: '常规图标' },
-          },
-          {
-            path: 'colorfulIcon',
-            name: 'ColorfulIcon',
-            component: () => import('@/views/vab/icon/colorfulIcon'),
-            meta: { title: '多彩图标' },
-          },
-        ],
-      },
-      {
         path: 'table',
         component: () => import('@/views/vab/table/index'),
         name: 'Table',
@@ -247,16 +234,6 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
-      {
-        path: 'map',
-        component: () => import('@/views/vab/map/index'),
-        name: 'Map',
-        meta: {
-          title: '地图',
-          permissions: ['admin'],
-        },
-      },
-
       {
         path: 'webSocket',
         name: 'WebSocket',
@@ -288,35 +265,6 @@ export const asyncRoutes = [
         meta: { title: '验证码', permissions: ['admin'] },
       },
       {
-        path: 'menu1',
-        component: () => import('@/views/vab/nested/menu1/index'),
-        name: 'Menu1',
-        alwaysShow: true,
-        meta: {
-          title: '嵌套路由 1',
-          permissions: ['admin'],
-        },
-        children: [
-          {
-            path: 'menu1-1',
-            name: 'Menu1-1',
-            alwaysShow: true,
-            meta: { title: '嵌套路由 1-1' },
-            component: () => import('@/views/vab/nested/menu1/menu1-1/index'),
-
-            children: [
-              {
-                path: 'menu1-1-1',
-                name: 'Menu1-1-1',
-                meta: { title: '嵌套路由 1-1-1' },
-                component: () =>
-                  import('@/views/vab/nested/menu1/menu1-1/menu1-1-1/index'),
-              },
-            ],
-          },
-        ],
-      },
-      {
         path: 'magnifier',
         name: 'Magnifier',
         component: () => import('@/views/vab/magnifier/index'),
@@ -339,16 +287,6 @@ export const asyncRoutes = [
         name: 'MarkdownEditor',
         component: () => import('@/views/vab/markdownEditor/index'),
         meta: { title: 'markdown编辑器', permissions: ['admin'] },
-      },
-      {
-        path: 'editor',
-        name: 'Editor',
-        component: () => import('@/views/vab/editor/index'),
-        meta: {
-          title: '富文本编辑器',
-          permissions: ['admin'],
-          badge: 'New',
-        },
       },
       {
         path: 'backToTop',
@@ -427,39 +365,6 @@ export const asyncRoutes = [
         component: () =>
           import('@/views/personnelManagement/menuManagement/index'),
         meta: { title: '菜单管理', badge: 'New' },
-      },
-    ],
-  },
-  {
-    path: '/mall',
-    component: Layout,
-    redirect: 'noRedirect',
-    hidden: true,
-    name: 'Mall',
-    meta: {
-      title: '商城',
-      icon: 'shopping-cart',
-      permissions: ['admin'],
-    },
-
-    children: [
-      {
-        path: 'pay',
-        name: 'Pay',
-        component: () => import('@/views/mall/pay/index'),
-        meta: {
-          title: '支付',
-          noKeepAlive: true,
-        },
-        children: null,
-      },
-      {
-        path: 'goodsList',
-        name: 'GoodsList',
-        component: () => import('@/views/mall/goodsList/index'),
-        meta: {
-          title: '商品列表',
-        },
       },
     ],
   },
