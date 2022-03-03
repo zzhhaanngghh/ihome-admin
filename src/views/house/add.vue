@@ -13,7 +13,7 @@
         <el-col :span="12">
           <el-form-item label="地产名称" prop="building">
             <el-input
-              v-model="houseInfoFormData.estateName"
+              v-model.trim="houseInfoFormData.estateName"
               placeholder="请输入地产名称"
               clearable
               :style="{ width: '100%' }"
@@ -23,7 +23,7 @@
         <el-col :span="12">
           <el-form-item label="项目名称" prop="projectName">
             <el-input
-              v-model="houseInfoFormData.projectName"
+              v-model.trim="houseInfoFormData.projectName"
               placeholder="请输入项目名称"
               clearable
               :style="{ width: '100%' }"
@@ -33,7 +33,7 @@
         <el-col :span="12">
           <el-form-item label="住址" prop="address">
             <el-input
-              v-model="houseInfoFormData.address"
+              v-model.trim="houseInfoFormData.address"
               placeholder="请输入住址"
               clearable
               :style="{ width: '100%' }"
@@ -43,7 +43,7 @@
         <el-col :span="12">
           <el-form-item label="楼栋" prop="building">
             <el-input
-              v-model="houseInfoFormData.building"
+              v-model.trim="houseInfoFormData.building"
               placeholder="请输入楼栋"
               clearable
               :style="{ width: '100%' }"
@@ -53,7 +53,7 @@
         <el-col :span="6">
           <el-form-item label="房产ID" prop="estateId">
             <el-input
-              v-model="houseInfoFormData.estateId"
+              v-model.trim="houseInfoFormData.estateId"
               placeholder="请输入房产ID"
               clearable
               :style="{ width: '100%' }"
@@ -63,7 +63,7 @@
         <el-col :span="6">
           <el-form-item label="房型" prop="estateType">
             <el-input
-              v-model="houseInfoFormData.estateType"
+              v-model.trim="houseInfoFormData.estateType"
               placeholder="请输入房型"
               clearable
               :style="{ width: '100%' }"
@@ -73,7 +73,7 @@
         <el-col :span="6">
           <el-form-item label="房号" prop="num">
             <el-input
-              v-model="houseInfoFormData.num"
+              v-model.trim="houseInfoFormData.num"
               placeholder="请输入房号"
               clearable
               :style="{ width: '100%' }"
@@ -83,7 +83,7 @@
         <el-col :span="6">
           <el-form-item label="单元" prop="unit">
             <el-input
-              v-model="houseInfoFormData.unit"
+              v-model.trim="houseInfoFormData.unit"
               placeholder="请输入单元"
               clearable
               :style="{ width: '100%' }"

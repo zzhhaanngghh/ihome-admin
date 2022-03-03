@@ -9,12 +9,17 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryForm.queryBean.userId" placeholder="用户ID" />
+          <el-input
+            v-model.trim="queryForm.queryBean.userId"
+            placeholder="用户ID"
+            clearable
+          />
         </el-form-item>
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.userName"
+            v-model.trim="queryForm.queryBean.userName"
             placeholder="用户名"
+            clearable
           />
         </el-form-item>
         <el-form-item>

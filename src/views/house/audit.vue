@@ -10,13 +10,13 @@
       >
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.userId"
+            v-model.trim="queryForm.queryBean.userId"
             placeholder="提交人ID"
           />
         </el-form-item>
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.reviewId"
+            v-model.trim="queryForm.queryBean.reviewId"
             placeholder="审核单ID"
           />
         </el-form-item>

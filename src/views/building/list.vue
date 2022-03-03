@@ -10,7 +10,7 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryBean.floorName" placeholder="楼盘名称" />
+          <el-input v-model.trim="queryBean.floorName" placeholder="楼盘名称" />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -93,43 +93,26 @@
         show-overflow-tooltip
         label="销售状态"
         prop="estateStatus"
-      ></el-table-column>
-      <!-- <el-table-column show-overflow-tooltip label="头像">
-        <template #default="{ row }">
-          <el-image
-            v-if="imgShow"
-            :preview-src-list="imageList"
-            :src="row.img"
-          ></el-image>
-        </template>
-      </el-table-column> -->
-      <!-- <el-table-column
-        show-overflow-tooltip
-        label="点击量"
-        prop="pageViews"
-        sortable
-      ></el-table-column>
-      <el-table-column show-overflow-tooltip label="状态">
-        <template #default="{ row }">
+      >
+        <!-- <template #default="{ row }">
           <el-tooltip
-            :content="row.status"
+            :content="row.estateStatus"
             class="item"
             effect="dark"
             placement="top-start"
           >
-            <el-tag :type="row.status | statusFilter">
-              {{ row.status }}
+            <el-tag :type="row.estateStatus | statusFilter">
+              {{ row.estateStatus }}
             </el-tag>
           </el-tooltip>
-        </template>
+        </template> -->
       </el-table-column>
-       -->
-      <!-- <el-table-column show-overflow-tooltip label="操作" width="180px">
+      <el-table-column show-overflow-tooltip label="操作" width="180px">
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button type="text" @click="handleDelete(row)">删除</el-button>
         </template>
-      </el-table-column> -->
+      </el-table-column>
     </el-table>
     <el-pagination
       :background="background"

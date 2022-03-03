@@ -5,15 +5,21 @@
     <vab-query-form>
       <el-form
         ref="form"
-        :model="queryBean"
+        :model="queryForm.queryBean"
         :inline="true"
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model="queryBean.userId" placeholder="用户ID" />
+          <el-input
+            v-model.trim="queryForm.queryBean.userId"
+            placeholder="用户ID"
+          />
         </el-form-item>
         <el-form-item>
-          <el-input v-model="queryBean.userName" placeholder="用户名" />
+          <el-input
+            v-model.trim="queryForm.queryBean.userName"
+            placeholder="用户名"
+          />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -97,11 +103,6 @@
             roleId: '4',
           },
         },
-        queryBean: {
-          userId: '',
-          userName: '',
-          roleId: '4',
-        },
       }
     },
     computed: {
@@ -154,11 +155,6 @@
       },
       handleQuery() {
         this.queryForm.pageNum = 1
-        if (this.queryBean.userName.trim() == '') {
-          this.queryForm.queryBean = {}
-        } else {
-          this.queryForm.queryBean = this.queryBean
-        }
         this.fetchData()
       },
       async fetchData() {

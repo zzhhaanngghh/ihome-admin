@@ -13,7 +13,7 @@
         <el-col :span="6">
           <el-form-item label="开盘时间" prop="openingQuotation">
             <el-date-picker
-              v-model="buildingInfoFormData.openingQuotation"
+              v-model.trim="buildingInfoFormData.openingQuotation"
               format="yyyy-MM-dd"
               value-format="yyyy-MM-dd"
               :style="{ width: '100%' }"
@@ -25,7 +25,7 @@
         <el-col :span="6">
           <el-form-item label="装修情况" prop="renovationCondition">
             <el-input
-              v-model="buildingInfoFormData.renovationCondition"
+              v-model.trim="buildingInfoFormData.renovationCondition"
               placeholder="请输入装修情况"
               clearable
               :style="{ width: '100%' }"
@@ -35,7 +35,7 @@
         <el-col :span="12">
           <el-form-item label="地产状态" prop="estateStatus">
             <el-radio-group
-              v-model="buildingInfoFormData.estateStatus"
+              v-model.trim="buildingInfoFormData.estateStatus"
               size="medium"
             >
               <el-radio
@@ -52,7 +52,7 @@
         <el-col :span="6">
           <el-form-item label="物业类型" prop="propertyType">
             <el-input
-              v-model="buildingInfoFormData.propertyType"
+              v-model.trim="buildingInfoFormData.propertyType"
               placeholder="请输入物业类型"
               clearable
               :style="{ width: '100%' }"
@@ -62,7 +62,7 @@
         <el-col :span="6">
           <el-form-item label="建筑类别" prop="buildingCategory">
             <el-input
-              v-model="buildingInfoFormData.buildingCategory"
+              v-model.trim="buildingInfoFormData.buildingCategory"
               placeholder="请输入建筑类别"
               clearable
               :style="{ width: '100%' }"
@@ -72,7 +72,7 @@
         <el-col :span="12">
           <el-form-item label="售楼地址" prop="salesAddress">
             <el-input
-              v-model="buildingInfoFormData.salesAddress"
+              v-model.trim="buildingInfoFormData.salesAddress"
               placeholder="请输入售楼地址"
               clearable
               :style="{ width: '100%' }"
@@ -82,7 +82,7 @@
         <el-col :span="12">
           <el-form-item label="预售证" prop="preSaleCertificate">
             <el-input
-              v-model="buildingInfoFormData.preSaleCertificate"
+              v-model.trim="buildingInfoFormData.preSaleCertificate"
               placeholder="请输入预售证"
               clearable
               :style="{ width: '100%' }"
@@ -92,7 +92,7 @@
         <el-col :span="12">
           <el-form-item label="项目地址" prop="address">
             <el-input
-              v-model="buildingInfoFormData.address"
+              v-model.trim="buildingInfoFormData.address"
               placeholder="请输入项目地址"
               clearable
               :style="{ width: '100%' }"
@@ -102,7 +102,7 @@
         <el-col :span="12">
           <el-form-item label="地产名称" prop="floorName">
             <el-input
-              v-model="buildingInfoFormData.floorName"
+              v-model.trim="buildingInfoFormData.floorName"
               placeholder="请输入地产名称"
               clearable
               :style="{ width: '100%' }"
@@ -112,7 +112,7 @@
         <el-col :span="12">
           <el-form-item label="地产ID" prop="floorId">
             <el-input
-              v-model="buildingInfoFormData.floorId"
+              v-model.trim="buildingInfoFormData.floorId"
               placeholder="请输入地产ID"
               clearable
               :style="{ width: '100%' }"
@@ -125,7 +125,7 @@
         <el-col :span="12">
           <el-form-item label="周边商业" prop="peripheralBusiness">
             <el-input
-              v-model="buildingInfoFormData.peripheralBusiness"
+              v-model.trim="buildingInfoFormData.peripheralBusiness"
               type="textarea"
               placeholder="请输入周边商业"
               :autosize="{ minRows: 4, maxRows: 4 }"
@@ -136,7 +136,7 @@
         <el-col :span="12">
           <el-form-item label="周边交通" prop="trafficAround">
             <el-input
-              v-model="buildingInfoFormData.trafficAround"
+              v-model.trim="buildingInfoFormData.trafficAround"
               type="textarea"
               placeholder="请输入周边交通"
               :autosize="{ minRows: 4, maxRows: 4 }"
@@ -147,7 +147,7 @@
         <el-col :span="12">
           <el-form-item label="周边医院" prop="surroundHospitals">
             <el-input
-              v-model="buildingInfoFormData.surroundHospitals"
+              v-model.trim="buildingInfoFormData.surroundHospitals"
               type="textarea"
               placeholder="请输入周边医院"
               :autosize="{ minRows: 4, maxRows: 4 }"
@@ -158,7 +158,7 @@
         <el-col :span="12">
           <el-form-item label="周边学校" prop="schoolAround">
             <el-input
-              v-model="buildingInfoFormData.schoolAround"
+              v-model.trim="buildingInfoFormData.schoolAround"
               type="textarea"
               placeholder="请输入周边学校"
               :autosize="{ minRows: 4, maxRows: 4 }"
@@ -172,7 +172,7 @@
         <el-col :span="6">
           <el-form-item label="开放商ID" prop="developerId">
             <el-input
-              v-model="buildingInfoFormData.developerId"
+              v-model.trim="buildingInfoFormData.developerId"
               placeholder="请输入开放商ID"
               clearable
               :style="{ width: '100%' }"
@@ -182,7 +182,7 @@
         <el-col :span="6">
           <el-form-item label="开发商" prop="developerName">
             <el-input
-              v-model="buildingInfoFormData.developerName"
+              v-model.trim="buildingInfoFormData.developerName"
               placeholder="请输入开发商"
               clearable
               :style="{ width: '100%' }"
@@ -192,7 +192,7 @@
         <el-col :span="6">
           <el-form-item label="建筑面积" prop="floorSpace">
             <el-input
-              v-model="buildingInfoFormData.floorSpace"
+              v-model.trim="buildingInfoFormData.floorSpace"
               placeholder="请输入建筑面积"
               clearable
               :style="{ width: '100%' }"
@@ -202,7 +202,7 @@
         <el-col :span="6">
           <el-form-item label="绿化率" prop="greeningRate">
             <el-input
-              v-model="buildingInfoFormData.greeningRate"
+              v-model.trim="buildingInfoFormData.greeningRate"
               placeholder="请输入绿化率"
               clearable
               :style="{ width: '100%' }"
@@ -212,7 +212,7 @@
         <el-col :span="6">
           <el-form-item label="占地面积" prop="constructionArea">
             <el-input
-              v-model="buildingInfoFormData.constructionArea"
+              v-model.trim="buildingInfoFormData.constructionArea"
               placeholder="请输入占地面积"
               clearable
               :style="{ width: '100%' }"
@@ -222,7 +222,7 @@
         <el-col :span="6">
           <el-form-item label="户数" prop="houseHoldsNum">
             <el-input
-              v-model="buildingInfoFormData.houseHoldsNum"
+              v-model.trim="buildingInfoFormData.houseHoldsNum"
               placeholder="请输入户数"
               clearable
               :style="{ width: '100%' }"
@@ -232,7 +232,7 @@
         <el-col :span="6">
           <el-form-item label="产权" prop="property">
             <el-input
-              v-model="buildingInfoFormData.property"
+              v-model.trim="buildingInfoFormData.property"
               placeholder="请输入产权"
               clearable
               :style="{ width: '100%' }"
@@ -242,7 +242,7 @@
         <el-col :span="6">
           <el-form-item label="容积数" prop="volume">
             <el-input
-              v-model="buildingInfoFormData.volume"
+              v-model.trim="buildingInfoFormData.volume"
               placeholder="请输入容积数"
               clearable
               :style="{ width: '100%' }"
@@ -501,8 +501,6 @@
       createBuildingInfo() {
         this.$refs['buildingInfoForm'].validate((valid) => {
           if (valid) {
-            // this.temp.id = parseInt(Math.random() * 100) + 1024 // mock a id
-            // this.temp.author = 'vue-element-admin'
             this.formatFormData.base.openingQuotation =
               this.buildingInfoFormData.openingQuotation
             this.formatFormData.base.renovationCondition =

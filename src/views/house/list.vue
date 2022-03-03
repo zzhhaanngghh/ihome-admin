@@ -10,19 +10,19 @@
       >
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.estateType"
+            v-model.trim="queryForm.queryBean.estateType"
             placeholder="房源类型"
           />
         </el-form-item>
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.building"
+            v-model.trim="queryForm.queryBean.building"
             placeholder="楼栋号"
           />
         </el-form-item>
         <el-form-item>
           <el-input
-            v-model="queryForm.queryBean.estateName"
+            v-model.trim="queryForm.queryBean.estateName"
             placeholder="房源名称"
           />
         </el-form-item>
