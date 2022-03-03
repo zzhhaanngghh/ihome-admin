@@ -235,12 +235,6 @@ export const asyncRoutes = [
         },
       },
       {
-        path: 'webSocket',
-        name: 'WebSocket',
-        component: () => import('@/views/vab/webSocket/index'),
-        meta: { title: 'webSocket', permissions: ['admin'] },
-      },
-      {
         path: 'form',
         name: 'Form',
         component: () => import('@/views/vab/form/index'),
@@ -287,12 +281,6 @@ export const asyncRoutes = [
         name: 'MarkdownEditor',
         component: () => import('@/views/vab/markdownEditor/index'),
         meta: { title: 'markdown编辑器', permissions: ['admin'] },
-      },
-      {
-        path: 'backToTop',
-        name: 'BackToTop',
-        component: () => import('@/views/vab/backToTop/index'),
-        meta: { title: '返回顶部', permissions: ['admin'] },
       },
       {
         path: 'lodash',

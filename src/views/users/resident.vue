@@ -73,7 +73,6 @@
 </template>
 <script>
   import { getUserList } from '@/api/user'
-  import store from '@/store'
   export default {
     name: 'List',
     filters: {

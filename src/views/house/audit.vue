@@ -25,9 +25,9 @@
             v-model="queryForm.queryBean.isPass"
             placeholder="审核状态"
           >
-            <el-option label="已通过" value="1"></el-option>
-            <el-option label="未通过" value="2"></el-option>
-            <el-option label="待审核" value="0"></el-option>
+            <el-option label="已通过" value="2"></el-option>
+            <el-option label="未通过" value="3"></el-option>
+            <el-option label="待审核" value="1"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -76,15 +76,16 @@
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        prop="realEstateReview.isPass"
+        prop="realEstateReview.reviewStatus"
         label="审核状态"
         width="80"
+        :formatter="formatterStatus"
       >
-        <template slot-scope="{ row }">
-          <el-tag :type="row.isPass | statusFilter">
-            {{ row.isPass }}
+        <!-- <template slot-scope="{ row }">
+          <el-tag :type="row.reviewStatus | statusFilter">
+            {{ row.reviewStatus }}
           </el-tag>
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -166,6 +167,17 @@
     },
     mounted() {},
     methods: {
+      formatterStatus(row) {
+        const status = row.realEstateReview.reviewStatus
+        switch (status) {
+          case 1:
+            return '待审核'
+          case 2:
+            return '已通过'
+          case 3:
+            return '未通过'
+        }
+      },
       setSelectRows(val) {
         this.selectRows = val
       },

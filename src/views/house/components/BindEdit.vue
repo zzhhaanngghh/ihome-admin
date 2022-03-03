@@ -123,13 +123,14 @@
       async confirm() {
         const form = this.form.realEstateReview
         delete form.reviewId
-        form.isPass = '2'
+        form.reviewStatus = '2'
         const reviewTime = new Date()
-        form.reviewTime = this.formatDate(reviewTime)
+        // form.reviewTime = this.formatDate(reviewTime)
+        form.reviewTime = reviewTime
         const { msg } = await reviewRealEstate(form)
         //   this.$baseMessage(msg, 'success')
-        //   this.dialogFormVisible = false
-        //   this.$emit('fetch-data')
+        this.dialogFormVisible = false
+        this.$emit('fetch-data')
         //   this.form = this.$options.data().form
       },
     },
