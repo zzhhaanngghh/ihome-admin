@@ -28,8 +28,10 @@
             placeholder="用户类型"
           >
             <el-option label="游客" value="1"></el-option>
-            <el-option label="开发商" value="3"></el-option>
+            <el-option label="业主" value="2"></el-option>
             <el-option label="驻场人员" value="4"></el-option>
+            <el-option label="开发商" value="3"></el-option>
+            <el-option label="管理员" value="5"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -73,6 +75,7 @@
         show-overflow-tooltip
         label="用户类型"
         prop="roleId"
+        :formatter="formatterType"
       ></el-table-column>
     </el-table>
     <el-pagination
@@ -117,13 +120,6 @@
           pageSize: 10,
           queryBean: {},
         },
-        // queryBean: {
-        //   userId: '',
-        //   // phone: '',
-        //   // headerUrl: '',
-        //   userName: '',
-        //   roleId: '',
-        // },
       }
     },
     computed: {
@@ -137,6 +133,21 @@
     },
     mounted() {},
     methods: {
+      formatterType(row) {
+        const type = row.roleId
+        switch (type) {
+          case 1:
+            return '游客'
+          case 2:
+            return '业主'
+          case 3:
+            return '开发商'
+          case 4:
+            return '驻场人员'
+          case 5:
+            return '管理员'
+        }
+      },
       //获取管理员的状态
       getBean() {
         // let userId = store.getters['user/userId']
@@ -189,15 +200,6 @@
       },
       handleQuery() {
         this.queryForm.pageNum = 1
-        // if (this.queryForm.userName. != '') {
-        //   this.queryForm.queryBean.userName = this.queryForm.userName
-        // }
-        // if (this.queryForm.userId != '') {
-        //   this.queryForm.queryBean.userId = this.queryForm.userId
-        // }
-        // if (this.queryForm.roleId != '') {
-        //   this.queryForm.queryBean.roleId = this.queryForm.roleId
-        // }
         console.log(this.queryForm)
         this.fetchData()
       },
