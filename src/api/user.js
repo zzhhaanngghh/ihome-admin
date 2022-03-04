@@ -20,12 +20,12 @@ export function getUserInfo() {
   })
 }
 
-export function logout() {
-  return request({
-    url: '/logout',
-    method: 'post',
-  })
-}
+// export function logout() {
+//   return request({
+//     url: '/logout',
+//     method: 'post',
+//   })
+// }
 
 export function register() {
   return request({

@@ -19,7 +19,6 @@ import { isArray } from '@/utils/validate'
 let loadingInstance
 
 /**
- * @author chuzhixin 1204505056@qq.com （不想保留author可删除）
  * @description 处理code异常
  * @param {*} code
  * @param {*} msg
@@ -91,7 +90,7 @@ instance.interceptors.response.use(
       // console.log(response)
       return response
     } else {
-      // handleCode(code, message)
+      handleCode(20005, message)
       return Promise.reject(
         '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
           'Error'
