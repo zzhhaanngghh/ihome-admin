@@ -1,40 +1,14 @@
 <template>
   <el-dialog :title="title" :visible.sync="dialogFormVisible" @close="close">
-    <div style="text-align: center">
-      <el-transfer
-        v-model="value4"
-        style="text-align: left; display: inline-block"
-        filterable
-        :left-default-checked="[2, 3]"
-        :right-default-checked="[1]"
-        :titles="['Source', 'Target']"
-        :button-texts="['到左边', '到右边']"
-        :format="{
-          noChecked: '${total}',
-          hasChecked: '${checked}/${total}',
-        }"
+    <div class="transfer">
+      <i-tree-transfer
+        v-model="value"
         :data="data"
-        @change="handleChange"
-      >
-        <span slot-scope="{ option }">
-          {{ option.key }} - {{ option.label }}
-          <el-tree
-            ref="tree"
-            :data="data"
-            show-checkbox
-            default-expand-all
-            node-key="id"
-            highlight-current
-            :props="defaultProps"
-          ></el-tree>
-        </span>
-        <el-button slot="left-footer" class="transfer-footer" size="small">
-          操作
-        </el-button>
-        <el-button slot="right-footer" class="transfer-footer" size="small">
-          操作
-        </el-button>
-      </el-transfer>
+        filterable
+      ></i-tree-transfer>
+      <div>
+        <p>v-model: {{ value }}</p>
+      </div>
     </div>
     <div slot="footer" class="dialog-footer">
       <el-button @click="close">取 消</el-button>
@@ -45,65 +19,38 @@
 
 <script>
   import { Register } from '@/api/user'
+  import ITreeTransfer from '@/components/ITreeTransfer'
   export default {
     name: 'SetTree',
-
+    components: { ITreeTransfer },
     data() {
       return {
+        value: [],
         data: [
           {
-            id: 1,
-            label: '一级 1',
+            key: 1,
+            label: '备选项1',
+            disabled: false,
             children: [
               {
-                id: 4,
-                label: '二级 1-1',
+                key: 11,
+                label: '备选项11',
+                disabled: false,
                 children: [
-                  {
-                    id: 9,
-                    label: '三级 1-1-1',
-                  },
-                  {
-                    id: 10,
-                    label: '三级 1-1-2',
-                  },
+                  { key: 111, label: '备选项111', disabled: false },
+                  { key: 112, label: '备选项112', disabled: false },
+                  { key: 113, label: '备选项113', disabled: false },
                 ],
               },
+              { key: 12, label: '备选项12', disabled: false },
+              { key: 13, label: '备选项13', disabled: false },
             ],
           },
-          {
-            id: 2,
-            label: '一级 2',
-            children: [
-              {
-                id: 5,
-                label: '二级 2-1',
-              },
-              {
-                id: 6,
-                label: '二级 2-2',
-              },
-            ],
-          },
-          {
-            id: 3,
-            label: '一级 3',
-            children: [
-              {
-                id: 7,
-                label: '二级 3-1',
-              },
-              {
-                id: 8,
-                label: '二级 3-2',
-              },
-            ],
-          },
+          { key: 2, label: '备选项2', disabled: false },
+          { key: 3, label: '备选项3', disabled: false },
+          { key: 4, label: '备选项4', disabled: false },
+          { key: 5, label: '备选项5', disabled: false },
         ],
-        defaultProps: {
-          children: 'children',
-          label: 'label',
-        },
         form: {
           userName: '',
           phone: '',
@@ -175,3 +122,11 @@
     },
   }
 </script>
+<style lang="scss" scoped>
+  .transfer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
