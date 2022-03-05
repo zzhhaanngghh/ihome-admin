@@ -3,35 +3,45 @@
     <el-divider>展示所有驻场人员信息</el-divider>
 
     <vab-query-form>
-      <el-form
-        ref="form"
-        :model="queryForm.queryBean"
-        :inline="true"
-        @submit.native.prevent
-      >
-        <el-form-item>
-          <el-input
-            v-model.trim="queryForm.queryBean.userId"
-            placeholder="用户ID"
-          />
-        </el-form-item>
-        <el-form-item>
-          <el-input
-            v-model.trim="queryForm.queryBean.userName"
-            placeholder="用户名"
-          />
-        </el-form-item>
-        <el-form-item>
-          <el-button
-            icon="el-icon-search"
-            type="primary"
-            native-type="submit"
-            @click="handleQuery"
-          >
-            查询
-          </el-button>
-        </el-form-item>
-      </el-form>
+      <vab-query-form-left-panel :span="12">
+        <el-button icon="el-icon-plus" type="primary" @click="handleEdit">
+          添加
+        </el-button>
+        <!-- <el-button icon="el-icon-delete" type="danger" @click="handleDelete">
+          删除
+        </el-button> -->
+      </vab-query-form-left-panel>
+      <vab-query-form-right-panel :span="12">
+        <el-form
+          ref="form"
+          :model="queryForm.queryBean"
+          :inline="true"
+          @submit.native.prevent
+        >
+          <el-form-item>
+            <el-input
+              v-model.trim="queryForm.queryBean.userId"
+              placeholder="用户ID"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-input
+              v-model.trim="queryForm.queryBean.userName"
+              placeholder="用户名"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button
+              icon="el-icon-search"
+              type="primary"
+              native-type="submit"
+              @click="handleQuery"
+            >
+              查询
+            </el-button>
+          </el-form-item>
+        </el-form>
+      </vab-query-form-right-panel>
     </vab-query-form>
     <el-table
       ref="tableSort"
@@ -58,7 +68,29 @@
         label="用户ID"
         prop="userId"
       ></el-table-column>
+      <el-table-column show-overflow-tooltip label="操作" width="200">
+        <template #default="{ row }">
+          <el-button
+            type="primary"
+            icon="el-icon-edit"
+            @click="handleEdit(row)"
+          ></el-button>
+          <el-button
+            type="primary"
+            icon="el-icon-set-up"
+            @click="handleSet(row)"
+          ></el-button>
+          <el-button
+            type="danger"
+            icon="el-icon-delete"
+            @click="handleDelete(row)"
+          ></el-button>
+          <!-- <el-button type="text" >删除</el-button> -->
+        </template>
+      </el-table-column>
     </el-table>
+    <resident-form ref="edit" @fetch-data="fetchData"></resident-form>
+    <set-tree ref="set" @fetch-data="fetchData"></set-tree>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -68,13 +100,15 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination>
-    <!-- <table-edit ref="edit">修改表单 </table-edit> -->
   </div>
 </template>
 <script>
   import { getUserList } from '@/api/user'
+  import ResidentForm from './components/ResidentForm'
+  import SetTree from './components/SetTree.vue'
   export default {
     name: 'List',
+    components: { ResidentForm, SetTree },
     filters: {
       statusFilter(status) {
         const statusMap = {
@@ -120,11 +154,23 @@
       // handleAdd() {
       //   this.$refs['edit'].showEdit()
       // },
-      // handleEdit(row) {
-      //   this.$refs['edit'].showEdit(row)
-      // },
+      handleEdit(row) {
+        console.log(row)
+        if (row.roleId) {
+          this.$refs['edit'].showEdit(row)
+        } else {
+          this.$refs['edit'].showEdit()
+        }
+      },
+      handleSet(row) {
+        if (row.roleId) {
+          this.$refs['set'].showEdit(row)
+        } else {
+          this.$refs['set'].showEdit()
+        }
+      },
       handleDelete(row) {
-        if (row.id) {
+        if (row.roleId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')

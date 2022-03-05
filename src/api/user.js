@@ -26,11 +26,17 @@ export function getUserInfo() {
 //     method: 'post',
 //   })
 // }
-
 export function register() {
   return request({
-    url: '/register',
+    url: '',
     method: 'post',
+  })
+}
+export function Register(data) {
+  return request({
+    url: '/user/registerUser',
+    method: 'post',
+    data,
   })
 }
 export function getUserList(data) {
