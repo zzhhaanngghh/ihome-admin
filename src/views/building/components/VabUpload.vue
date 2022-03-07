@@ -5,6 +5,7 @@
     :title="title"
     :visible.sync="dialogFormVisible"
     width="909px"
+    append-to-body
   >
     <div class="upload">
       <el-alert

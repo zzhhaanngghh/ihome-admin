@@ -109,11 +109,25 @@
       </el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="180px">
         <template #default="{ row }">
-          <el-button type="text" @click="handleEdit(row)">编辑</el-button>
-          <el-button type="text" @click="handleDelete(row)">删除</el-button>
+          <el-button
+            type="primary"
+            icon="el-icon-edit"
+            @click="handleEdit(row)"
+          ></el-button>
+          <el-button
+            type="primary"
+            icon="el-icon-set-up"
+            @click="handleSet(row)"
+          ></el-button>
+          <el-button
+            type="danger"
+            icon="el-icon-delete"
+            @click="handleDelete(row)"
+          ></el-button>
         </template>
       </el-table-column>
     </el-table>
+    <extra-info ref="set" @fetch-data="fetchData"></extra-info>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -127,8 +141,10 @@
 </template>
 <script>
   import { fetchBuildingList } from '@/api/building'
+  import ExtraInfo from './components/ExtraInfo.vue'
   export default {
     name: 'BuildingList',
+    components: { ExtraInfo },
     filters: {
       statusFilter(status) {
         const statusMap = {
@@ -181,9 +197,10 @@
       // handleAdd() {
       //   this.$refs['edit'].showEdit()
       // },
-      // handleEdit(row) {
-      //   this.$refs['edit'].showEdit(row)
-      // },
+      handleEdit(row) {},
+      handleSet(row) {
+        this.$refs['set'].showEdit(row)
+      },
       handleDelete(row) {
         if (row.id) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
