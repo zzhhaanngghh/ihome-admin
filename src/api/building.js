@@ -24,3 +24,11 @@ export function createBuilding(data) {
     data,
   })
 }
+// 配置地产额外信息
+export function setExtraInfo(data) {
+  return request({
+    url: '/estateManage/addBusinessRealEstateExtraInfo',
+    method: 'post',
+    data,
+  })
+}

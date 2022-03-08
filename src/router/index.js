@@ -125,6 +125,16 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
+      {
+        path: 'tag',
+        name: 'BuildingTag',
+        component: () => import('@/views/building/tag'),
+        meta: {
+          title: '标签管理',
+          icon: 'tags',
+          permissions: ['admin'],
+        },
+      },
     ],
   },
   {

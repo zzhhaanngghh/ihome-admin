@@ -40,3 +40,44 @@ export function reviewRealEstate(data) {
     data,
   })
 }
+//户型类型信息
+
+//添加户型
+// "businessRealEstateId": "string",
+//   "constructionArea": 0,
+//   "estatesTags": "string",
+//   "houseTypeId": "string",
+//   "imgId": "string",
+//   "price": 0
+export function addHouseType(data) {
+  return request({
+    url: '/houseTypeInfo/addBusinessEstateHouseType',
+    method: 'post',
+    data,
+  })
+}
+// 获取所有户型类型
+export function getAllType() {
+  return request({
+    url: '/houseTypeInfo/getAll',
+    method: 'get',
+  })
+}
+// 获取所有户型类型
+export function getHouseType(businessEstateId) {
+  return request({
+    url: '/houseTypeInfo/getBusinessEstateHouseType',
+    method: 'get',
+    params: businessEstateId,
+  })
+}
+//添加户型
+//   "typeId": "string",
+// "typeName": "string"
+export function addType(data) {
+  return request({
+    url: '/houseTypeInfo/add',
+    method: 'post',
+    data,
+  })
+}
