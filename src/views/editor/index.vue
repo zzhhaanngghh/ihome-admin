@@ -8,6 +8,9 @@
         <el-select v-model="form.module">
           <el-option label="资讯动态" value="1"></el-option>
           <el-option label="隐私权限" value="2"></el-option>
+          <el-option label="产品使命" value="3"></el-option>
+          <el-option label="产品价值" value="4"></el-option>
+          <el-option label="产品愿景" value="5"></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label="内容" prop="content" class="vab-quill-content">
@@ -33,6 +36,7 @@
 
 <script>
   import vabQuill from '@/plugins/vabQuill'
+  import { getInfo, setInfo } from '@/api/info'
   export default {
     name: 'Editor',
     components: { vabQuill },
@@ -108,6 +112,34 @@
       handleSave() {
         this.$refs['form'].validate((valid) => {
           this.$refs.form.validateField('content', (errorMsg) => {
+            // this.handleActions()
+            const condition = this.form.module
+            const formatData = {}
+            formatData.baseId =
+              'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
+            if (condition == '1') {
+            } else if (condition == '2') {
+            } else if (condition == '3') {
+              formatData.productMission = this.form.content
+            } else if (condition == '4') {
+              formatData.values = this.form.content
+            } else if (condition == '5') {
+              formatData.vision = this.form.content
+            }
+
+            //设置使命，价值观 愿景等
+            if (condition == '3' || condition == '4' || condition == '5') {
+              setInfo(formatData).then((res) => {
+                console.log(res)
+                this.$notify({
+                  title: 'Success',
+                  message: 'Created Successfully',
+                  type: 'success',
+                  duration: 2000,
+                })
+              })
+            }
+            console.log(this.form)
             this.borderColor = '#dcdfe6'
             if (errorMsg) {
               this.borderColor = '#F56C6C'
