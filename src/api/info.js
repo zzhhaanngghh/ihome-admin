@@ -19,3 +19,11 @@ export function setInfo(data) {
     data,
   })
 }
+// 新建协议
+export function addUserAgreement(data) {
+  return request({
+    url: '/user/addUserAgreement',
+    method: 'get',
+    params: data,
+  })
+}

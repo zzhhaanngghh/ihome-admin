@@ -53,7 +53,7 @@
 
 <script>
   import vabQuill from '@/plugins/vabQuill'
-  import { getInfo, setInfo, addRealTimeInfo } from '@/api/info'
+  import { addUserAgreement, setInfo, addRealTimeInfo } from '@/api/info'
   import { upload, download } from '@/api/upload'
   export default {
     name: 'Editor',
@@ -87,7 +87,6 @@
         },
         borderColor: '#dcdfe6',
         dialogTableVisible: false,
-        imageUrlAction: 'https://note.zjut.club/file/download',
         imageUrlfileList: [],
         form: {
           module: '',
@@ -161,18 +160,20 @@
             const formatData = {}
             formatData.baseId =
               'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
-            if (condition == '1') {
-              //新建资讯
-              // browseCount (integer, optional): 浏览量 ,
-              // context (string, optional): 内容 ,
-              // imageUrl (string, optional): 图片 新增资讯时传入资源id ,
-              // infoId (string, optional): 资讯id ,
-              // publishDate (string, optional): 标题 ,
-              // publisherId (string, optional): 发布人id ,
-              // publisherName (string, optional): 发布人名称 ,
-              // subTitle (string, optional): 子标题 ,
-              // title (string, optional): 标题
-            } else if (condition == '2') {
+            if (condition == '2') {
+              let pushData = {}
+              pushData.agreeId =
+                'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
+              pushData.text = this.form.content
+              addUserAgreement(pushData).then((res) => {
+                console.log(res)
+                this.$notify({
+                  title: 'Success',
+                  message: 'Created Successfully',
+                  type: 'success',
+                  duration: 2000,
+                })
+              })
             } else if (condition == '3') {
               formatData.productMission = this.form.content
             } else if (condition == '4') {
