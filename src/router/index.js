@@ -177,6 +177,57 @@ export const asyncRoutes = [
     ],
   },
   {
+    path: '/usual',
+    component: Layout,
+    redirect: 'noRedirect',
+    meta: {
+      title: '通用配置',
+      icon: 'headset',
+      permissions: ['admin'],
+    },
+    children: [
+      {
+        path: 'wish_wanted',
+        name: 'WishWanted',
+        component: () => import('@/views/usual/wish_wanted'),
+        meta: {
+          title: '愿望池/招募令',
+          icon: 'hashtag',
+        },
+      },
+    ],
+  },
+  {
+    path: '/editor',
+    component: Layout,
+    redirect: 'noRedirect',
+    meta: {
+      title: '文字编辑',
+      icon: 'edit',
+      permissions: ['admin'],
+    },
+    children: [
+      {
+        path: 'index',
+        name: 'EditorIndex',
+        component: () => import('@/views/editor/index'),
+        meta: {
+          title: '文章编写',
+          icon: 'pen-square',
+        },
+      },
+      {
+        path: 'list',
+        name: 'EditorList',
+        component: () => import('@/views/editor/list'),
+        meta: {
+          title: '动态资讯',
+          icon: 'pencil-alt',
+        },
+      },
+    ],
+  },
+  {
     path: '/setting',
     component: Layout,
     redirect: 'noRedirect',
@@ -202,38 +253,6 @@ export const asyncRoutes = [
         meta: {
           title: '权限配置',
           icon: 'shield-alt',
-        },
-      },
-      {
-        path: 'edit',
-        name: 'Editor',
-        component: () => import('@/views/editor/index'),
-        meta: {
-          title: '文章编写',
-          permissions: ['admin'],
-          badge: 'New',
-          icon: 'edit',
-        },
-      },
-    ],
-  },
-  {
-    path: '/usual',
-    component: Layout,
-    redirect: 'noRedirect',
-    meta: {
-      title: '通用配置',
-      icon: 'cogs',
-      permissions: ['admin'],
-    },
-    children: [
-      {
-        path: 'wish_wanted',
-        name: 'WishWanted',
-        component: () => import('@/views/usual/wish_wanted'),
-        meta: {
-          title: '愿望池/招募令',
-          icon: 'tv',
         },
       },
     ],

@@ -13,6 +13,23 @@
           <el-option label="产品愿景" value="5"></el-option>
         </el-select>
       </el-form-item>
+      <el-form-item v-show="showImg" label="图片" prop="imageUrl">
+        <el-upload
+          ref="imageUrl"
+          :file-list="imageUrlfileList"
+          action="imageUrl"
+          :before-upload="imageUrlBeforeUpload"
+          name="file"
+          :http-request="uploadImage"
+        >
+          <!-- <img v-if="form.imageUrl" :src="form.imageUrl" class="pix" />
+          <i v-else class="el-icon-plus"></i> -->
+          <el-button size="small" type="primary" icon="el-icon-upload">
+            点击上传
+          </el-button>
+        </el-upload>
+        <!-- <el-input v-model="form.imageUrl" maxlength="20"></el-input> -->
+      </el-form-item>
       <el-form-item label="内容" prop="content" class="vab-quill-content">
         <vab-quill
           v-model="form.content"
@@ -36,12 +53,14 @@
 
 <script>
   import vabQuill from '@/plugins/vabQuill'
-  import { getInfo, setInfo } from '@/api/info'
+  import { getInfo, setInfo, addRealTimeInfo } from '@/api/info'
+  import { upload, download } from '@/api/upload'
   export default {
     name: 'Editor',
     components: { vabQuill },
     data() {
       return {
+        showImg: false,
         options: {
           theme: 'snow',
           bounds: document.body,
@@ -68,10 +87,13 @@
         },
         borderColor: '#dcdfe6',
         dialogTableVisible: false,
+        imageUrlAction: 'https://note.zjut.club/file/download',
+        imageUrlfileList: [],
         form: {
           title: '',
           module: '',
           content: '',
+          imageUrl: null,
         },
         rules: {
           title: [
@@ -98,7 +120,37 @@
         },
       }
     },
+    watch: {
+      'form.module': {
+        handler(newName, oldName) {
+          console.log(newName)
+          if (newName == '1') {
+            this.showImg = true
+          } else {
+            this.showImg = false
+          }
+        },
+        immediate: true,
+        deep: true,
+      },
+    },
     methods: {
+      imageUrlBeforeUpload(file) {
+        let isRightSize = file.size / 1024 / 1024 < 2
+        if (!isRightSize) {
+          this.$message.error('文件大小超过 2MB')
+        }
+        return isRightSize
+      },
+      async uploadImage(param) {
+        const formData = new FormData()
+        // formData.fileType = 1
+        formData.append('fileType', 1)
+        formData.append('file', param.file)
+        console.log(formData)
+        const { data } = await upload(formData)
+        this.form.imageUrl = data.body.fileId
+      },
       handleSee() {
         this.$refs['form'].validate((valid) => {
           this.$refs.form.validateField('content', (errorMsg) => {})
@@ -118,6 +170,16 @@
             formatData.baseId =
               'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
             if (condition == '1') {
+              //新建资讯
+              // browseCount (integer, optional): 浏览量 ,
+              // context (string, optional): 内容 ,
+              // imageUrl (string, optional): 图片 新增资讯时传入资源id ,
+              // infoId (string, optional): 资讯id ,
+              // publishDate (string, optional): 标题 ,
+              // publisherId (string, optional): 发布人id ,
+              // publisherName (string, optional): 发布人名称 ,
+              // subTitle (string, optional): 子标题 ,
+              // title (string, optional): 标题
             } else if (condition == '2') {
             } else if (condition == '3') {
               formatData.productMission = this.form.content

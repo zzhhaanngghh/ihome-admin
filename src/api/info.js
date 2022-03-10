@@ -19,3 +19,20 @@ export function setInfo(data) {
     data,
   })
 }
+// 新建资讯
+// browseCount (integer, optional): 浏览量 ,
+// context (string, optional): 内容 ,
+// imageUrl (string, optional): 图片 新增资讯时传入资源id ,
+// infoId (string, optional): 资讯id ,
+// publishDate (string, optional): 标题 ,
+// publisherId (string, optional): 发布人id ,
+// publisherName (string, optional): 发布人名称 ,
+// subTitle (string, optional): 子标题 ,
+// title (string, optional): 标题
+export function addRealTimeInfo(data) {
+  return request({
+    url: '/realTimeInfo/addRealTimeInfo',
+    method: 'post',
+    data,
+  })
+}
