@@ -218,6 +218,27 @@ export const asyncRoutes = [
     ],
   },
   {
+    path: '/usual',
+    component: Layout,
+    redirect: 'noRedirect',
+    meta: {
+      title: '通用配置',
+      icon: 'cogs',
+      permissions: ['admin'],
+    },
+    children: [
+      {
+        path: 'wish_wanted',
+        name: 'WishWanted',
+        component: () => import('@/views/usual/wish_wanted'),
+        meta: {
+          title: '愿望池/招募令',
+          icon: 'tv',
+        },
+      },
+    ],
+  },
+  {
     path: '*',
     redirect: '/404',
     hidden: true,
