@@ -1,9 +1,9 @@
 import request from '@/utils/request'
 // 标签管理接口
 // add常量
-// "constantId": "string",
-// "constantType": 0,
-// "constantValue": "string"
+// constantId (string, optional),
+// constantType (integer, optional): 常量类型 1-进度 2-地产户型标签 ,
+// constantValue (string, optional)
 export function addConstant(data) {
   return request({
     url: '/constant/addConstant',
@@ -18,7 +18,15 @@ export function getAllTypes(params) {
     method: 'get',
   })
 }
-//获取所有type
+//获取type
+// "typeDesc": "进度",
+// "typeCode": "1"
+// "typeDesc": "地产户型标签",
+// "typeCode": "2"
+// "typeDesc": "广告常量",
+// "typeCode": "3"
+// "typeDesc": "地产信息标签",
+// "typeCode": "4"
 export function getByType(params) {
   return request({
     url: '/constant/getByType',
@@ -31,5 +39,13 @@ export function getProgress(params) {
   return request({
     url: '/constant/getProgress',
     method: 'get',
+  })
+}
+// 修改常量
+export function modConstant(data) {
+  return request({
+    url: '/constant/modConstant',
+    method: 'post',
+    data,
   })
 }
