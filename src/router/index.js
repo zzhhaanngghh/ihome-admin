@@ -179,7 +179,7 @@ export const asyncRoutes = [
       {
         path: 'wish_wanted',
         name: 'WishWanted',
-        component: () => import('@/views/usual/wish_wanted'),
+        component: () => import('@/views/tags/wish_wanted'),
         meta: {
           title: '愿望池/招募令',
           icon: 'hashtag',
@@ -188,7 +188,7 @@ export const asyncRoutes = [
       {
         path: 'tag',
         name: 'BuildingTag',
-        component: () => import('@/views/building/tag'),
+        component: () => import('@/views/tags/building_tag'),
         meta: {
           title: '地产标签',
           icon: 'tag',

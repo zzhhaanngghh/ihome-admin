@@ -106,6 +106,7 @@
         </template>
       </el-table-column>
     </el-table>
+    <bind-edit ref="edit"></bind-edit>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -115,7 +116,6 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination>
-    <bind-edit ref="edit"></bind-edit>
   </div>
 </template>
 <script>
@@ -140,7 +140,6 @@
     },
     data() {
       return {
-        imgShow: true,
         list: [],
         listLoading: true,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -154,7 +153,6 @@
           queryBean: {},
         },
         show: true,
-        house: {},
       }
     },
     computed: {
@@ -225,19 +223,17 @@
         this.queryForm.queryBean = {}
         console.log(this.queryForm)
         const { data } = await getPreviewList(this.queryForm)
-        const { body, totalSize } = data
+        const { body } = data
 
         const temp = body.data
-        console.log(temp)
         // for (let i = 0; i < temp.length; i++) {
         //   if (temp[i].realEstateReview.isPass.isBlank()) {
         //     temp[i].realEstateReview.isPass = '待审核'
         //   }
         // }
-
         this.list = temp
         // data.forEach((item, index) => {})
-        this.total = totalSize
+        this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false

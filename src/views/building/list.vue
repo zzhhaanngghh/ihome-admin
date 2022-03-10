@@ -134,7 +134,6 @@
     },
     data() {
       return {
-        imgShow: true,
         list: [],
         imageList: [],
         listLoading: false,

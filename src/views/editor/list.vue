@@ -1,7 +1,6 @@
 <template>
   <div class="list-container">
     <el-divider>资讯动态</el-divider>
-
     <vab-query-form>
       <vab-query-form-left-panel :span="12">
         <el-button icon="el-icon-plus" type="primary" @click="handleEdit">
@@ -152,9 +151,7 @@
         queryForm: {
           pageNum: 1,
           pageSize: 10,
-          queryBean: {
-            roleId: '4',
-          },
+          queryBean: {},
         },
       }
     },
@@ -224,13 +221,11 @@
       },
       async fetchData() {
         this.listLoading = true
-        console.log(this.queryForm)
         const { data } = await getAllNews(this.queryForm)
-        const { body, totalSize } = data
-        console.log(body.data)
+        const { body } = data
         this.list = body.data
         // data.forEach((item, index) => {})
-        this.total = totalSize
+        this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false

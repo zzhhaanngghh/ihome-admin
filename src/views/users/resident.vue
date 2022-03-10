@@ -206,11 +206,11 @@
         this.listLoading = true
         console.log(this.queryForm)
         const { data } = await getUserList(this.queryForm)
-        const { body, totalSize } = data
+        const { body } = data
         console.log(body.data)
         this.list = body.data
         // data.forEach((item, index) => {})
-        this.total = totalSize
+        this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false

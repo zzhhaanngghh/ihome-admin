@@ -208,12 +208,12 @@
         this.listLoading = true
         console.log(this.queryForm)
         const { data } = await fetchHouseList(this.queryForm)
-        const { body, totalSize } = data
+        const { body } = data
         console.log(body.data)
         this.list = body.data
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
         // data.forEach((item, index) => {})
-        this.total = totalSize
+        this.total = body.totalSize
         setTimeout(() => {
           this.listLoading = false
         }, 500)
