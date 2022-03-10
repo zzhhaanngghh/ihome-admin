@@ -125,16 +125,6 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
-      {
-        path: 'tag',
-        name: 'BuildingTag',
-        component: () => import('@/views/building/tag'),
-        meta: {
-          title: '标签管理',
-          icon: 'tags',
-          permissions: ['admin'],
-        },
-      },
     ],
   },
   {
@@ -177,12 +167,12 @@ export const asyncRoutes = [
     ],
   },
   {
-    path: '/usual',
+    path: '/tags',
     component: Layout,
     redirect: 'noRedirect',
     meta: {
-      title: '通用配置',
-      icon: 'headset',
+      title: '标签管理',
+      icon: 'tags',
       permissions: ['admin'],
     },
     children: [
@@ -193,6 +183,16 @@ export const asyncRoutes = [
         meta: {
           title: '愿望池/招募令',
           icon: 'hashtag',
+        },
+      },
+      {
+        path: 'tag',
+        name: 'BuildingTag',
+        component: () => import('@/views/building/tag'),
+        meta: {
+          title: '地产标签',
+          icon: 'tag',
+          permissions: ['admin'],
         },
       },
     ],

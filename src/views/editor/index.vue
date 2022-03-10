@@ -1,12 +1,12 @@
 <template>
   <div class="editor-container">
     <el-form ref="form" :model="form" :rules="rules" label-width="100px">
-      <el-form-item label="标题" prop="title">
+      <!-- <el-form-item label="标题" prop="title">
         <el-input v-model="form.title" maxlength="20"></el-input>
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item label="所属模块" prop="module">
         <el-select v-model="form.module">
-          <el-option label="资讯动态" value="1"></el-option>
+          <!-- <el-option label="资讯动态" value="1"></el-option> -->
           <el-option label="隐私权限" value="2"></el-option>
           <el-option label="产品使命" value="3"></el-option>
           <el-option label="产品价值" value="4"></el-option>
@@ -44,7 +44,7 @@
     </el-form>
     <el-dialog title="预览效果" :visible.sync="dialogTableVisible">
       <div style="min-height: 60vh">
-        <h1 class="news-title">{{ form.title }}</h1>
+        <!-- <h1 class="news-title">{{ form.title }}</h1> -->
         <div class="news-content" v-html="form.content"></div>
       </div>
     </el-dialog>
@@ -90,19 +90,11 @@
         imageUrlAction: 'https://note.zjut.club/file/download',
         imageUrlfileList: [],
         form: {
-          title: '',
           module: '',
           content: '',
           imageUrl: null,
         },
         rules: {
-          title: [
-            {
-              required: true,
-              message: '请输入标题',
-              trigger: 'blur',
-            },
-          ],
           module: [
             {
               required: true,

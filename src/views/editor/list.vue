@@ -20,13 +20,13 @@
         >
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.userId"
+              v-model.trim="queryForm.queryBean.title"
               placeholder="标题"
             />
           </el-form-item>
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.userName"
+              v-model.trim="queryForm.queryBean.publisherName"
               placeholder="编辑人"
             />
           </el-form-item>
@@ -55,20 +55,27 @@
         show-overflow-tooltip
         prop="infoId"
         label="资讯ID"
-        width="100"
+        width="200"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="标题"
         prop="title"
-        width="120"
       ></el-table-column>
+      <!-- subTitle -->
       <el-table-column
         show-overflow-tooltip
-        prop="imageUrl"
-        label="图片"
-        width="100"
+        label="子标题"
+        prop="subTitle"
       ></el-table-column>
+      <el-table-column show-overflow-tooltip label="预览图">
+        <template #default="{ row }">
+          <el-image
+            :preview-src-list="imageList"
+            :src="transfer(row.imageUrl)"
+          ></el-image>
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
         prop="browseCount"
@@ -79,11 +86,13 @@
         show-overflow-tooltip
         label="发布人名称"
         prop="publisherName"
+        width="120"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="发布人日期"
         prop="publishDate"
+        width="200"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
@@ -91,11 +100,6 @@
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
-          ></el-button>
-          <el-button
-            type="primary"
-            icon="el-icon-set-up"
-            @click="handleSet(row)"
           ></el-button>
           <el-button
             type="danger"
@@ -106,8 +110,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <resident-form ref="edit" @fetch-data="fetchData"></resident-form>
-    <set-tree ref="set" @fetch-data="fetchData"></set-tree>
+    <editor-form ref="edit" @fetch-data="fetchData"></editor-form>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -120,11 +123,11 @@
   </div>
 </template>
 <script>
-  import { getUserList } from '@/api/user'
-
+  import { getAllNews } from '@/api/new'
+  import EditorForm from './components/EditorForm.vue'
   export default {
     name: 'List',
-    components: {},
+    components: { EditorForm },
     filters: {
       statusFilter(status) {
         const statusMap = {
@@ -137,6 +140,7 @@
     },
     data() {
       return {
+        imageList: [],
         imgShow: true,
         list: [],
         listLoading: true,
@@ -159,6 +163,13 @@
         return this.$baseTableHeight()
       },
     },
+    computed: {
+      transfer(id) {
+        return function (id) {
+          return 'https://note.zjut.club/file/download?fileId=' + id
+        }
+      },
+    },
     created() {
       this.fetchData()
     },
@@ -172,17 +183,10 @@
       // },
       handleEdit(row) {
         console.log(row)
-        if (row.roleId) {
+        if (row.infoId) {
           this.$refs['edit'].showEdit(row)
         } else {
           this.$refs['edit'].showEdit()
-        }
-      },
-      handleSet(row) {
-        if (row.roleId) {
-          this.$refs['set'].showEdit(row)
-        } else {
-          this.$refs['set'].showEdit()
         }
       },
       handleDelete(row) {
@@ -221,7 +225,7 @@
       async fetchData() {
         this.listLoading = true
         console.log(this.queryForm)
-        const { data } = await getUserList(this.queryForm)
+        const { data } = await getAllNews(this.queryForm)
         const { body, totalSize } = data
         console.log(body.data)
         this.list = body.data

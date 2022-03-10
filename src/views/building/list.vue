@@ -34,16 +34,6 @@
       @selection-change="setSelectRows"
       @sort-change="tableSortChange"
     >
-      <!-- <el-table-column
-        show-overflow-tooltip
-        type="selection"
-        width="55"
-      ></el-table-column> -->
-      <!-- <el-table-column show-overflow-tooltip label="序号" width="95">
-        <template #default="scope">
-          {{ scope.$index + 1 }}
-        </template>
-      </el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         prop="floorName"
@@ -93,20 +83,7 @@
         show-overflow-tooltip
         label="销售状态"
         prop="estateStatus"
-      >
-        <!-- <template #default="{ row }">
-          <el-tooltip
-            :content="row.estateStatus"
-            class="item"
-            effect="dark"
-            placement="top-start"
-          >
-            <el-tag :type="row.estateStatus | statusFilter">
-              {{ row.estateStatus }}
-            </el-tag>
-          </el-tooltip>
-        </template> -->
-      </el-table-column>
+      ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="180px">
         <template #default="{ row }">
           <el-button
