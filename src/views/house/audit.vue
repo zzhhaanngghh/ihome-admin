@@ -81,7 +81,7 @@
         width="80"
         :formatter="formatterStatus"
       >
-        <template slot-scope="{ row }">
+        <!-- <template slot-scope="{ row }">
           <el-tag
             :type="
               row.reviewStatus == '1'
@@ -93,7 +93,7 @@
           >
             {{ row.reviewStatus }}
           </el-tag>
-        </template>
+        </template> -->
       </el-table-column>
       <el-table-column
         show-overflow-tooltip

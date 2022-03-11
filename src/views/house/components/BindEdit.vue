@@ -63,6 +63,15 @@
         {{ form.realEstate.address }}
       </el-descriptions-item>
     </el-descriptions>
+    <el-input
+      v-model="textarea"
+      type="textarea"
+      :rows="2"
+      placeholder="请输入备注"
+      required
+    >
+      >
+    </el-input>
     <div slot="footer" class="dialog-footer">
       <el-button type="danger" size="small" @click="confirm(true)">
         不通过审核
@@ -82,6 +91,7 @@
     name: 'BindEdit',
     data() {
       return {
+        textarea: '',
         form: {
           realEstate: {
             projectName: '',
@@ -116,10 +126,12 @@
       async confirm(value) {
         const form = this.form.realEstateReview
         delete form.reviewId
+        form.evaluate = this.textarea
         form.userId = this.form.userInfo.userId
         value ? (form.reviewStatus = 3) : (form.reviewStatus = 2)
         const time = new Date()
         form.reviewTime = parseTime(time)
+        console.log(JSON.stringify(form))
         const { msg } = await reviewRealEstate(form)
         //   this.$baseMessage(msg, 'success')
         this.dialogFormVisible = false
