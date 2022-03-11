@@ -53,3 +53,29 @@ export function updateUserInfo(data) {
     data,
   })
 }
+
+// /userEstateMap/getByQuery
+// 获取绑定的地产信息
+// estateId (string, optional): 房产id 或者 楼板id ,
+// estateType (integer, optional): 1-房产信息 2-楼盘信息 ,
+// roleId (string, optional): 用户角色 2-户主 3-开发商 4-驻场人员 ,
+// userId (string, optional): 驻场人员id
+export function getByQuery(data) {
+  return request({
+    url: '/userEstateMap/getByQuery',
+    method: 'post',
+    data,
+  })
+}
+//驻场人员新增地产或房产信息
+// estateId (string, optional): 房产id 或者 楼板id ,
+// estateType (integer, optional): 1-房产信息 2-楼盘信息 ,
+// roleId (string, optional): 用户角色 2-户主 3-开发商 4-驻场人员 ,
+// userId (string, optional): 驻场人员id
+export function addUserBusinessEstate(data) {
+  return request({
+    url: '/userEstateMap/addUserBusinessEstate',
+    method: 'post',
+    data,
+  })
+}

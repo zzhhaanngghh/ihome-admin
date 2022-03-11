@@ -125,6 +125,16 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
+      {
+        path: 'bind',
+        name: 'BuildingBind',
+        component: () => import('@/views/building/bind'),
+        meta: {
+          title: '映射房源',
+          icon: 'tree',
+          permissions: ['admin'],
+        },
+      },
     ],
   },
   {
