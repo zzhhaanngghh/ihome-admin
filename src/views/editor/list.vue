@@ -54,20 +54,22 @@
         show-overflow-tooltip
         prop="infoId"
         label="资讯ID"
-        width="200"
+        width="300"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="标题"
         prop="title"
+        width="300"
       ></el-table-column>
       <!-- subTitle -->
       <el-table-column
         show-overflow-tooltip
         label="子标题"
         prop="subTitle"
+        width="300"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="预览图">
+      <el-table-column show-overflow-tooltip label="预览图" width="100">
         <template #default="{ row }">
           <el-image
             :preview-src-list="imageList"

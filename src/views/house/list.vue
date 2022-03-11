@@ -138,19 +138,9 @@
           pageSize: 10,
           queryBean: {},
         },
-        // queryBean: { estateName: '' },
         show: true,
         house: {},
       }
-
-      // "address": "string",
-      //   "building": 0,
-      //   "estateId": "string",
-      //   "estateName": "string",
-      //   "estateType": "string",
-      //   "num": 0,
-      //   "projectName": "string",
-      //   "unit": 0
     },
     computed: {
       height() {
@@ -165,12 +155,6 @@
       setSelectRows(val) {
         this.selectRows = val
       },
-      // handleAdd() {
-      //   this.$refs['edit'].showEdit()
-      // },
-      // handleEdit(row) {
-      //   this.$refs['edit'].showEdit(row)
-      // },
       handleDelete(row) {
         if (row.id) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {

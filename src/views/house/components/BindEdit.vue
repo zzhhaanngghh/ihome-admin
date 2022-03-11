@@ -13,11 +13,6 @@
       border
       :model="form"
     >
-      <template slot="extra">
-        <el-button type="primary" size="small" @click="confirm">
-          通过审核
-        </el-button>
-      </template>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-document"></i>
@@ -69,13 +64,19 @@
       </el-descriptions-item>
     </el-descriptions>
     <div slot="footer" class="dialog-footer">
-      <el-button @click="close">关 闭</el-button>
+      <el-button type="danger" size="small" @click="confirm(true)">
+        不通过审核
+      </el-button>
+      <el-button type="primary" size="small" @click="confirm(false)">
+        通过审核
+      </el-button>
     </div>
   </el-dialog>
 </template>
 
 <script>
   import { reviewRealEstate } from '@/api/house'
+  import { parseTime } from '@/utils/index'
 
   export default {
     name: 'BindEdit',
@@ -98,14 +99,6 @@
     },
     created() {},
     methods: {
-      formatDate(date) {
-        let y = date.getFullYear()
-        let m = date.getMonth() + 1
-        m = m < 10 ? '0' + m : m
-        let d = date.getDate()
-        d = d < 10 ? '0' + d : d
-        return y + '-' + m + '-' + d
-      },
       showEdit(row) {
         if (!row) {
           this.title = '添加'
@@ -120,13 +113,13 @@
         this.dialogFormVisible = false
         this.$emit('fetch-data')
       },
-      async confirm() {
+      async confirm(value) {
         const form = this.form.realEstateReview
         delete form.reviewId
-        form.reviewStatus = '2'
-        const reviewTime = new Date()
-        // form.reviewTime = this.formatDate(reviewTime)
-        form.reviewTime = reviewTime
+        form.userId = this.form.userInfo.userId
+        value ? (form.reviewStatus = 3) : (form.reviewStatus = 2)
+        const time = new Date()
+        form.reviewTime = parseTime(time)
         const { msg } = await reviewRealEstate(form)
         //   this.$baseMessage(msg, 'success')
         this.dialogFormVisible = false

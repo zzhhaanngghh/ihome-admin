@@ -81,17 +81,25 @@
         width="80"
         :formatter="formatterStatus"
       >
-        <!-- <template slot-scope="{ row }">
-          <el-tag :type="row.reviewStatus | statusFilter">
+        <template slot-scope="{ row }">
+          <el-tag
+            :type="
+              row.reviewStatus == '1'
+                ? 'info'
+                : row.reviewStatus == '2'
+                ? 'success'
+                : 'error'
+            "
+          >
             {{ row.reviewStatus }}
           </el-tag>
-        </template> -->
+        </template>
       </el-table-column>
       <el-table-column
         show-overflow-tooltip
         prop="realEstateReview.reviewTime"
         label="审核时间"
-        width="100"
+        width="200"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -129,14 +137,14 @@
       BindEdit,
     },
     filters: {
-      statusFilter(status) {
-        const statusMap = {
-          1: 'success',
-          0: 'info',
-          2: 'error',
-        }
-        return statusMap[status]
-      },
+      // statusFilter(status) {
+      //   const statusMap = {
+      //     待审核: 'info',
+      //     已通过: 'success',
+      //     未通过: 'error',
+      //   }
+      //   return statusMap[status]
+      // },
     },
     data() {
       return {
@@ -166,7 +174,7 @@
     mounted() {},
     methods: {
       formatterStatus(row) {
-        const status = row.realEstateReview.reviewStatus
+        let status = row.realEstateReview.reviewStatus
         switch (status) {
           case 1:
             return '待审核'
