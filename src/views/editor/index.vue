@@ -163,10 +163,10 @@
               'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
             if (condition == '2') {
               let pushData = {}
-              pushData.agreeId = '8090'
+              pushData.agreementId = '123123123124'
               pushData.text = this.form.content
               console.log(JSON.stringify(pushData))
-              addUserAgreement(pushData).then((res) => {
+              modUserAgreement(pushData).then((res) => {
                 console.log(res)
                 this.$notify({
                   title: 'Success',

@@ -79,22 +79,26 @@ instance.interceptors.response.use(
   (response) => {
     if (loadingInstance) loadingInstance.close()
     const { data, config } = response
-    const { message } = data
+    const { message, status } = data
     // 操作正常Code数组
-    // const codeVerificationArray = isArray(successCode)
-    // /  ? [...successCode]
-    //   : [...[successCode]]
+    const codeVerificationArray = isArray(successCode)
+      ? [...successCode]
+      : [...[successCode]]
     // 是否操作正常
-    // if (codeVerificationArray.includes(code)) {
-    if (message == '成功') {
+    if (codeVerificationArray.includes(status)) {
+      console.log(status)
+      console.log(codeVerificationArray)
+      // if (message == '成功') {
       // console.log(response)
       return response
     } else {
-      handleCode(20005, message)
-      return Promise.reject(
-        '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
-          'Error'
-      )
+      return response
+      // handleCode(20005, message)
+      // return Promise.reject(
+      //   '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
+      //     'Error'
+      // )
+      // return response
     }
   },
   (error) => {

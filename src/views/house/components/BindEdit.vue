@@ -131,10 +131,16 @@
         const time = new Date()
         form.reviewTime = parseTime(time)
         console.log(JSON.stringify(form))
-        const { msg } = await reviewRealEstate(form)
+        const { data } = await reviewRealEstate(form)
         //   this.$baseMessage(msg, 'success')
-        this.dialogFormVisible = false
-        this.$emit('fetch-data')
+        console.log(data)
+        if (data.status === 0) {
+          this.dialogFormVisible = false
+          this.$emit('fetch-data')
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+
         //   this.form = this.$options.data().form
       },
     },
