@@ -22,13 +22,10 @@
           name="file"
           :http-request="uploadImage"
         >
-          <!-- <img v-if="form.imageUrl" :src="form.imageUrl" class="pix" />
-          <i v-else class="el-icon-plus"></i> -->
           <el-button size="small" type="primary" icon="el-icon-upload">
             点击上传
           </el-button>
         </el-upload>
-        <!-- <el-input v-model="form.imageUrl" maxlength="20"></el-input> -->
       </el-form-item>
       <el-form-item label="内容" prop="content" class="vab-quill-content">
         <vab-quill
@@ -44,7 +41,6 @@
     </el-form>
     <el-dialog title="预览效果" :visible.sync="dialogTableVisible">
       <div style="min-height: 60vh">
-        <!-- <h1 class="news-title">{{ form.title }}</h1> -->
         <div class="news-content" v-html="form.content"></div>
       </div>
     </el-dialog>
@@ -53,8 +49,13 @@
 
 <script>
   import vabQuill from '@/plugins/vabQuill'
-  import { addUserAgreement, setInfo, addRealTimeInfo } from '@/api/info'
-  import { upload, download } from '@/api/upload'
+  import {
+    modUserAgreement,
+    addUserAgreement,
+    setInfo,
+    addRealTimeInfo,
+  } from '@/api/info'
+  import { upload } from '@/api/upload'
   export default {
     name: 'Editor',
     components: { vabQuill },
@@ -162,9 +163,9 @@
               'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
             if (condition == '2') {
               let pushData = {}
-              pushData.agreeId =
-                'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
+              pushData.agreeId = '8090'
               pushData.text = this.form.content
+              console.log(JSON.stringify(pushData))
               addUserAgreement(pushData).then((res) => {
                 console.log(res)
                 this.$notify({

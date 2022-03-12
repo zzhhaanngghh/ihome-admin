@@ -23,7 +23,16 @@ export function setInfo(data) {
 export function addUserAgreement(data) {
   return request({
     url: '/user/addUserAgreement',
-    method: 'get',
-    params: data,
+    method: 'post',
+    data,
+  })
+}
+
+// 新建协议
+export function modUserAgreement(data) {
+  return request({
+    url: '/user/modUserAgreement',
+    method: 'post',
+    data,
   })
 }

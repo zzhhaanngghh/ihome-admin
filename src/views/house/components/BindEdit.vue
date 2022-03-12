@@ -91,7 +91,7 @@
     name: 'BindEdit',
     data() {
       return {
-        textarea: '',
+        textarea: '通过审核',
         form: {
           realEstate: {
             projectName: '',
@@ -125,7 +125,6 @@
       },
       async confirm(value) {
         const form = this.form.realEstateReview
-        delete form.reviewId
         form.evaluate = this.textarea
         form.userId = this.form.userInfo.userId
         value ? (form.reviewStatus = 3) : (form.reviewStatus = 2)
