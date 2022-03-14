@@ -1,5 +1,10 @@
 <template>
-  <el-dialog :title="title" :visible.sync="dialogFormVisible" @close="close">
+  <el-dialog
+    width="70%"
+    :title="title"
+    :visible.sync="dialogFormVisible"
+    @close="close"
+  >
     <div class="card-container">
       <el-card shadow="hover" class="card">
         <vab-query-form>
@@ -31,9 +36,16 @@
             prop="base.buildingCategory"
             width="100px"
           ></el-table-column>
+          <el-table-column
+            show-overflow-tooltip
+            label="销售状态"
+            prop="estateStatus"
+          ></el-table-column>
           <el-table-column width="100px" show-overflow-tooltip label="操作">
             <template #default="{ row }">
-              <el-button type="text" @click="handleUnbind(row)">解绑</el-button>
+              <el-button type="text" @click="handleUnbindBuilding(row)">
+                解绑
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -47,7 +59,69 @@
           @size-change="BuildingHandleSizeChange"
         ></el-pagination>
       </el-card>
-      <el-card shadow="hover" class="card"></el-card>
+      <el-card shadow="hover" class="card">
+        <vab-query-form>
+          <el-button icon="el-icon-plus" type="primary" @click="showHouseBind">
+            绑定房源
+          </el-button>
+        </vab-query-form>
+        <el-table
+          v-loading="listLoading"
+          :data="list"
+          :element-loading-text="elementLoadingText"
+          :height="height"
+        >
+          <el-table-column
+            show-overflow-tooltip
+            prop="estateName"
+            label="地产名称"
+            width="100"
+          ></el-table-column>
+
+          <el-table-column
+            show-overflow-tooltip
+            label="房屋类型"
+            prop="estateType"
+            width="120"
+          ></el-table-column>
+
+          <el-table-column
+            show-overflow-tooltip
+            label="楼栋"
+            prop="building"
+            width="80"
+          ></el-table-column>
+
+          <el-table-column
+            show-overflow-tooltip
+            label="单元"
+            prop="unit"
+            width="80"
+          ></el-table-column>
+          <el-table-column
+            show-overflow-tooltip
+            label="房间号"
+            prop="num"
+            width="80"
+          ></el-table-column>
+          <el-table-column width="100px" show-overflow-tooltip label="操作">
+            <template #default="{ row }">
+              <el-button type="text" @click="handleUnbindHouse(row)">
+                解绑
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+        <el-pagination
+          :background="background"
+          :current-page="queryForm.pageNum"
+          :layout="layout"
+          :page-size="queryForm.pageSize"
+          :total="total"
+          @current-change="handleCurrentChange"
+          @size-change="handleSizeChange"
+        ></el-pagination>
+      </el-card>
     </div>
     <!-- 地产对话框 -->
     <el-dialog
@@ -58,7 +132,6 @@
     >
       <vab-query-form>
         <el-form
-          ref="form"
           :model="buildingQueryForm"
           :inline="true"
           @submit.native.prevent
@@ -74,7 +147,7 @@
               icon="el-icon-search"
               type="primary"
               native-type="submit"
-              @click="handleQuery"
+              @click="handleBuildingQuery"
             >
               查询
             </el-button>
@@ -97,7 +170,6 @@
           show-overflow-tooltip
           label="开盘时间"
           prop="base.openingQuotation"
-          width="100px"
         ></el-table-column>
         <el-table-column
           show-overflow-tooltip
@@ -118,7 +190,9 @@
         ></el-table-column>
         <el-table-column show-overflow-tooltip label="操作" width="180px">
           <template #default="{ row }">
-            <el-button type="text" @click="handleBind(row)">绑定</el-button>
+            <el-button type="text" @click="handleBindBuilding(row)">
+              绑定
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -136,30 +210,26 @@
     <el-dialog
       title="选择绑定的房源"
       :visible.sync="bindHouseDialogFormVisible"
+      append-to-body
       @close="houseClose"
     >
       <vab-query-form>
-        <el-form
-          ref="form"
-          :model="queryForm.queryBean"
-          :inline="true"
-          @submit.native.prevent
-        >
+        <el-form :model="houseQueryForm" :inline="true" @submit.native.prevent>
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.estateType"
+              v-model.trim="houseQueryForm.queryBean.estateType"
               placeholder="房源类型"
             />
           </el-form-item>
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.building"
+              v-model.trim="houseQueryForm.queryBean.building"
               placeholder="楼栋号"
             />
           </el-form-item>
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.estateName"
+              v-model.trim="houseQueryForm.queryBean.estateName"
               placeholder="房源名称"
             />
           </el-form-item>
@@ -168,7 +238,7 @@
               icon="el-icon-search"
               type="primary"
               native-type="submit"
-              @click="handleQuery"
+              @click="handleHouseQuery"
             >
               查询
             </el-button>
@@ -176,10 +246,10 @@
         </el-form>
       </vab-query-form>
       <el-table
-        v-loading="listLoading"
-        :data="list"
+        v-loading="houseListLoading"
+        :data="houseList"
         :element-loading-text="elementLoadingText"
-        :height="height"
+        :height="houseHeight"
       >
         <el-table-column
           show-overflow-tooltip
@@ -225,15 +295,22 @@
           prop="address"
           label="地址"
         ></el-table-column>
+        <el-table-column width="100px" show-overflow-tooltip label="操作">
+          <template #default="{ row }">
+            <el-button type="text" @click="handleBindHouse(row)">
+              绑定
+            </el-button>
+          </template>
+        </el-table-column>
       </el-table>
       <el-pagination
         :background="background"
-        :current-page="queryForm.pageNum"
+        :current-page="houseQueryForm.pageNum"
         :layout="layout"
-        :page-size="queryForm.pageSize"
-        :total="total"
-        @current-change="handleCurrentChange"
-        @size-change="handleSizeChange"
+        :page-size="houseQueryForm.pageSize"
+        :total="housesTotal"
+        @current-change="handleHouseCurrentChange"
+        @size-change="handleHouseSizeChange"
       ></el-pagination>
     </el-dialog>
   </el-dialog>
@@ -247,7 +324,15 @@
     components: {},
     data() {
       return {
-        //
+        //已绑定的房源列表
+        list: [],
+        listLoading: true,
+        total: 0,
+        queryForm: {
+          pageNum: 1,
+          pageSize: 10,
+          queryBean: {},
+        },
         //已绑定的地产列表
         bindBuildingLoading: false,
         bindBuildingList: [],
@@ -271,10 +356,10 @@
           queryBean: {},
         },
         //房源对话框
-        list: [],
-        listLoading: true,
-        total: 0,
-        queryForm: {
+        houseList: [],
+        houseListLoading: true,
+        housesTotal: 0,
+        houseQueryForm: {
           pageNum: 1,
           pageSize: 10,
           queryBean: {},
@@ -292,14 +377,18 @@
       bindBuildingHeight() {
         return this.$baseTableHeight()
       },
+      houseHeight() {
+        return this.$baseTableHeight()
+      },
       height() {
         return this.$baseTableHeight()
       },
     },
     created() {
-      this.fetchData()
+      this.fetchBuildingData()
       this.bindBuildingFetchData()
       this.fetchHouseData()
+      this.fetchData()
     },
     methods: {
       showEdit(row) {
@@ -307,8 +396,7 @@
           console.log('未选择对应row')
         } else {
           this.title = '配置地产或房源'
-          console.log(row)
-          this.form = Object.assign({}, row)
+          //获取当前行的绑定数据
         }
         this.dialogFormVisible = true
       },
@@ -327,11 +415,13 @@
       houseClose() {
         this.bindHouseDialogFormVisible = false
       },
-      handleBind() {},
-      handleUnbind(row) {},
+      handleBindBuilding(row) {},
+      handleUnbindBuilding(row) {},
+      handleBindHouse(row) {},
+      handleUnbindHouse(row) {},
       BuildingHandleSizeChange(val) {
         this.buildingQueryForm.pageSize = val
-        this.fetchData()
+        this.fetchBuildingData()
       },
       bindBuildingHandleSizeChange(val) {
         this.bindBuildingQueryForm.pageSize = val
@@ -339,17 +429,75 @@
       },
       BuildingHandleCurrentChange(val) {
         this.buildingQueryForm.pageNum = val
-        this.fetchData()
+        this.fetchBuildingData()
       },
       bindBuildingHandleCurrentChange(val) {
         this.bindBuildingQueryForm.pageNum = val
         this.bindBuildingFetchData()
       },
-      handleQuery() {
+      handleBuildingQuery() {
+        this.fetchBuildingData()
+      },
+      handleHouseSizeChange(val) {
+        this.houseQueryForm.pageSize = val
+        this.fetchHouseData()
+      },
+      handleHouseCurrentChange(val) {
+        this.houseQueryForm.pageNum = val
+        this.fetchHouseData()
+      },
+      handleHouseQuery() {
+        this.houseQueryForm.pageNum = 1
+        this.fetchHouseData()
+      },
+      //获取所有房源列表
+      async fetchHouseData() {
+        this.houseListLoading = true
+        const { data } = await fetchHouseList(this.houseQueryForm)
+        const { body } = data
+        this.houseList = body.data
+        this.$baseNotify(
+          '单页房源数据获取完毕！',
+          '成功',
+          'success',
+          'top-right'
+        )
+        this.housesTotal = body.totalSize
+        setTimeout(() => {
+          this.houseListLoading = false
+        }, 500)
+      },
+      handleSizeChange(val) {
+        this.queryForm.pageSize = val
         this.fetchData()
       },
-      // 获取单页地产列表
+      handleCurrentChange(val) {
+        this.queryForm.pageNum = val
+        this.fetchData()
+      },
+      handleQuery() {
+        this.queryForm.pageNum = 1
+        this.fetchData()
+      },
+      //获取已绑定房源列表
       async fetchData() {
+        this.listLoading = true
+        const { data } = await fetchHouseList(this.queryForm)
+        const { body } = data
+        this.list = body.data
+        this.$baseNotify(
+          '已绑定房源数据获取完毕！',
+          '成功',
+          'success',
+          'top-right'
+        )
+        this.total = body.totalSize
+        setTimeout(() => {
+          this.listLoading = false
+        }, 500)
+      },
+      // 获取单页地产列表
+      async fetchBuildingData() {
         this.buildingListLoading = true
         const { data } = await fetchBuildingList(this.buildingQueryForm)
         const { body, message } = data
@@ -357,7 +505,12 @@
           const { data, totalSize } = body
           this.buildingTotal = totalSize
           this.buildingList = data
-          this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+          this.$baseNotify(
+            '单页地产数据获取完毕！',
+            '成功',
+            'success',
+            'top-right'
+          )
           console.log(data)
         }
         this.buildingListLoading = false
@@ -371,7 +524,12 @@
           const { data, totalSize } = body
           this.bindBuildingTotal = totalSize
           this.bindBuildingList = data
-          this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+          this.$baseNotify(
+            '已绑定数据获取完毕！',
+            '成功',
+            'success',
+            'top-right'
+          )
         }
         this.bindBuildingLoading = false
       },

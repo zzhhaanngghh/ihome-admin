@@ -211,7 +211,12 @@
         this.list = body.data
         // data.forEach((item, index) => {})
         this.total = body.totalSize
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+        this.$baseNotify(
+          '驻场人员数据获取完毕！',
+          '成功',
+          'success',
+          'top-right'
+        )
         setTimeout(() => {
           this.listLoading = false
         }, 500)
