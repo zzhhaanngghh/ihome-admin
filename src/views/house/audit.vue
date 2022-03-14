@@ -1,6 +1,6 @@
 <template>
   <div class="list-container">
-    <el-divider>展示所有已添加好的房屋信息，可操作查询</el-divider>
+    <el-divider>房屋审核</el-divider>
     <vab-query-form>
       <el-form
         ref="form"
@@ -79,21 +79,7 @@
         label="审核状态"
         width="80"
         :formatter="formatterStatus"
-      >
-        <!-- <template slot-scope="{ row }">
-          <el-tag
-            :type="
-              row.reviewStatus == '1'
-                ? 'info'
-                : row.reviewStatus == '2'
-                ? 'success'
-                : 'error'
-            "
-          >
-            {{ row.reviewStatus }}
-          </el-tag>
-        </template> -->
-      </el-table-column>
+      ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         prop="realEstateReview.reviewTime"
@@ -135,16 +121,6 @@
     components: {
       BindEdit,
     },
-    filters: {
-      // statusFilter(status) {
-      //   const statusMap = {
-      //     待审核: 'info',
-      //     已通过: 'success',
-      //     未通过: 'error',
-      //   }
-      //   return statusMap[status]
-      // },
-    },
     data() {
       return {
         list: [],
@@ -152,14 +128,12 @@
         layout: 'total, sizes, prev, pager, next, jumper',
         total: 0,
         background: true,
-        selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
           pageNum: 1,
           pageSize: 10,
           queryBean: {},
         },
-        show: true,
       }
     },
     computed: {
@@ -183,9 +157,6 @@
             return '未通过'
         }
       },
-      // handleAdd() {
-      //   this.$refs['edit'].showEdit()
-      // },
       handleEdit(row) {
         this.$refs['edit'].showEdit(row)
       },
@@ -222,7 +193,7 @@
         const temp = body.data
         this.list = temp
         this.total = body.totalSize
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+        this.$baseNotify('审核数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false
         }, 500)

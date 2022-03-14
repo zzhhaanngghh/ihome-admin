@@ -111,7 +111,7 @@ const actions = {
     }
   },
   async logout({ dispatch }) {
-    // await logout(state.accessToken)
+    await logout()
     await dispatch('resetAccessToken')
     await resetRouter()
   },

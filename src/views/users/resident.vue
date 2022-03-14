@@ -1,6 +1,6 @@
 <template>
   <div class="list-container">
-    <el-divider>展示所有驻场人员信息</el-divider>
+    <el-divider>驻场人员管理</el-divider>
 
     <vab-query-form>
       <vab-query-form-left-panel :span="12">

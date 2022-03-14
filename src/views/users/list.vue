@@ -134,17 +134,22 @@
     mounted() {},
     methods: {
       formatterType(row) {
-        const type = row.roleId
+        let type = row.roleId
+        console.log(
+          '%c [ row.roleId ]-138',
+          'font-size:13px; background:pink; color:#bf2c9f;',
+          row.roleId
+        )
         switch (type) {
-          case 1:
+          case '1':
             return '游客'
-          case 2:
+          case '2':
             return '业主'
-          case 3:
+          case '3':
             return '开发商'
-          case 4:
+          case '4':
             return '驻场人员'
-          case 5:
+          case '5':
             return '管理员'
         }
       },
