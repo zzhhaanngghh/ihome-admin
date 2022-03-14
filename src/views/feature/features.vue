@@ -1,16 +1,20 @@
 <template>
   <div class="list-container">
-    <el-divider>映射树</el-divider>
+    <el-divider>检查项维护树</el-divider>
     <map-tree
       v-if="treeData.length"
-      :data="treeData"
-      :building_drop="buildingDrops"
-      :house_drop="houseDrops"
+      :data.sync="treeData"
+      :usual_drop="buildingDrops"
+      :end_drop="houseDrops"
+      :delete_node="deleteNode"
+      :rename="rename"
+      :add_node="addNode"
     ></map-tree>
   </div>
 </template>
 <script>
   import MapTree from '@/components/MapTree'
+  import { getAllPart, addPart, deleteById, updatePart } from '@/api/tree'
   export default {
     name: 'BuildingList',
     components: { MapTree },
@@ -20,14 +24,26 @@
         treeData: [],
         buildingDrops: [
           {
-            op: 'add',
-            value: '添加房源',
+            op: 'addCheckPoint',
+            value: '添加检查项',
+          },
+          {
+            op: 'rename',
+            value: '重命名',
+          },
+          {
+            op: 'rm',
+            value: '删除该节点',
           },
         ],
         houseDrops: [
           {
+            op: 'rename',
+            value: '重命名',
+          },
+          {
             op: 'rm',
-            value: '删除房源',
+            value: '删除该节点',
           },
         ],
       }
@@ -35,54 +51,24 @@
     computed: {},
     created() {},
     mounted() {
-      // getTreeList()
-      // 扁平数据 变成 多层数据 递归数据
-      const data = {}
-      // this.treeData = [...data.parent, ...data.child]
-      this.treeData = [
-        {
-          isLeaf: false,
-          parentId: '0',
-          partId: '55',
-          partLevel: 0,
-          partName: '公建芯造',
-          sort: 0,
-        },
-        {
-          isLeaf: true,
-          parentId: '0',
-          partId: '123',
-          partLevel: 0,
-          partName: '房屋芯造',
-          sort: 0,
-        },
-        {
-          isLeaf: true,
-          parentId: '123',
-          partId: '321',
-          partLevel: 1,
-          partName: 'leaf 2 1',
-          sort: 0,
-        },
-
-        {
-          isLeaf: true,
-          parentId: '55',
-          partId: '1',
-          partLevel: 1,
-          partName: '九栋',
-          sort: 0,
-        },
-        {
-          isLeaf: false,
-          parentId: '1',
-          partId: '2',
-          partLevel: 3,
-          partName: '1208室',
-          sort: 0,
-        },
-      ]
+      this.fetchTree()
     },
-    methods: {},
+    methods: {
+      async deleteNode(id) {
+        let push = {}
+        push.partId = id
+        const { data: res } = await deleteById(push)
+      },
+      async rename(item) {
+        const { data: res } = await updatePart(item)
+      },
+      async fetchTree() {
+        const { data: res } = await getAllPart()
+        this.treeData = res.body
+      },
+      async addNode(node) {
+        const { data: res } = await addPart(node)
+      },
+    },
   }
 </script>
