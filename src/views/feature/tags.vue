@@ -32,7 +32,7 @@
         type="success"
         closable
         :disable-transitions="false"
-        @close="handleClose(tag)"
+        @close="handleClose1(tag)"
       >
         {{ tag.constantValue }}
       </el-tag>
@@ -49,14 +49,39 @@
         + 新建信息标签
       </el-button>
     </el-card>
+    <el-card shadow="hover" class="card">
+      <el-divider content-position="left">招募令技能管理</el-divider>
+      <el-tag
+        v-for="tag in dynamicTags2"
+        :key="tag.skillId"
+        closable
+        :disable-transitions="false"
+        @close="handleClose2(tag)"
+      >
+        {{ tag.skillName }}
+      </el-tag>
+      <el-input
+        v-if="inputVisible2"
+        ref="saveTagInput2"
+        v-model="inputValue2"
+        class="input-new-tag"
+        size="small"
+        @keyup.enter.native="handleInputConfirm2"
+        @blur="handleInputConfirm2"
+      ></el-input>
+      <el-button v-else class="button-new-tag" size="small" @click="showInput2">
+        + 新建技能
+      </el-button>
+    </el-card>
   </div>
 </template>
 
 <script>
   import { getByType, addConstant } from '@/api/tag'
+  import { addSkill, getAllSkill } from '@/api/skill'
   import { uuid } from '@/utils/index'
   export default {
-    name: 'WishWanted',
+    name: 'Tags',
     data() {
       return {
         dynamicTags: [],
@@ -65,13 +90,59 @@
         dynamicTags1: [],
         inputVisible1: false,
         inputValue1: '',
+        dynamicTags2: [],
+        inputVisible2: false,
+        inputValue2: '',
       }
     },
     created() {
       this.fetchData()
       this.fetchData1()
+      this.fetchData2()
     },
     methods: {
+      handleClose2(tag) {
+        this.dynamicTags2.splice(this.dynamicTags2.indexOf(tag), 1)
+      },
+
+      showInput2() {
+        this.inputVisible2 = true
+        this.$nextTick((_) => {
+          this.$refs.saveTagInput2.$refs.input.focus()
+        })
+      },
+
+      handleInputConfirm2() {
+        let inputValue = this.inputValue2
+        if (inputValue) {
+          this.addData2(inputValue)
+        }
+        this.inputVisible2 = false
+        this.inputValue2 = ''
+      },
+      async fetchData2() {
+        // this.listLoading = true
+        const { data } = await getAllSkill()
+        this.dynamicTags2 = data.body
+        console.log(data.body)
+        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+        setTimeout(() => {
+          this.listLoading = false
+        }, 500)
+      },
+      async addData2(inputValue) {
+        let item = {}
+        item.skillId = uuid(32)
+        item.skillName = inputValue
+        const { data } = await addSkill(item)
+        if (data.message == '成功') {
+          this.$baseNotify('创建成功', '成功', 'success', 'top-right')
+          this.fetchData2()
+        }
+        setTimeout(() => {
+          this.listLoading = false
+        }, 500)
+      },
       handleClose(tag) {
         this.dynamicTags.splice(this.dynamicTags.indexOf(tag), 1)
       },

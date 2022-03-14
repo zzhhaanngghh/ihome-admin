@@ -45,7 +45,7 @@
           parentId: '0',
           partId: '55',
           partLevel: 0,
-          partName: '轻松之都',
+          partName: '公建芯造',
           sort: 0,
         },
         {
@@ -53,7 +53,7 @@
           parentId: '0',
           partId: '123',
           partLevel: 0,
-          partName: '御膳房',
+          partName: '房屋芯造',
           sort: 0,
         },
         {
