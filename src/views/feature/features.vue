@@ -16,7 +16,7 @@
   import MapTree from '@/components/MapTree'
   import { getAllPart, addPart, deleteById, updatePart } from '@/api/tree'
   export default {
-    name: 'BuildingList',
+    name: 'Features',
     components: { MapTree },
 
     data() {

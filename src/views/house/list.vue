@@ -125,7 +125,6 @@
     },
     data() {
       return {
-        imgShow: true,
         list: [],
         listLoading: true,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -138,8 +137,6 @@
           pageSize: 10,
           queryBean: {},
         },
-        show: true,
-        house: {},
       }
     },
     computed: {

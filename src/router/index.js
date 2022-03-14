@@ -191,8 +191,17 @@ export const asyncRoutes = [
         name: 'MapTree',
         component: () => import('@/views/feature/features'),
         meta: {
-          title: '功能树',
+          title: '检查项维护',
           icon: 'tree',
+        },
+      },
+      {
+        path: 'problem_tree',
+        name: 'Problem',
+        component: () => import('@/views/feature/problem'),
+        meta: {
+          title: '故障类型维护',
+          icon: 'question',
         },
       },
       {

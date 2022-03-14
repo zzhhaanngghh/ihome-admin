@@ -48,7 +48,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -184,9 +183,6 @@
             return '未通过'
         }
       },
-      setSelectRows(val) {
-        this.selectRows = val
-      },
       // handleAdd() {
       //   this.$refs['edit'].showEdit()
       // },
@@ -194,24 +190,15 @@
         this.$refs['edit'].showEdit(row)
       },
       handleDelete(row) {
-        if (row.id) {
+        if (row.userInfo.userId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')
             this.fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
+          this.$baseMessage('未选中任何行', 'error')
+          return false
         }
       },
       handleSizeChange(val) {
@@ -232,15 +219,8 @@
         console.log(this.queryForm)
         const { data } = await getPreviewList(this.queryForm)
         const { body } = data
-
         const temp = body.data
-        // for (let i = 0; i < temp.length; i++) {
-        //   if (temp[i].realEstateReview.isPass.isBlank()) {
-        //     temp[i].realEstateReview.isPass = '待审核'
-        //   }
-        // }
         this.list = temp
-        // data.forEach((item, index) => {})
         this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
