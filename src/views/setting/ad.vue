@@ -2,261 +2,137 @@
   <div class="container">
     <el-card shadow="hover" class="card">
       <el-divider content-position="left">首页广告位配置</el-divider>
-      <!-- <div class="ad-banner"> -->
-      <el-row type="flex" class="row-bg" justify="space-around">
-        <el-col :span="8">
-          <div class="grid-content bg-purple">
-            <el-input
-              v-model="link1"
-              placeholder="请输入外链1"
-              clearable
-              prefix-icon="el-icon-link"
-              :style="{ width: '100%' }"
-            ></el-input>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="grid-content bg-purple-light">
-            <el-upload
-              ref="field111"
-              :file-list="field111fileList"
-              :action="field111Action"
-              :auto-upload="false"
-              :before-upload="field111BeforeUpload"
-            >
-              <el-button size="small" type="primary" icon="el-icon-upload">
-                点击上传
-              </el-button>
-            </el-upload>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row type="flex" class="row-bg" justify="space-around">
-        <el-col :span="8">
-          <div class="grid-content bg-purple">
-            <el-input
-              v-model="link2"
-              placeholder="请输入外链2"
-              clearable
-              prefix-icon="el-icon-link"
-              :style="{ width: '100%' }"
-            ></el-input>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="grid-content bg-purple-light">
-            <el-upload
-              ref="field111"
-              :file-list="field111fileList"
-              :action="field111Action"
-              :auto-upload="false"
-              :before-upload="field111BeforeUpload"
-            >
-              <el-button size="small" type="primary" icon="el-icon-upload">
-                点击上传
-              </el-button>
-            </el-upload>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row type="flex" class="row-bg" justify="space-around">
-        <el-col :span="8">
-          <div class="grid-content bg-purple">
-            <el-input
-              v-model="link3"
-              placeholder="请输入外链3"
-              clearable
-              prefix-icon="el-icon-link"
-              :style="{ width: '100%' }"
-            ></el-input>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="grid-content bg-purple-light">
-            <el-upload
-              ref="field111"
-              :file-list="field111fileList"
-              :action="field111Action"
-              :auto-upload="false"
-              :before-upload="field111BeforeUpload"
-            >
-              <el-button size="small" type="primary" icon="el-icon-upload">
-                点击上传
-              </el-button>
-            </el-upload>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row type="flex" class="row-bg" justify="space-around">
-        <el-col :span="8">
-          <div class="grid-content bg-purple">
-            <el-input
-              v-model="link4"
-              placeholder="请输入外链4"
-              clearable
-              prefix-icon="el-icon-link"
-              :style="{ width: '100%' }"
-            ></el-input>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="grid-content bg-purple-light">
-            <el-upload
-              ref="field111"
-              :file-list="field111fileList"
-              :action="field111Action"
-              :auto-upload="false"
-              :before-upload="field111BeforeUpload"
-            >
-              <el-button size="small" type="primary" icon="el-icon-upload">
-                点击上传
-              </el-button>
-            </el-upload>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row type="flex" class="row-bg" justify="space-around">
-        <el-col :span="8">
-          <div class="grid-content bg-purple">
-            <el-input
-              v-model="link5"
-              placeholder="请输入外链5"
-              clearable
-              prefix-icon="el-icon-link"
-              :style="{ width: '100%' }"
-            ></el-input>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="grid-content bg-purple-light">
-            <el-upload
-              ref="field111"
-              :file-list="field111fileList"
-              :action="field111Action"
-              :auto-upload="false"
-              :before-upload="field111BeforeUpload"
-            >
-              <el-button size="small" type="primary" icon="el-icon-upload">
-                点击上传
-              </el-button>
-            </el-upload>
-          </div>
-        </el-col>
-      </el-row>
-      <el-row type="flex" class="row-bg" justify="space-around">
-        <el-col :span="8">
-          <div class="grid-content bg-purple">
-            <el-input
-              v-model="link6"
-              placeholder="请输入外链6"
-              clearable
-              prefix-icon="el-icon-link"
-              :style="{ width: '100%' }"
-            ></el-input>
-          </div>
-        </el-col>
-        <el-col :span="4">
-          <div class="grid-content bg-purple-light">
-            <el-upload
-              ref="field111"
-              :file-list="field111fileList"
-              :action="field111Action"
-              :auto-upload="false"
-              :before-upload="field111BeforeUpload"
-            >
-              <el-button size="small" type="primary" icon="el-icon-upload">
-                点击上传
-              </el-button>
-            </el-upload>
-          </div>
-        </el-col>
-      </el-row>
-      <!-- </div> -->
-    </el-card>
-    <!-- <el-card shadow="hover" class="card">
-      <el-divider content-position="left">产品价值观等配置</el-divider>
       <el-form
-        ref="ruleForm"
-        :model="ruleForm"
-        :rules="rules"
+        ref="dynamicValidateForm"
+        :model="dynamicValidateForm"
         label-width="100px"
-        class="demo-ruleForm"
+        class="demo-dynamic"
       >
-        <el-form-item label="平台信息ID" prop="baseId" required>
-          <el-input v-model.trim="ruleForm.baseId"></el-input>
-        </el-form-item>
+        <el-col :span="20" :offset="4">
+          <el-form-item
+            v-for="(domain, index) in dynamicValidateForm.domains"
+            :key="domain.key"
+            :label="'广告位' + index"
+            :prop="'domains.' + index + '.src'"
+            :rules="{
+              required: true,
+              message: '域名不能为空',
+              trigger: 'blur',
+            }"
+          >
+            <el-row :gutter="10">
+              <el-col :span="18">
+                <el-input
+                  v-model="domain.src"
+                  placeholder="请输入外链"
+                  clearable
+                  prefix-icon="el-icon-link"
+                  :style="{ width: '100%' }"
+                >
+                  <div slot="append">
+                    <el-upload
+                      ref="imageUrl"
+                      :file-list="imageUrlfileList"
+                      action="imageUrl"
+                      :before-upload="imageUrlBeforeUpload"
+                      name="file"
+                      :http-request="uploadImage"
+                      :show-file-list="false"
+                      :data="domain"
+                    >
+                      <el-button
+                        size="small"
+                        type="primary"
+                        icon="el-icon-upload"
+                      >
+                        点击上传
+                      </el-button>
+                    </el-upload>
+                  </div>
+                </el-input>
+              </el-col>
+              <el-col :span="4">
+                <el-button @click.prevent="removeDomain(domain)">
+                  删除
+                </el-button>
+              </el-col>
+            </el-row>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12" :offset="8">
+          <el-form-item>
+            <el-button
+              type="primary"
+              @click="submitForm('dynamicValidateForm')"
+            >
+              提交
+            </el-button>
 
-        <el-form-item label="使命" prop="productMission" required="">
-          <el-input
-            v-model.trim="ruleForm.productMission"
-            type="textarea"
-          ></el-input>
-        </el-form-item>
-        <el-form-item label="价值" prop="values" required>
-          <el-input v-model.trim="ruleForm.values" type="textarea"></el-input>
-        </el-form-item>
-        <el-form-item label="愿景" prop="vision" required>
-          <el-input v-model.trim="ruleForm.vision" type="textarea"></el-input>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="submitForm('ruleForm')">
-            配置
-          </el-button>
-          <el-button @click="resetForm('ruleForm')">重置</el-button>
-        </el-form-item>
+            <el-button @click="addAD">新增广告</el-button>
+            <el-button @click="resetForm('dynamicValidateForm')">
+              重置
+            </el-button>
+          </el-form-item>
+        </el-col>
       </el-form>
-    </el-card> -->
+    </el-card>
   </div>
 </template>
 <script>
   import { getInfo, setInfo } from '@/api/info'
+  import { upload } from '@/api/upload'
+  import _ from 'lodash'
   export default {
     name: 'Ad',
     data() {
       return {
-        show: true,
-        link1: '',
-        link2: '',
-        link3: '',
-        link4: '',
-        link5: '',
-        link6: '',
-        ruleForm: {
-          baseId: '',
-          productMission: '',
-          values: '',
-          vision: '',
-        },
-        rules: {
-          baseId: [
-            { required: true, message: '请输入平台ID', trigger: 'blur' },
-          ],
-          productMission: [
-            { required: true, message: '请输入产品使命', trigger: 'blur' },
-          ],
-          values: [
-            { required: true, message: '请输入产品价值', trigger: 'blur' },
-          ],
-          vision: [
-            { required: true, message: '请输入产品愿景', trigger: 'blur' },
+        dynamicValidateForm: {
+          domains: [
+            {
+              src: '',
+              pixId: '',
+              key: Date.now(),
+            },
           ],
         },
+        imageUrlfileList: [],
       }
     },
     created() {},
     mounted() {},
     methods: {
+      imageUrlBeforeUpload(file) {
+        let isRightSize = file.size / 1024 / 1024 < 2
+        if (!isRightSize) {
+          this.$message.error('文件大小超过 2MB')
+        }
+        return isRightSize
+      },
+      async uploadImage(param) {
+        const formData = new FormData()
+        formData.append('fileType', 1)
+        formData.append('file', param.file)
+        const { data } = await upload(formData)
+        if (data.message === '成功') {
+          this.$baseMessage('上传成功', 'success')
+        }
+        let key = param.data.key
+        let list = _.cloneDeep(this.dynamicValidateForm.domains)
+        let item = list.find((l) => l.key == key)
+        item.pixId = data.body.fileId
+        list = list.filter((l) => l.key !== key)
+        list.push(item)
+        this.dynamicValidateForm.domains = list
+        console.log(
+          '%c [ this.dynamicValidateForm.domains ]-128',
+          'font-size:13px; background:pink; color:#bf2c9f;',
+          this.dynamicValidateForm.domains
+        )
+      },
       submitForm(formName) {
         this.$refs[formName].validate((valid) => {
           if (valid) {
-            setInfo(this.ruleForm).then(() => {
-              this.$notify({
-                title: 'Success',
-                message: 'Created Successfully',
-                type: 'success',
-                duration: 2000,
-              })
-            })
+            alert('submit!')
           } else {
             console.log('error submit!!')
             return false
@@ -266,13 +142,26 @@
       resetForm(formName) {
         this.$refs[formName].resetFields()
       },
+      removeDomain(item) {
+        var index = this.dynamicValidateForm.domains.indexOf(item)
+        if (index !== -1) {
+          this.dynamicValidateForm.domains.splice(index, 1)
+        }
+      },
+      addAD() {
+        this.dynamicValidateForm.domains.push({
+          src: '',
+          key: Date.now(),
+          pixId: '',
+        })
+      },
     },
   }
 </script>
 <style lang="scss" scoped>
-  .ad-banner {
-    display: block;
-    overflow: auto;
+  .container {
+    display: flex;
+    flex-direction: column;
   }
   .row-bg {
     padding: 10px 0;

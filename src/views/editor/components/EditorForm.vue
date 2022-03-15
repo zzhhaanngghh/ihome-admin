@@ -54,9 +54,8 @@
 </template>
 
 <script>
-  import { Register, updateUserInfo } from '@/api/user'
   import vabQuill from '@/plugins/vabQuill'
-  import { upload, download } from '@/api/upload'
+  import { upload } from '@/api/upload'
   import { addNews, getNewsDetail } from '@/api/new'
   import { uuid, parseTime } from '@/utils/index'
   import store from '@/store'
