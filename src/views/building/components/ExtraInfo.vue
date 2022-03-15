@@ -5,13 +5,6 @@
     width="600px"
     @close="close"
   >
-    <vab-upload
-      ref="vabUpload"
-      url="/upload"
-      name="file"
-      :limit="6"
-      :size="2"
-    ></vab-upload>
     <el-card shadow="hover">
       <el-form
         ref="extraForm"
@@ -19,16 +12,27 @@
         :rules="rules"
         label-width="80px"
       >
-        <el-form-item label="地产名称" prop="floorName">
+        <el-form-item label="地产ID" prop="floorName">
           <el-input
-            v-model.trim="extraForm.floorName"
+            v-model.trim="extraForm.estateId"
             autocomplete="off"
+            disabled
           ></el-input>
         </el-form-item>
         <el-form-item label="样图" prop="imgs">
-          <el-button type="primary" @click="handleShow({ key: 'value' })">
-            点击上传
-          </el-button>
+          <el-upload
+            ref="imageUrl"
+            :file-list="imageUrlfileList"
+            action="imageUrl"
+            :before-upload="imageUrlBeforeUpload"
+            name="file"
+            :http-request="uploadImage"
+            multiple
+          >
+            <el-button size="small" type="primary" icon="el-icon-upload">
+              点击上传
+            </el-button>
+          </el-upload>
         </el-form-item>
         <el-row>
           <el-col :span="12">
@@ -50,7 +54,7 @@
         </el-row>
         <el-form-item label="地产标签">
           <el-select
-            v-model="buildingTagsValue"
+            v-model="extraForm.tags"
             multiple
             collapse-tags
             placeholder="请选择"
@@ -63,25 +67,23 @@
               :value="item.constantId"
             ></el-option>
           </el-select>
-          <!-- <el-input v-model.trim="extraForm.tags" autocomplete="off"></el-input> -->
         </el-form-item>
         <!-- 添加户型 -->
         <el-button @click="addHouse">新增户型</el-button>
         <el-form-item
           v-for="(house, index) in Houses"
           :key="house.key"
-          :label="'户型' + index"
-          :prop="'domains.' + index + '.value'"
+          label="户型ID"
+          :prop="'house.' + index + '.value'"
         >
           <el-input v-model="house.value" disabled></el-input>
           <el-button @click.prevent="removeHouseType(house)">删除</el-button>
         </el-form-item>
-        <!-- <el-input v-model.trim="extraForm.tags" autocomplete="off"></el-input> -->
       </el-form>
     </el-card>
     <div slot="footer" class="dialog-footer">
       <el-button @click="close">取 消</el-button>
-      <el-button type="primary" @click="save">添 加</el-button>
+      <el-button type="primary" @click="save">确 定</el-button>
     </div>
     <el-dialog
       append-to-body
@@ -96,12 +98,6 @@
         :rules="rules"
         label-width="100px"
       >
-        <!-- businessRealEstateId (string, optional): 地产id ,
-constructionArea (number, optional): 建筑面试 ,
-estatesTags (string, optional): 标签 通过常量表获取 type传 2 ,
-houseTypeId (string, optional): 户型id ,
-imgId (string, optional): 图片id ,
-price (integer, optional): 每平米价格 -->
         <el-row>
           <el-col :span="12">
             <el-form-item label="户型名称">
@@ -181,16 +177,13 @@ price (integer, optional): 每平米价格 -->
 </template>
 
 <script>
-  import { Register, updateUserInfo } from '@/api/user'
+  import { setExtraInfo } from '@/api/building'
   import { getByType, getHouseType } from '@/api/tag'
   import { addHouseType, getAllHouseType } from '@/api/house'
-  import { uuid } from '@/utils/index'
-  import VabUpload from './VabUpload.vue'
-  import { upload, download } from '@/api/upload'
+  import { upload } from '@/api/upload'
   import _ from 'lodash'
   export default {
     name: 'ExtraInfo',
-    components: { VabUpload },
     data() {
       return {
         buildingTags: [],
@@ -199,11 +192,11 @@ price (integer, optional): 每平米价格 -->
         buildingTagsValue: [],
         imageUrlfileList: [],
         extraForm: {
-          userName: '',
-          phone: '',
-          roleId: '4',
-          floorName: '',
-          password: '',
+          estateId: '',
+          imgs: [],
+          priceMax: 0,
+          priceMin: 0,
+          tags: [],
         },
         buildingVo: [],
         Houses: [],
@@ -239,7 +232,6 @@ price (integer, optional): 每平米价格 -->
         item.price = Number(this.houseTypeForm.price)
         item.constructionArea = Number(this.houseTypeForm.constructionArea)
         item.businessRealEstateId = this.buildingVo.floorId
-        item.houseTypeId = uuid(32)
         //处理estatesTags
         item.estatesTags = ''
         for (
@@ -264,14 +256,15 @@ price (integer, optional): 每平米价格 -->
             const { msg } = await addHouseType(item)
             this.$baseMessage(msg, 'success')
             this.$emit('fetch-data')
-            this.close()
+            this.Houses.push({
+              value: this.houseTypeForm.houseTypeId,
+              key: Date.now(),
+            })
+            this.closeHouseType()
           } else {
             return false
           }
         })
-      },
-      handleShow(data) {
-        this.$refs['vabUpload'].handleShow(data)
       },
       imageUrlBeforeUpload(file) {
         let isRightSize = file.size / 1024 / 1024 < 2
@@ -286,41 +279,61 @@ price (integer, optional): 每平米价格 -->
         formData.append('file', param.file)
         console.log(formData)
         const { data } = await upload(formData)
-        this.houseTypeForm.imgId = data.body.fileId
+        this.dialogHouseTypeVisible
+          ? (this.houseTypeForm.imgId = data.body.fileId)
+          : this.extraForm.imgs.push(data.body.fileId)
       },
       showEdit(row) {
         if (row) {
           this.title = '配置额外信息'
           this.show = true
-          console.log(row)
           this.buildingVo = Object.assign({}, row)
+          this.extraForm.estateId = row.floorId
         }
         this.dialogFormVisible = true
       },
       close() {
         this.$refs['extraForm'].resetFields()
-        this.extraForm = this.$options.data().extraForm
         this.dialogFormVisible = false
+        this.extraForm = {
+          estateId: '',
+          imgs: [],
+          priceMax: 0,
+          priceMin: 0,
+          tags: [],
+        }
       },
       closeHouseType() {
+        this.$refs['houseTypeForm'].resetFields()
         this.dialogHouseTypeVisible = false
+        this.houseTypeForm = {
+          businessRealEstateId: '',
+          constructionArea: 0,
+          estatesTags: '',
+          houseTypeId: '',
+          imgId: '',
+          price: 0,
+        }
       },
+      // 保存额外信息
       save() {
         this.$refs['extraForm'].validate(async (valid) => {
           if (valid) {
-            if (this.title == '添加驻场人员') {
-              const { msg } = await Register(this.extraForm)
-              this.$baseMessage(msg, 'success')
-              this.$emit('fetch-data')
-              this.close()
-            } else {
-              const { msg } = await updateUserInfo(this.extraForm)
-              this.$baseMessage(msg, 'success')
-              this.$emit('fetch-data')
-              this.close()
+            let item = _.cloneDeep(this.extraForm)
+            for (let index = 0; index < this.extraForm.tags.length; index++) {
+              item.tags = this.extraForm.tags[index] + ',' + item.tags
             }
-          } else {
-            return false
+            item.tags = item.tags.substring(0, item.tags.length - 1)
+            for (let index = 0; index < this.extraForm.imgs.length; index++) {
+              item.imgs = this.extraForm.imgs[index] + ',' + item.imgs
+            }
+            item.imgs = item.imgs.substring(0, item.imgs.length - 1)
+            item.priceMax = Number(item.priceMax)
+            item.priceMin = Number(item.priceMin)
+            const { msg } = await setExtraInfo(item)
+            this.$baseMessage(msg, 'success')
+            this.$emit('fetch-data')
+            this.close()
           }
         })
       },
@@ -351,10 +364,6 @@ price (integer, optional): 每平米价格 -->
       },
       addHouse() {
         this.dialogHouseTypeVisible = true
-        // this.Houses.push({
-        //   value: 'scss',
-        //   key: Date.now(),
-        // })
       },
     },
   }

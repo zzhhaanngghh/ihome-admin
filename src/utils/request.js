@@ -90,12 +90,11 @@ instance.interceptors.response.use(
       // console.log(response)
       return response
     } else {
-      // return response
-      // handleCode(20005, message)
-      // return Promise.reject(
-      //   '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
-      //     'Error'
-      // )
+      handleCode(20005, message)
+      return Promise.reject(
+        '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
+          'Error'
+      )
       return response
     }
   },
