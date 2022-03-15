@@ -16,7 +16,7 @@
             :prop="'domains.' + index + '.src'"
             :rules="{
               required: true,
-              message: '域名不能为空',
+              message: '外链不能为空！',
               trigger: 'blur',
             }"
           >

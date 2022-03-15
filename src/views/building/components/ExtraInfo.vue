@@ -69,15 +69,23 @@
           </el-select>
         </el-form-item>
         <!-- 添加户型 -->
-        <el-button @click="addHouse">新增户型</el-button>
+        <el-button type="primary" @click="addHouse">新增户型</el-button>
         <el-form-item
           v-for="(house, index) in Houses"
           :key="house.key"
           label="户型ID"
           :prop="'house.' + index + '.value'"
         >
-          <el-input v-model="house.value" disabled></el-input>
-          <el-button @click.prevent="removeHouseType(house)">删除</el-button>
+          <el-row :gutter="10">
+            <el-col :span="18">
+              <el-input v-model="house.value" disabled></el-input>
+            </el-col>
+            <el-col :span="4">
+              <el-button @click.prevent="removeHouseType(house)">
+                删除
+              </el-button>
+            </el-col>
+          </el-row>
         </el-form-item>
       </el-form>
     </el-card>
