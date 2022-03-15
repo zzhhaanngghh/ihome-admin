@@ -49,14 +49,18 @@
             size="medium"
           >
             <el-option
-              v-for="item in options"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
+              v-for="item in buildingTags"
+              :key="item.constantId"
+              :label="item.constantValue"
+              :value="item.constantId"
             ></el-option>
           </el-select>
           <!-- <el-input v-model.trim="form.tags" autocomplete="off"></el-input> -->
         </el-form-item>
+        <!-- 添加户型 -->
+
+        <el-button @click="addHouseType">新增户型</el-button>
+        <!-- <el-input v-model.trim="form.tags" autocomplete="off"></el-input> -->
       </el-form>
     </el-card>
 
@@ -69,6 +73,7 @@
 
 <script>
   import { Register, updateUserInfo } from '@/api/user'
+  import { getByType, getHouseType } from '@/api/tag'
   import VabUpload from './VabUpload.vue'
 
   export default {
@@ -76,6 +81,7 @@
     components: { VabUpload },
     data() {
       return {
+        buildingTags: [],
         options: [
           {
             value: '选项1',
@@ -123,6 +129,7 @@
     },
     created() {
       // this.form.roleId=this.StatusOptions[3].key
+      this.fetchBuildingTagData()
     },
 
     methods: {
@@ -161,6 +168,13 @@
             return false
           }
         })
+      },
+      async fetchBuildingTagData() {
+        let pushData = {}
+        pushData.type = 4
+        const { data } = await getByType(pushData)
+        this.buildingTags = data.body
+        this.$baseNotify('地产标签获取完毕！', '成功', 'success', 'top-right')
       },
     },
   }
