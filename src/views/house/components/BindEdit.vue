@@ -135,7 +135,12 @@
           this.dialogFormVisible = false
           this.$emit('fetch-data')
         } else {
-          this.$baseMessage(data.message, 'error')
+          if (value) {
+            this.dialogFormVisible = false
+            this.$emit('fetch-data')
+          } else {
+            this.$baseMessage(data.message, 'error')
+          }
         }
       },
     },
