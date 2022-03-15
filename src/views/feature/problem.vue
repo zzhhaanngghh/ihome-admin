@@ -1,31 +1,40 @@
 <template>
   <div class="list-container">
     <el-divider>故障类型维护树</el-divider>
-    <map-tree
-      v-if="treeData.length"
-      :data.sync="treeData"
+    <problem-tree
+      v-if="qualityData.length"
+      :data.sync="qualityData"
       :usual_drop="buildingDrops"
       :end_drop="houseDrops"
       :delete_node="deleteNode"
       :rename="rename"
       :add_node="addNode"
-    ></map-tree>
+    ></problem-tree>
+    <problem-tree
+      v-if="safeData.length"
+      :data.sync="safeData"
+      :usual_drop="buildingDrops"
+      :end_drop="houseDrops"
+      :delete_node="deleteNode"
+      :rename="rename"
+      :add_node="addNode"
+    ></problem-tree>
   </div>
 </template>
 <script>
-  import MapTree from '@/components/MapTree'
-  import { getAllPart, getByParentId } from '@/api/problem'
+  import ProblemTree from './components/ProblemTree.vue'
+  import { getAllPart, getByParentId, add, deleteById } from '@/api/problem'
   export default {
     name: 'Problem',
-    components: { MapTree },
-
+    components: { ProblemTree },
     data() {
       return {
-        treeData: [],
+        qualityData: [],
+        safeData: [],
         buildingDrops: [
           {
             op: 'addCheckPoint',
-            value: '添加检查项',
+            value: '添加问题项',
           },
           {
             op: 'rename',
@@ -56,7 +65,7 @@
     methods: {
       async deleteNode(id) {
         let push = {}
-        push.partId = id
+        push.faultId = id
         const { data: res } = await deleteById(push)
       },
       async rename(item) {
@@ -64,10 +73,30 @@
       },
       async fetchTree() {
         const { data: res } = await getAllPart()
-        this.treeData = res.body
+        let list = _.cloneDeep(res.body)
+        this.qualityData = list.filter((l) => l.faultType == 1)
+        this.safeData = list.filter((l) => l.faultType == 2)
+        let root1 = {
+          parentId: 'root',
+          faultName: '质量问题类别',
+          faultLevel: 0,
+          sort: 1,
+          faultId: '-1',
+          faultType: 1,
+        }
+        this.qualityData.push(root1)
+        let root2 = {
+          parentId: 'root',
+          faultName: '安全问题类别',
+          faultLevel: 0,
+          sort: 1,
+          faultId: '-1',
+          faultType: 2,
+        }
+        this.safeData.push(root2)
       },
       async addNode(node) {
-        const { data: res } = await addPart(node)
+        const { data: res } = await add(node)
       },
     },
   }

@@ -28,3 +28,11 @@ export function add(data) {
     data,
   })
 }
+//
+export function deleteById(data) {
+  return request({
+    url: '/faultCategory/deleteById',
+    method: 'post',
+    data,
+  })
+}
