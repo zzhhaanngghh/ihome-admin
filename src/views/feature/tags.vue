@@ -3,7 +3,7 @@
     <el-card shadow="hover" class="card">
       <el-divider content-position="left">地产户型标签</el-divider>
       <el-tag
-        v-for="tag in dynamicTags"
+        v-for="tag in houseTags"
         :key="tag.constantId"
         closable
         :disable-transitions="false"
@@ -12,22 +12,27 @@
         {{ tag.constantValue }}
       </el-tag>
       <el-input
-        v-if="inputVisible"
+        v-if="houseTagsVisible"
         ref="saveTagInput"
-        v-model="inputValue"
+        v-model="inputHouseTag"
         class="input-new-tag"
         size="small"
-        @keyup.enter.native="handleInputConfirm"
-        @blur="handleInputConfirm"
+        @keyup.enter.native="handleHouseInputConfirm"
+        @blur="handleHouseInputConfirm"
       ></el-input>
-      <el-button v-else class="button-new-tag" size="small" @click="showInput">
+      <el-button
+        v-else
+        class="button-new-tag"
+        size="small"
+        @click="showHouseTagsInput"
+      >
         + 新建户型标签
       </el-button>
     </el-card>
     <el-card shadow="hover" class="card">
       <el-divider content-position="left">地产信息标签</el-divider>
       <el-tag
-        v-for="tag in dynamicTags1"
+        v-for="tag in buildingTags"
         :key="tag.constantId"
         type="success"
         closable
@@ -37,16 +42,21 @@
         {{ tag.constantValue }}
       </el-tag>
       <el-input
-        v-if="inputVisible1"
-        ref="saveTagInput1"
-        v-model="inputValue1"
+        v-if="inputBuildingTagsVisible"
+        ref="saveBuildingTagInput"
+        v-model="inputBuildingTag"
         class="input-new-tag"
         size="small"
-        @keyup.enter.native="handleInputConfirm1"
-        @blur="handleInputConfirm1"
+        @keyup.enter.native="handleBuildingTagInput"
+        @blur="handleBuildingTagInput"
       ></el-input>
-      <el-button v-else class="button-new-tag" size="small" @click="showInput1">
-        + 新建信息标签
+      <el-button
+        v-else
+        class="button-new-tag"
+        size="small"
+        @click="showBuildingTagInput"
+      >
+        + 新建地产信息标签
       </el-button>
     </el-card>
     <el-card shadow="hover" class="card">
@@ -73,32 +83,65 @@
         + 新建技能
       </el-button>
     </el-card>
+    <el-card shadow="hover" class="card">
+      <el-divider content-position="left">户型类型管理</el-divider>
+      <el-tag
+        v-for="tag in houseTypes"
+        :key="tag.typeId"
+        closable
+        :disable-transitions="false"
+        @close="handleHouseTypeClose(tag)"
+      >
+        {{ tag.typeName }}
+      </el-tag>
+      <el-input
+        v-if="inputHouseTypeVisible"
+        ref="saveHouseTypeInput"
+        v-model="inputHouseTypeValue"
+        class="input-new-tag"
+        size="small"
+        @keyup.enter.native="handleHouseTypeInputConfirm"
+        @blur="handleHouseTypeInputConfirm"
+      ></el-input>
+      <el-button
+        v-else
+        class="button-new-tag"
+        size="small"
+        @click="showHouseTypeInput"
+      >
+        + 新建户型
+      </el-button>
+    </el-card>
   </div>
 </template>
 
 <script>
-  import { getByType, addConstant } from '@/api/tag'
+  import { getByType, addConstant, getHouseType, addHouseType } from '@/api/tag'
   import { addSkill, getAllSkill } from '@/api/skill'
   import { uuid } from '@/utils/index'
   export default {
     name: 'Tags',
     data() {
       return {
-        dynamicTags: [],
-        inputVisible: false,
-        inputValue: '',
-        dynamicTags1: [],
-        inputVisible1: false,
-        inputValue1: '',
+        houseTags: [],
+        houseTagsVisible: false,
+        inputHouseTag: '',
+        buildingTags: [],
+        inputBuildingTagsVisible: false,
+        inputBuildingTag: '',
         dynamicTags2: [],
         inputVisible2: false,
         inputValue2: '',
+        houseTypes: [],
+        inputHouseTypeVisible: false,
+        inputHouseTypeValue: '',
       }
     },
     created() {
-      this.fetchData()
-      this.fetchData1()
-      this.fetchData2()
+      this.fetchHouseTagData()
+      this.fetchBuildingTagData()
+      this.fetchSkillData()
+      this.fetchHouseTypeData()
     },
     methods: {
       handleClose2(tag) {
@@ -111,7 +154,12 @@
           this.$refs.saveTagInput2.$refs.input.focus()
         })
       },
-
+      showHouseTypeInput() {
+        this.inputHouseTypeVisible = true
+        this.$nextTick((_) => {
+          this.$refs.saveHouseTypeInput.$refs.input.focus()
+        })
+      },
       handleInputConfirm2() {
         let inputValue = this.inputValue2
         if (inputValue) {
@@ -120,15 +168,39 @@
         this.inputVisible2 = false
         this.inputValue2 = ''
       },
-      async fetchData2() {
-        // this.listLoading = true
+      handleHouseTypeInputConfirm() {
+        let inputValue = this.inputHouseTypeValue
+        console.log(
+          '%c [ inputValue ]-173',
+          'font-size:13px; background:pink; color:#bf2c9f;',
+          inputValue
+        )
+        if (inputValue) {
+          this.addHouseTypeData(inputValue)
+        }
+        this.inputHouseTypeVisible = false
+        this.inputHouseTypeValue = ''
+      },
+      async addHouseTypeData(inputValue) {
+        let item = {}
+        item.typeId = uuid(32)
+        item.typeName = inputValue
+        const { data } = await addHouseType(item)
+        if (data.message == '成功') {
+          this.$baseNotify('创建户型类型成功', '成功', 'success', 'top-right')
+          this.fetchHouseTypeData()
+        }
+      },
+      async fetchHouseTypeData() {
+        const { data } = await getHouseType()
+        this.houseTypes = data.body
+        this.$baseNotify('户型类型获取完毕！', '成功', 'success', 'top-right')
+      },
+      async fetchSkillData() {
         const { data } = await getAllSkill()
         this.dynamicTags2 = data.body
         console.log(data.body)
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
+        this.$baseNotify('技能标签获取完毕！', '成功', 'success', 'top-right')
       },
       async addData2(inputValue) {
         let item = {}
@@ -137,60 +209,57 @@
         const { data } = await addSkill(item)
         if (data.message == '成功') {
           this.$baseNotify('创建成功', '成功', 'success', 'top-right')
-          this.fetchData2()
+          this.fetchSkillData()
         }
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
       },
       handleClose(tag) {
-        this.dynamicTags.splice(this.dynamicTags.indexOf(tag), 1)
+        this.houseTags.splice(this.houseTags.indexOf(tag), 1)
+      },
+      handleHouseTypeClose(tag) {
+        this.houseTypes.splice(this.houseTypes.indexOf(tag), 1)
       },
 
-      showInput() {
-        this.inputVisible = true
+      showHouseTagsInput() {
+        this.houseTagsVisible = true
         this.$nextTick((_) => {
           this.$refs.saveTagInput.$refs.input.focus()
         })
       },
 
-      handleInputConfirm() {
-        let inputValue = this.inputValue
+      handleHouseInputConfirm() {
+        let inputValue = this.inputHouseTag
         if (inputValue) {
           this.addData(inputValue)
         }
-        this.inputVisible = false
-        this.inputValue = ''
+        this.houseTagsVisible = false
+        this.inputHouseTag = ''
       },
       handleClose1(tag) {
-        this.dynamicTags1.splice(this.dynamicTags1.indexOf(tag), 1)
+        this.buildingTags.splice(this.buildingTags.indexOf(tag), 1)
       },
 
-      showInput1() {
-        this.inputVisible1 = true
+      showBuildingTagInput() {
+        this.inputBuildingTagsVisible = true
         this.$nextTick((_) => {
-          this.$refs.saveTagInput1.$refs.input.focus()
+          this.$refs.saveBuildingTagInput.$refs.input.focus()
         })
       },
 
-      handleInputConfirm1() {
-        let inputValue = this.inputValue1
+      handleBuildingTagInput() {
+        let inputValue = this.inputBuildingTag
         if (inputValue) {
           this.addData1(inputValue)
         }
-        this.inputVisible1 = false
-        this.inputValue1 = ''
+        this.inputBuildingTagsVisible = false
+        this.inputBuildingTag = ''
       },
-      async fetchData() {
+      async fetchHouseTagData() {
         let pushData = {}
         pushData.type = 2
         const { data } = await getByType(pushData)
-        this.dynamicTags = data.body
+        this.houseTags = data.body
         console.log(data.body)
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
+        this.$baseNotify('房源标签获取完毕！', '成功', 'success', 'top-right')
       },
       async addData(inputValue) {
         let item = {}
@@ -200,22 +269,16 @@
         const { data } = await addConstant(item)
         if (data.message == '成功') {
           this.$baseNotify('创建成功', '成功', 'success', 'top-right')
-          this.fetchData()
+          this.fetchHouseTagData()
         }
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
       },
-      async fetchData1() {
+      async fetchBuildingTagData() {
         let pushData = {}
         pushData.type = 4
         const { data } = await getByType(pushData)
-        this.dynamicTags1 = data.body
+        this.buildingTags = data.body
         console.log(data.body)
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
+        this.$baseNotify('地产标签获取完毕！', '成功', 'success', 'top-right')
       },
       async addData1(inputValue) {
         let item = {}
@@ -225,11 +288,8 @@
         const { data } = await addConstant(item)
         if (data.message == '成功') {
           this.$baseNotify('创建成功', '成功', 'success', 'top-right')
-          this.fetchData1()
+          this.fetchBuildingTagData()
         }
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
       },
     },
   }

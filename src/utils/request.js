@@ -86,19 +86,17 @@ instance.interceptors.response.use(
       : [...[successCode]]
     // 是否操作正常
     if (codeVerificationArray.includes(status)) {
-      console.log(status)
-      console.log(codeVerificationArray)
       // if (message == '成功') {
       // console.log(response)
       return response
     } else {
-      return response
-      // handleCode(20005, message)
-      // return Promise.reject(
-      //   '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
-      //     'Error'
-      // )
       // return response
+      handleCode(20005, message)
+      return Promise.reject(
+        '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
+          'Error'
+      )
+      return response
     }
   },
   (error) => {

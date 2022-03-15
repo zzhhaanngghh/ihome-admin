@@ -49,3 +49,21 @@ export function modConstant(data) {
     data,
   })
 }
+
+// add house type
+// typeId (string, optional): 房间类型id ,
+// typeName (string, optional): 房间类型名称
+export function addHouseType(data) {
+  return request({
+    url: '/houseTypeInfo/add',
+    method: 'post',
+    data,
+  })
+}
+//获取进度
+export function getHouseType() {
+  return request({
+    url: '/houseTypeInfo/getAll',
+    method: 'get',
+  })
+}
