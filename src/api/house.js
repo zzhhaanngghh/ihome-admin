@@ -64,7 +64,7 @@ export function getAllType() {
   })
 }
 // 获取所有户型类型
-export function getHouseType(businessEstateId) {
+export function getAllHouseType(businessEstateId) {
   return request({
     url: '/houseTypeInfo/getBusinessEstateHouseType',
     method: 'get',
