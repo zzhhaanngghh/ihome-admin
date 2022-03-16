@@ -79,8 +79,10 @@
   </div>
 </template>
 <script>
-  import { getInfo, setInfo } from '@/api/info'
+  import { addConstant, getByType } from '@/api/tag'
   import { upload } from '@/api/upload'
+  import { uuid } from '@/utils/index'
+
   import _ from 'lodash'
   export default {
     name: 'Ad',
@@ -130,8 +132,16 @@
         )
       },
       submitForm(formName) {
-        this.$refs[formName].validate((valid) => {
+        this.$refs[formName].validate(async (valid) => {
           if (valid) {
+            let list = _.cloneDeep(this.dynamicValidateForm.domains)
+            for (let index = 0; index < list.length; index++) {
+              let item = {}
+              item.constantId = uuid(32)
+              item.constantType = 3
+              item.constantValue = JSON.stringify(list[index])
+              await addConstant(item)
+            }
             alert('submit!')
           } else {
             console.log('error submit!!')

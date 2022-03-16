@@ -16,7 +16,7 @@
           v-loading="bindBuildingLoading"
           :data="bindBuildingList"
           :element-loading-text="elementLoadingText"
-          :height="bindBuildingHeight"
+          :height="height"
         >
           <el-table-column
             show-overflow-tooltip
@@ -158,7 +158,7 @@
         v-loading="buildingListLoading"
         :data="buildingList"
         :element-loading-text="elementLoadingText"
-        :height="buildingHeight"
+        :height="height"
       >
         <el-table-column
           show-overflow-tooltip
@@ -249,7 +249,7 @@
         v-loading="houseListLoading"
         :data="houseList"
         :element-loading-text="elementLoadingText"
-        :height="houseHeight"
+        :height="height"
       >
         <el-table-column
           show-overflow-tooltip
@@ -319,6 +319,7 @@
 <script>
   import { fetchBuildingList } from '@/api/building'
   import { fetchHouseList } from '@/api/house'
+  import { getByQuery, addUserBusinessEstate } from '@/api/user'
   export default {
     name: 'SetTree',
     components: {},
@@ -368,37 +369,43 @@
         dialogFormVisible: false,
         buildingDialogFormVisible: false,
         bindHouseDialogFormVisible: false,
+        byQuery: {
+          estateId: '',
+          estateType: 0,
+          roleId: '',
+          userId: '',
+        },
+        estate: '',
       }
     },
     computed: {
-      buildingHeight() {
-        return this.$baseTableHeight()
-      },
-      bindBuildingHeight() {
-        return this.$baseTableHeight()
-      },
-      houseHeight() {
-        return this.$baseTableHeight()
-      },
       height() {
         return this.$baseTableHeight()
       },
     },
     created() {
-      this.fetchBuildingData()
-      this.bindBuildingFetchData()
-      this.fetchHouseData()
-      this.fetchData()
+      this.showEdit
+    },
+    mounted() {
+      this.init()
     },
     methods: {
+      init() {
+        this.fetchBuildingData()
+        // 已绑定地产
+        this.bindBuildingFetchData()
+        this.fetchHouseData()
+        // 已绑定房源
+        this.fetchData()
+      },
       showEdit(row) {
         if (!row) {
           console.log('未选择对应row')
         } else {
           this.title = '配置地产或房源'
-          //获取当前行的绑定数据
+          this.estate = Object.assign({}, row)
+          this.dialogFormVisible = true
         }
-        this.dialogFormVisible = true
       },
       showHandleBind() {
         this.buildingDialogFormVisible = true
@@ -517,8 +524,21 @@
       },
       // 获取已绑定地产列表
       async bindBuildingFetchData() {
-        this.bindBuildingLoading = true
-        const { data } = await fetchBuildingList(this.bindBuildingQueryForm)
+        console.log(
+          '%c [ this.estate ]-525',
+          'font-size:13px; background:pink; color:#bf2c9f;',
+          this.estate
+        )
+        // this.bindBuildingLoading = true
+        this.byQuery.roleId = this.estate.roleId
+        this.byQuery.userId = this.estate.userId
+        this.byQuery.estateType = 2
+        const { data } = await fetchBuildingList(this.byQuery)
+        console.log(
+          '%c [ data ]-541',
+          'font-size:13px; background:pink; color:#bf2c9f;',
+          data
+        )
         const { body, message } = data
         if (message == '成功') {
           const { data, totalSize } = body
