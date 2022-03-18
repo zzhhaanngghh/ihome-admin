@@ -274,6 +274,15 @@ export const asyncRoutes = [
           icon: 'shield-alt',
         },
       },
+      {
+        path: 'client',
+        name: 'Client',
+        component: () => import('@/views/setting/client'),
+        meta: {
+          title: '客服',
+          icon: 'microphone',
+        },
+      },
     ],
   },
   {
