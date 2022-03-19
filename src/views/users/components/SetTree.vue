@@ -20,26 +20,21 @@
         >
           <el-table-column
             show-overflow-tooltip
-            prop="floorName"
+            prop="businessRealEstateVO.floorName"
             label="楼盘名称"
             width="100px"
           ></el-table-column>
           <el-table-column
             show-overflow-tooltip
             label="装修情况"
-            prop="base.renovationCondition"
+            prop="businessRealEstateVO.base.renovationCondition"
             width="100px"
           ></el-table-column>
           <el-table-column
             show-overflow-tooltip
             label="建筑类别"
-            prop="base.buildingCategory"
+            prop="businessRealEstateVO.base.buildingCategory"
             width="100px"
-          ></el-table-column>
-          <el-table-column
-            show-overflow-tooltip
-            label="销售状态"
-            prop="estateStatus"
           ></el-table-column>
           <el-table-column width="100px" show-overflow-tooltip label="操作">
             <template #default="{ row }">
@@ -182,11 +177,6 @@
           label="建筑类别"
           prop="base.buildingCategory"
           width="100px"
-        ></el-table-column>
-        <el-table-column
-          show-overflow-tooltip
-          label="销售状态"
-          prop="estateStatus"
         ></el-table-column>
         <el-table-column show-overflow-tooltip label="操作" width="180px">
           <template #default="{ row }">
@@ -383,12 +373,6 @@
         return this.$baseTableHeight()
       },
     },
-    created() {
-      this.showEdit
-    },
-    mounted() {
-      this.init()
-    },
     methods: {
       init() {
         this.fetchBuildingData()
@@ -405,6 +389,7 @@
           this.title = '配置地产或房源'
           this.estate = Object.assign({}, row)
           this.dialogFormVisible = true
+          this.init()
         }
       },
       showHandleBind() {
@@ -422,9 +407,31 @@
       houseClose() {
         this.bindHouseDialogFormVisible = false
       },
-      handleBindBuilding(row) {},
+      async handleBindBuilding(row) {
+        this.byQuery.estateType = 2
+        this.byQuery.estateId = row.floorId
+        const { data } = await addUserBusinessEstate(this.byQuery)
+        if (data.message == '成功') {
+          this.buildingDialogFormVisible = false
+          this.$baseNotify('绑定数据成功！', '成功', 'success', 'top-right')
+          this.bindBuildingFetchData()
+        } else {
+          this.$baseNotify('绑定数据失败！', '失败', 'error', 'top-right')
+        }
+      },
       handleUnbindBuilding(row) {},
-      handleBindHouse(row) {},
+      async handleBindHouse(row) {
+        this.byQuery.estateType = 1
+        this.byQuery.estateId = row.estateId
+        const { data } = await addUserBusinessEstate(this.byQuery)
+        if (data.message == '成功') {
+          this.bindHouseDialogFormVisible = false
+          this.$baseNotify('绑定数据成功！', '成功', 'success', 'top-right')
+          this.fetchData()
+        } else {
+          this.$baseNotify('绑定数据失败！', '失败', 'error', 'top-right')
+        }
+      },
       handleUnbindHouse(row) {},
       BuildingHandleSizeChange(val) {
         this.buildingQueryForm.pageSize = val
@@ -489,19 +496,20 @@
       //获取已绑定房源列表
       async fetchData() {
         this.listLoading = true
-        const { data } = await fetchHouseList(this.queryForm)
+        this.byQuery.estateId = ''
+        this.byQuery.roleId = this.estate.roleId
+        this.byQuery.userId = this.estate.userId
+        this.byQuery.estateType = 1
+        const { data } = await getByQuery(this.byQuery)
         const { body } = data
-        this.list = body.data
+        this.list = body
+        this.total = body.totalSize
         this.$baseNotify(
           '已绑定房源数据获取完毕！',
           '成功',
           'success',
           'top-right'
         )
-        this.total = body.totalSize
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
       },
       // 获取单页地产列表
       async fetchBuildingData() {
@@ -524,26 +532,17 @@
       },
       // 获取已绑定地产列表
       async bindBuildingFetchData() {
-        console.log(
-          '%c [ this.estate ]-525',
-          'font-size:13px; background:pink; color:#bf2c9f;',
-          this.estate
-        )
         // this.bindBuildingLoading = true
         this.byQuery.roleId = this.estate.roleId
         this.byQuery.userId = this.estate.userId
+        this.byQuery.estateId = ''
         this.byQuery.estateType = 2
-        const { data } = await fetchBuildingList(this.byQuery)
-        console.log(
-          '%c [ data ]-541',
-          'font-size:13px; background:pink; color:#bf2c9f;',
-          data
-        )
+        const { data } = await getByQuery(this.byQuery)
         const { body, message } = data
         if (message == '成功') {
-          const { data, totalSize } = body
-          this.bindBuildingTotal = totalSize
-          this.bindBuildingList = data
+          // const { data, totalSize } = body
+          this.bindBuildingTotal = body.totalSize
+          this.bindBuildingList = body
           this.$baseNotify(
             '已绑定数据获取完毕！',
             '成功',
