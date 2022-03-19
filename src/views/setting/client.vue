@@ -70,9 +70,12 @@
       },
       onerror() {
         this.status = '失败'
-        this.initWebSocket()
+        this.init()
       },
-      onmessage({ data }) {},
+      onmessage({ data }) {
+        //截掉测试webSocket地址广告
+        this.data.push(data.substring(0, data.length - 66))
+      },
       send(Data) {
         this.webSocket.send(Data)
       },
