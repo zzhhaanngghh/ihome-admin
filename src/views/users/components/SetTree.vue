@@ -62,13 +62,13 @@
         </vab-query-form>
         <el-table
           v-loading="listLoading"
-          :data="list"
+          :data="bindHouseList"
           :element-loading-text="elementLoadingText"
           :height="height"
         >
           <el-table-column
             show-overflow-tooltip
-            prop="estateName"
+            prop="realEstateVO.estateName"
             label="地产名称"
             width="100"
           ></el-table-column>
@@ -76,27 +76,27 @@
           <el-table-column
             show-overflow-tooltip
             label="房屋类型"
-            prop="estateType"
+            prop="realEstateVO.estateType"
             width="120"
           ></el-table-column>
 
           <el-table-column
             show-overflow-tooltip
             label="楼栋"
-            prop="building"
+            prop="realEstateVO.building"
             width="80"
           ></el-table-column>
 
           <el-table-column
             show-overflow-tooltip
             label="单元"
-            prop="unit"
+            prop="realEstateVO.unit"
             width="80"
           ></el-table-column>
           <el-table-column
             show-overflow-tooltip
             label="房间号"
-            prop="num"
+            prop="realEstateVO.num"
             width="80"
           ></el-table-column>
           <el-table-column width="100px" show-overflow-tooltip label="操作">
@@ -107,7 +107,7 @@
             </template>
           </el-table-column>
         </el-table>
-        <el-pagination
+        <!-- <el-pagination
           :background="background"
           :current-page="queryForm.pageNum"
           :layout="layout"
@@ -115,7 +115,7 @@
           :total="total"
           @current-change="handleCurrentChange"
           @size-change="handleSizeChange"
-        ></el-pagination>
+        ></el-pagination> -->
       </el-card>
     </div>
     <!-- 地产对话框 -->
@@ -316,7 +316,7 @@
     data() {
       return {
         //已绑定的房源列表
-        list: [],
+        bindHouseList: [],
         listLoading: true,
         total: 0,
         queryForm: {
@@ -495,15 +495,14 @@
       },
       //获取已绑定房源列表
       async fetchData() {
-        this.listLoading = true
+        this.listLoading = false
         this.byQuery.estateId = ''
         this.byQuery.roleId = this.estate.roleId
         this.byQuery.userId = this.estate.userId
         this.byQuery.estateType = 1
         const { data } = await getByQuery(this.byQuery)
-        const { body } = data
-        this.list = body
-        this.total = body.totalSize
+        this.bindHouseList = data.body
+        this.total = data.body.length
         this.$baseNotify(
           '已绑定房源数据获取完毕！',
           '成功',
@@ -540,7 +539,6 @@
         const { data } = await getByQuery(this.byQuery)
         const { body, message } = data
         if (message == '成功') {
-          // const { data, totalSize } = body
           this.bindBuildingTotal = body.totalSize
           this.bindBuildingList = body
           this.$baseNotify(
