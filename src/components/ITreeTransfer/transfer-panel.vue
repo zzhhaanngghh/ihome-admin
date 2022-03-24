@@ -310,4 +310,7 @@
   .el-transfer-panel__header {
     text-align: left;
   }
+  .el-transfer-panel {
+    width: 300px;
+  }
 </style>

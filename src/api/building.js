@@ -32,3 +32,12 @@ export function setExtraInfo(data) {
     data,
   })
 }
+
+// 配置公建芯房树列表
+export function setMapTree(data) {
+  return request({
+    url: '/estatePartMap/add',
+    method: 'post',
+    data,
+  })
+}

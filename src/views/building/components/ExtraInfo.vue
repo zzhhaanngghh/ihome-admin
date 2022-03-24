@@ -228,9 +228,9 @@
       }
     },
     created() {
-      this.fetchBuildingTagData()
-      this.fetchHouseTagData()
-      this.fetchHouseIdData()
+      // this.fetchBuildingTagData()
+      // this.fetchHouseTagData()
+      // this.fetchHouseIdData()
     },
 
     methods: {
@@ -297,6 +297,9 @@
           this.show = true
           this.buildingVo = Object.assign({}, row)
           this.extraForm.estateId = row.floorId
+          this.fetchBuildingTagData()
+          this.fetchHouseTagData()
+          this.fetchHouseIdData()
         }
         this.dialogFormVisible = true
       },

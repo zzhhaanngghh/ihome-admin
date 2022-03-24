@@ -1,8 +1,6 @@
 <template>
   <div class="list-container">
-    <el-divider>展示所有已添加好的楼盘信息，可操作查询</el-divider>
     <vab-query-form>
-      <!-- <vab-query-form-right-panel> -->
       <el-form
         ref="form"
         :model="queryForm"
@@ -23,7 +21,6 @@
           </el-button>
         </el-form-item>
       </el-form>
-      <!-- </vab-query-form-right-panel> -->
     </vab-query-form>
     <el-table
       ref="tableSort"
@@ -84,12 +81,17 @@
         label="销售状态"
         prop="estateStatus"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="180px">
+      <el-table-column show-overflow-tooltip label="操作">
         <template #default="{ row }">
           <el-button
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
+          ></el-button>
+          <el-button
+            type="primary"
+            icon="el-icon-connection"
+            @click="handleMapTree(row)"
           ></el-button>
           <el-button
             type="primary"
@@ -105,6 +107,7 @@
       </el-table-column>
     </el-table>
     <extra-info ref="set" @fetch-data="fetchData"></extra-info>
+    <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -119,9 +122,10 @@
 <script>
   import { fetchBuildingList } from '@/api/building'
   import ExtraInfo from './components/ExtraInfo.vue'
+  import SetMapTree from './components/SetMapTree.vue'
   export default {
     name: 'BuildingList',
-    components: { ExtraInfo },
+    components: { ExtraInfo, SetMapTree },
     filters: {
       statusFilter(status) {
         const statusMap = {
@@ -160,6 +164,10 @@
     },
     mounted() {},
     methods: {
+      //自定义maptree
+      handleMapTree(row) {
+        this.$refs['tree'].showEdit(row.floorId)
+      },
       tableSortChange() {
         const imageList = []
         this.$refs.tableSort.tableData.forEach((item, index) => {
@@ -170,9 +178,6 @@
       setSelectRows(val) {
         this.selectRows = val
       },
-      // handleAdd() {
-      //   this.$refs['edit'].showEdit()
-      // },
       handleEdit(row) {},
       handleSet(row) {
         this.$refs['set'].showEdit(row)
@@ -180,22 +185,13 @@
       handleDelete(row) {
         if (row.id) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
+            // const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')
             this.fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
+          this.$baseMessage('未选中任何行', 'error')
+          return false
         }
       },
       handleSizeChange(val) {
