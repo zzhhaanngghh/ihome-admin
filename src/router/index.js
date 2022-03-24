@@ -247,6 +247,36 @@ export const asyncRoutes = [
     ],
   },
   {
+    path: '/check',
+    component: Layout,
+    redirect: 'noRedirect',
+    meta: {
+      title: '审核管理',
+      icon: 'flag-checkered',
+      permissions: ['admin'],
+    },
+    children: [
+      {
+        path: 'progress',
+        name: 'ProgressCheck',
+        component: () => import('@/views/check/progress'),
+        meta: {
+          title: '进度审核',
+          icon: 'chart-line',
+        },
+      },
+      {
+        path: 'list',
+        name: 'EditorList',
+        component: () => import('@/views/editor/list'),
+        meta: {
+          title: '动态资讯',
+          icon: 'pencil-alt',
+        },
+      },
+    ],
+  },
+  {
     path: '/setting',
     component: Layout,
     redirect: 'noRedirect',
