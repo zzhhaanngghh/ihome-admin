@@ -50,13 +50,11 @@
 
     methods: {
       async save() {
-        this.item.partIdList = this.value.toString()
-        const res = await setMapTree(this.item)
-        console.log(
-          '%c [ res ]-55',
-          'font-size:13px; background:pink; color:#bf2c9f;',
-          res
-        )
+        this.item.partIdList = this.value
+        const { data } = await setMapTree(this.item)
+        if (data.message == '成功') {
+          this.$baseMessage('更新成功', 'success')
+        }
       },
       getCheckedNodes() {
         console.log(this.$refs.tree.getCheckedNodes())
