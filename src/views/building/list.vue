@@ -41,7 +41,7 @@
         show-overflow-tooltip
         label="开盘时间"
         prop="base.openingQuotation"
-        width="100px"
+        width="110px"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -80,6 +80,11 @@
         show-overflow-tooltip
         label="销售状态"
         prop="estateStatus"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="项目名称"
+        prop="base.projectName"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作">
         <template #default="{ row }">

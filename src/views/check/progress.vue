@@ -89,7 +89,7 @@
   </div>
 </template>
 <script>
-  import { getUserList } from '@/api/user'
+  import { getProgressList, updateProgress } from '@/api/checked'
   export default {
     name: 'Progress',
     data() {
@@ -102,11 +102,17 @@
         selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
-          pageNum: 1,
-          pageSize: 10,
-          queryBean: {
-            roleId: '4',
-          },
+          // pageNum: 1,
+          // pageSize: 10,
+          // queryBean: {
+          //   roleId: '4',
+          // },
+          progressStatus: 0,
+          progressValue: 0,
+          projectName: '',
+          queryEndTime: '',
+          queryStartTime: '',
+          rootPartId: '',
         },
       }
     },
@@ -123,20 +129,8 @@
       setSelectRows(val) {
         this.selectRows = val
       },
-      handlePass(row) {
-        if (row.roleId) {
-          this.$refs['edit'].showEdit(row)
-        } else {
-          this.$refs['edit'].showEdit()
-        }
-      },
-      handleSet(row) {
-        if (row.roleId) {
-          this.$refs['set'].showEdit(row)
-        } else {
-          this.$refs['set'].showEdit()
-        }
-      },
+      handlePass(row) {},
+      handleSet(row) {},
       handleRefuse(row) {
         if (row.roleId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
@@ -173,7 +167,7 @@
       async fetchData() {
         this.listLoading = true
         console.log(this.queryForm)
-        const { data } = await getUserList(this.queryForm)
+        const { data } = await getProgressList(this.queryForm)
         const { body } = data
         console.log(body.data)
         this.list = body.data

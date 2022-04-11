@@ -40,24 +40,15 @@
             ></el-input>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="6">
           <el-form-item label="楼栋" prop="building">
-            <el-input
+            <el-input-number
               v-model.trim="houseInfoFormData.building"
               placeholder="请输入楼栋"
               clearable
+              :min="0"
               :style="{ width: '100%' }"
-            ></el-input>
-          </el-form-item>
-        </el-col>
-        <el-col :span="6">
-          <el-form-item label="房产ID" prop="estateId">
-            <el-input
-              v-model.trim="houseInfoFormData.estateId"
-              placeholder="请输入房产ID"
-              clearable
-              :style="{ width: '100%' }"
-            ></el-input>
+            ></el-input-number>
           </el-form-item>
         </el-col>
         <el-col :span="6">
@@ -66,28 +57,31 @@
               v-model.trim="houseInfoFormData.estateType"
               placeholder="请输入房型"
               clearable
+              :min="0"
               :style="{ width: '100%' }"
             ></el-input>
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="房号" prop="num">
-            <el-input
+            <el-input-number
               v-model.trim="houseInfoFormData.num"
               placeholder="请输入房号"
               clearable
               :style="{ width: '100%' }"
-            ></el-input>
+            ></el-input-number>
           </el-form-item>
         </el-col>
         <el-col :span="6">
           <el-form-item label="单元" prop="unit">
-            <el-input
+            <el-input-number
               v-model.trim="houseInfoFormData.unit"
               placeholder="请输入单元"
               clearable
+              :min="0"
+              :max="100"
               :style="{ width: '100%' }"
-            ></el-input>
+            ></el-input-number>
           </el-form-item>
         </el-col>
       </el-card>
@@ -141,13 +135,6 @@
             {
               required: true,
               message: '请输入楼栋',
-              trigger: 'blur',
-            },
-          ],
-          estateId: [
-            {
-              required: true,
-              message: '请输入房产ID',
               trigger: 'blur',
             },
           ],
