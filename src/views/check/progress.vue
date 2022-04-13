@@ -96,9 +96,9 @@
         queryForm: {
           // pageNum: 1,
           // pageSize: 10,
-          queryBean: {
-            roleId: '4',
-          },
+          // queryBean: {
+          //   roleId: '4',
+          // },
           progressStatus: 0,
           progressValue: 0,
           projectName: '',

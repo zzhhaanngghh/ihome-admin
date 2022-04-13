@@ -17,6 +17,7 @@
               placeholder="请输入地产名称"
               clearable
               :style="{ width: '100%' }"
+              @focus="showBuildingDialog"
             ></el-input>
           </el-form-item>
         </el-col>
@@ -120,9 +121,81 @@
         <el-button @click="resetForm()">重置</el-button>
       </el-form-item>
     </el-form>
+    <el-dialog
+      title="请选择地产"
+      :visible.sync="buildingDialogVisible"
+      width="30%"
+      :before-close="handleClose"
+    >
+      <vab-query-form>
+        <el-form
+          ref="form"
+          :model="queryForm"
+          :inline="true"
+          @submit.native.prevent
+        >
+          <el-form-item>
+            <el-input
+              v-model.trim="queryBean.floorName"
+              placeholder="楼盘名称"
+              clearable
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button
+              icon="el-icon-search"
+              type="primary"
+              native-type="submit"
+              @click="handleQuery"
+            >
+              查询
+            </el-button>
+          </el-form-item>
+        </el-form>
+      </vab-query-form>
+      <el-table
+        ref="tableSort"
+        v-loading="listLoading"
+        :data="list"
+        :element-loading-text="elementLoadingText"
+        :height="height"
+        @selection-change="setSelectRows"
+        @sort-change="tableSortChange"
+      >
+        <el-table-column
+          show-overflow-tooltip
+          prop="floorName"
+          label="楼盘名称"
+        ></el-table-column>
+        <el-table-column
+          show-overflow-tooltip
+          label="项目名称"
+          prop="base.projectName"
+        ></el-table-column>
+        <el-table-column show-overflow-tooltip label="选择">
+          <template #default="{ row }">
+            <el-button
+              type="primary"
+              icon="el-icon-connection"
+              @click="handleSelect(row)"
+            ></el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-pagination
+        :background="background"
+        :current-page="queryForm.pageNum"
+        :layout="layout"
+        :page-size="queryForm.pageSize"
+        :total="total"
+        @current-change="handleCurrentChange"
+        @size-change="handleSizeChange"
+      ></el-pagination>
+    </el-dialog>
   </div>
 </template>
 <script>
+  import { fetchBuildingList } from '@/api/building'
   import { createHouseInfo } from '@/api/house'
   import { getProjectList } from '@/api/project'
   import { getHouseType } from '@/api/tag'
@@ -130,6 +203,20 @@
     name: 'Add',
     data() {
       return {
+        list: [],
+        listLoading: false,
+        layout: 'total, sizes, prev, pager, next, jumper',
+        total: 0,
+        background: true,
+        selectRows: '',
+        elementLoadingText: '正在加载...',
+        queryForm: {
+          pageNum: 1,
+          pageSize: 10,
+          queryBean: {},
+        },
+        queryBean: { floorName: '' },
+        buildingDialogVisible: false,
         houseInfoFormData: {
           building: 0,
           projectName: '',
@@ -140,6 +227,7 @@
           num: 0,
           unit: 0,
           saleStatus: 1,
+          attributeMap: {},
         },
         houseInfoFormRules: {
           estateName: [
@@ -215,6 +303,42 @@
     },
     mounted() {},
     methods: {
+      handleSizeChange(val) {
+        this.queryForm.pageSize = val
+        this.fetchData()
+      },
+      handleCurrentChange(val) {
+        this.queryForm.pageNum = val
+        this.fetchData()
+      },
+      handleQuery() {
+        this.queryForm.pageNum = 1
+        if (this.queryBean.floorName == '') {
+          this.queryForm.queryBean = {}
+        } else {
+          this.queryForm.queryBean = this.queryBean
+        }
+        this.fetchData()
+      },
+      showBuildingDialog() {
+        this.fetchData()
+        this.buildingDialogVisible = true
+      },
+      handleSelect(row) {
+        this.houseInfoFormData.estateName = row.floorName
+        this.houseInfoFormData.businessId = row.floorId
+        this.buildingDialogVisible = false
+      },
+      tableSortChange() {
+        const imageList = []
+        this.$refs.tableSort.tableData.forEach((item, index) => {
+          imageList.push(item.img)
+        })
+        this.imageList = imageList
+      },
+      setSelectRows(val) {
+        this.selectRows = val
+      },
       async getDefaultData() {
         const { data } = await getProjectList()
         this.optionProject = data.body
@@ -242,6 +366,20 @@
       },
       resetForm() {
         this.$refs['houseInfoForm'].resetFields()
+      },
+      async fetchData() {
+        this.listLoading = true
+        // const
+        const { data } = await fetchBuildingList(this.queryForm)
+        const { body, message } = data
+        if (message == '成功') {
+          const { data, totalSize } = body
+          this.total = totalSize
+          this.list = data
+          this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+          console.log(data)
+        }
+        this.listLoading = false
       },
     },
   }
