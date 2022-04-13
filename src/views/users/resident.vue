@@ -20,14 +20,16 @@
         >
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.userId"
-              placeholder="用户ID"
+              v-model.trim="queryForm.queryBean.phone"
+              placeholder="手机号码"
+              clearable
             />
           </el-form-item>
           <el-form-item>
             <el-input
               v-model.trim="queryForm.queryBean.userName"
               placeholder="用户名"
+              clearable
             />
           </el-form-item>
           <el-form-item>
@@ -151,9 +153,6 @@
       setSelectRows(val) {
         this.selectRows = val
       },
-      // handleAdd() {
-      //   this.$refs['edit'].showEdit()
-      // },
       handleEdit(row) {
         if (row.roleId) {
           this.$refs['edit'].showEdit(row)
@@ -169,24 +168,16 @@
         }
       },
       handleDelete(row) {
-        if (row.roleId) {
+        if (row.userId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
+            //TODO:删除操作
+            // const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')
             this.fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
+          this.$baseMessage('未选中任何行', 'error')
+          return false
         }
       },
       handleSizeChange(val) {

@@ -128,10 +128,10 @@ export const asyncRoutes = [
       {
         path: 'bind',
         name: 'BuildingBind',
-        component: () => import('@/views/building/bind'),
+        component: () => import('@/views/building/project'),
         meta: {
-          title: '映射房源',
-          icon: 'tree',
+          title: '项目管理',
+          icon: 'project-diagram',
           permissions: ['admin'],
         },
       },

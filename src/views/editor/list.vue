@@ -21,12 +21,14 @@
             <el-input
               v-model.trim="queryForm.queryBean.title"
               placeholder="标题"
+              clearable
             />
           </el-form-item>
           <el-form-item>
             <el-input
               v-model.trim="queryForm.queryBean.publisherName"
               placeholder="编辑人"
+              clearable
             />
           </el-form-item>
           <el-form-item>
@@ -50,12 +52,12 @@
       :height="height"
       @selection-change="setSelectRows"
     >
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         prop="infoId"
         label="资讯ID"
         width="300"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="标题"

@@ -54,18 +54,10 @@
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
-        prop="userId"
+        prop="status"
       ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="创建时间"
-        prop="userId"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="审核时间"
-        prop="userId"
-      ></el-table-column>
+      <el-table-column show-overflow-tooltip label="创建时间"></el-table-column>
+      <el-table-column show-overflow-tooltip label="审核时间"></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button type="primary" size="mini" @click="handlePass(row)">
@@ -104,9 +96,9 @@
         queryForm: {
           // pageNum: 1,
           // pageSize: 10,
-          // queryBean: {
-          //   roleId: '4',
-          // },
+          queryBean: {
+            roleId: '4',
+          },
           progressStatus: 0,
           progressValue: 0,
           projectName: '',

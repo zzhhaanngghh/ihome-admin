@@ -10,7 +10,7 @@
         ref="extraForm"
         :model="extraForm"
         :rules="rules"
-        label-width="80px"
+        label-width="100px"
       >
         <el-form-item label="地产ID" prop="floorName">
           <el-input
@@ -36,19 +36,21 @@
         </el-form-item>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="最低价格">
-              <el-input
+            <el-form-item label="最低价格(元)">
+              <el-input-number
                 v-model.trim="extraForm.priceMin"
                 autocomplete="off"
-              ></el-input>
+                :min="0"
+              ></el-input-number>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="最高价格">
-              <el-input
+            <el-form-item label="最高价格(元)">
+              <el-input-number
                 v-model.trim="extraForm.priceMax"
                 autocomplete="off"
-              ></el-input>
+                :max="0"
+              ></el-input-number>
             </el-form-item>
           </el-col>
         </el-row>
@@ -97,14 +99,14 @@
       append-to-body
       title="新增户型"
       :visible.sync="dialogHouseTypeVisible"
-      width="600px"
+      width="700px"
       @close="closeHouseType"
     >
       <el-form
         ref="houseTypeForm"
         :model="houseTypeForm"
         :rules="rules"
-        label-width="100px"
+        label-width="120px"
       >
         <el-row>
           <el-col :span="12">
@@ -125,11 +127,12 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="建筑面试">
-              <el-input
+            <el-form-item label="建筑面积(平方米)">
+              <el-input-number
                 v-model.trim="houseTypeForm.constructionArea"
                 autocomplete="off"
-              ></el-input>
+                :min="0"
+              ></el-input-number>
             </el-form-item>
           </el-col>
         </el-row>
@@ -154,10 +157,11 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="每平米价格">
-              <el-input
+              <el-input-number
                 v-model.trim="houseTypeForm.price"
                 autocomplete="off"
-              ></el-input>
+                :min="0"
+              ></el-input-number>
             </el-form-item>
           </el-col>
         </el-row>

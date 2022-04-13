@@ -10,8 +10,8 @@
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryForm.queryBean.userId"
-            placeholder="用户ID"
+            v-model.trim="queryForm.queryBean.phone"
+            placeholder="手机号码"
             clearable
           />
         </el-form-item>
@@ -77,6 +77,21 @@
         prop="roleId"
         :formatter="formatterType"
       ></el-table-column>
+      <el-table-column show-overflow-tooltip label="操作" width="200">
+        <template #default="{ row }">
+          <!-- <el-button
+            type="primary"
+            icon="el-icon-edit"
+            @click="handleEdit(row)"
+          ></el-button> -->
+          <el-button
+            type="danger"
+            icon="el-icon-delete"
+            @click="handleDelete(row)"
+          ></el-button>
+          <!-- <el-button type="text" >删除</el-button> -->
+        </template>
+      </el-table-column>
     </el-table>
     <el-pagination
       :background="background"
@@ -129,7 +144,6 @@
     },
     created() {
       this.fetchData()
-      // this.getBean()
     },
     mounted() {},
     methods: {
@@ -153,18 +167,6 @@
             return '管理员'
         }
       },
-      //获取管理员的状态
-      getBean() {
-        // let userId = store.getters['user/userId']
-        // let phone = store.getters['user/phone']
-        // let headerUrl = store.getters['user/headerUrl']
-        let userName = store.getters['user/username']
-        // this.queryBean.userId = userId
-        // this.queryBean.phone = phone
-        // this.queryBean.headerUrl = headerUrl
-        this.queryBean.userName = userName
-        // this.queryBean.roleId = '1'
-      },
       setSelectRows(val) {
         this.selectRows = val
       },
@@ -175,24 +177,16 @@
       //   this.$refs['edit'].showEdit(row)
       // },
       handleDelete(row) {
-        if (row.id) {
+        if (row.userId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
+            //TODO:删除用户
+            // const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')
             this.fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
+          this.$baseMessage('未选中任何行', 'error')
+          return false
         }
       },
       handleSizeChange(val) {
@@ -210,12 +204,10 @@
       },
       async fetchData() {
         this.listLoading = true
-        // console.log(this.queryForm)
         const { data } = await getUserList(this.queryForm)
         const { body } = data
         console.log(body.data)
         this.list = body.data
-        // data.forEach((item, index) => {})
         this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {

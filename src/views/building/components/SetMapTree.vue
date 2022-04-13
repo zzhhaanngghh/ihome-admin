@@ -12,9 +12,9 @@
         filterable
         @change="handleChange"
       ></i-tree-transfer>
-      <div>
+      <!-- <div>
         <p>v-model: {{ value }}</p>
-      </div>
+      </div> -->
     </div>
     <div slot="footer" class="dialog-footer">
       <el-button @click="close">取 消</el-button>

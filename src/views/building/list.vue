@@ -8,7 +8,11 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input v-model.trim="queryBean.floorName" placeholder="楼盘名称" />
+          <el-input
+            v-model.trim="queryBean.floorName"
+            placeholder="楼盘名称"
+            clearable
+          />
         </el-form-item>
         <el-form-item>
           <el-button
@@ -80,11 +84,14 @@
         show-overflow-tooltip
         label="销售状态"
         prop="estateStatus"
+        :formatter="formatterType"
+        width="100px"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="项目名称"
         prop="base.projectName"
+        width="100px"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作">
         <template #default="{ row }">
@@ -169,6 +176,17 @@
     },
     mounted() {},
     methods: {
+      formatterType(row) {
+        let type = row.estateStatus
+        switch (type) {
+          case '0':
+            return '未开售'
+          case '1':
+            return '销售中'
+          case '2':
+            return '已售罄'
+        }
+      },
       //自定义maptree
       handleMapTree(row) {
         this.$refs['tree'].showEdit(row.floorId)
@@ -188,8 +206,9 @@
         this.$refs['set'].showEdit(row)
       },
       handleDelete(row) {
-        if (row.id) {
+        if (row.floorId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
+            //TODO:删除操作
             // const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')
             this.fetchData()
@@ -228,20 +247,7 @@
           this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
           console.log(data)
         }
-        // this.list.floorId = data.floorId
-        // this.list.floorName = data.floorName
-        // const imageList = []
-        // data.forEach((item, index) => {
-        //   imageList.push(item.img)
-        // })
-        // this.imageList = imageList
-        // setTimeout(() => {
-
-        // }, 100)
         this.listLoading = false
-      },
-      testNotify() {
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
       },
     },
   }

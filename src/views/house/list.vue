@@ -96,6 +96,12 @@
         prop="address"
         label="地址"
       ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        prop="saleStatus"
+        label="销售状态"
+        :formatter="formatterType"
+      ></el-table-column>
     </el-table>
     <el-pagination
       :background="background"
@@ -149,6 +155,17 @@
     },
     mounted() {},
     methods: {
+      formatterType(row) {
+        let type = row.saleStatus
+        switch (type) {
+          case '1':
+            return '未售'
+          case '2':
+            return '在售'
+          case '3':
+            return '已售'
+        }
+      },
       setSelectRows(val) {
         this.selectRows = val
       },

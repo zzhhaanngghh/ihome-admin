@@ -10,24 +10,18 @@
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryForm.queryBean.userId"
+            v-model.trim="queryForm.queryBean.userName"
             placeholder="提交人ID"
           />
         </el-form-item>
         <el-form-item>
-          <el-input
-            v-model.trim="queryForm.queryBean.reviewId"
-            placeholder="审核单ID"
-          />
-        </el-form-item>
-        <el-form-item>
           <el-select
-            v-model="queryForm.queryBean.isPass"
+            v-model="queryForm.queryBean.reviewStatus"
             placeholder="审核状态"
           >
-            <el-option label="已通过" value="2"></el-option>
-            <el-option label="未通过" value="3"></el-option>
-            <el-option label="待审核" value="1"></el-option>
+            <el-option label="已通过" :value="2"></el-option>
+            <el-option label="未通过" :value="3"></el-option>
+            <el-option label="待审核" :value="1"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -142,6 +136,7 @@
       },
     },
     created() {
+      this.queryForm.queryBean = {}
       this.fetchData()
     },
     mounted() {},
@@ -186,8 +181,6 @@
       },
       async fetchData() {
         this.listLoading = true
-        this.queryForm.queryBean = {}
-        console.log(this.queryForm)
         const { data } = await getPreviewList(this.queryForm)
         const { body } = data
         const temp = body.data

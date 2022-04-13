@@ -110,12 +110,16 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="项目名称" prop="projectName">
-            <el-input
+            <el-select
               v-model.trim="formatFormData.base.projectName"
               placeholder="请输入项目名称"
               clearable
               :style="{ width: '100%' }"
-            ></el-input>
+            >
+              <div v-for="(item, index) in optionProject" :key="index">
+                <el-option :label="item" :value="item"></el-option>
+              </div>
+            </el-select>
           </el-form-item>
         </el-col>
       </el-card>
@@ -263,7 +267,8 @@
 </template>
 <script>
   import { createBuilding } from '@/api/building'
-  import _, { forIn } from 'lodash'
+  import { getProjectList } from '@/api/project'
+  import _ from 'lodash'
   export default {
     name: 'Add',
     data() {
@@ -311,11 +316,23 @@
             value: 2,
           },
         ],
+        optionProject: [],
       }
     },
-    created() {},
+    created() {
+      this.getDefaultData()
+    },
     mounted() {},
     methods: {
+      async getDefaultData() {
+        const { data } = await getProjectList()
+        let temp = []
+        for (let i = 0; i < data.body.length; i++) {
+          temp.push(data.body[i].projectName)
+        }
+        this.optionProject = temp
+        console.log(this.optionProject)
+      },
       checkRule() {
         let rule = 0
         _.forIn(this.formatFormData.sellInfo, function (value, key) {
