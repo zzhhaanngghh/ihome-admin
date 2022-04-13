@@ -94,17 +94,16 @@
         selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
-          // pageNum: 1,
-          // pageSize: 10,
-          // queryBean: {
-          //   roleId: '4',
-          // },
-          progressStatus: 0,
-          progressValue: 0,
-          projectName: '',
-          queryEndTime: '',
-          queryStartTime: '',
-          rootPartId: '',
+          pageNum: 1,
+          pageSize: 10,
+          queryBean: {
+            //    progressStatus: 0,
+            // progressValue: 0,
+            // projectName: '',
+            // queryEndTime: '',
+            // queryStartTime: '',
+            // rootPartId: '',
+          },
         },
       }
     },
@@ -131,17 +130,8 @@
             this.fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
+          this.$baseMessage('未选中任何行', 'error')
+          return false
         }
       },
       handleSizeChange(val) {

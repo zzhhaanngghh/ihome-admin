@@ -11,7 +11,7 @@ export function updateProgress(data) {
 // 获取进度列表
 export function getProgressList(data) {
   return request({
-    url: '/progress/getProgressList',
+    url: '/progress/getProgressPageList',
     method: 'post',
     data,
   })
