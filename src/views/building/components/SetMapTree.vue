@@ -41,7 +41,7 @@
         data: [],
         title: '',
         dialogFormVisible: false,
-        item: {},
+        item: { estateType: 2 },
       }
     },
     created() {
@@ -99,6 +99,7 @@
         }, {})
         let treeData = AllData.reduce((array, current) => {
           let parentId = current.parentId
+          let partLevel = current.partLevel
           current.id = current.partId
           current.disabled = false
           current.key = current.partId
@@ -109,7 +110,7 @@
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (parentId === '-1' && current.partName === '房产信息') {
+          } else if (partLevel === 0 && current.partName === '地产信息') {
             //根元素
             current.isLeaf = false
             array.push(current)

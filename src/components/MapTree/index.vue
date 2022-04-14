@@ -35,6 +35,7 @@
       data: { type: Array, default: () => [] },
       usual_drop: Array,
       end_drop: Array,
+      root_drops: Array,
       delete_node: Function,
       rename: Function,
       add_node: Function,
@@ -163,7 +164,12 @@
         }
       },
       render(h, { node, data, store }) {
-        let list = data.partLevel === 5 ? this.end_drop : this.usual_drop
+        let list =
+          data.partLevel === 5
+            ? this.end_drop
+            : data.partLevel === 0
+            ? this.root_drops
+            : this.usual_drop
         return (
           <div style={{ with: '100%' }}>
             {data.partLevel === 1 ? (
@@ -225,13 +231,14 @@
         }, {})
         let treeData = AllData.reduce((array, current) => {
           let parentId = current.parentId
+          let partLevel = current.partLevel
           let parent = treeMapList[parentId]
           if (parent) {
             current.isLeaf = true
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (parentId === '-1') {
+          } else if (partLevel === 0) {
             //根元素
             current.isLeaf = false
             array.push(current)

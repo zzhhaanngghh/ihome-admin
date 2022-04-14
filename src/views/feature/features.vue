@@ -9,6 +9,7 @@
       :delete_node="deleteNode"
       :rename="rename"
       :add_node="addNode"
+      :root_drops="rootDrops"
     ></map-tree>
   </div>
 </template>
@@ -44,6 +45,12 @@
           {
             op: 'rm',
             value: '删除该节点',
+          },
+        ],
+        rootDrops: [
+          {
+            op: 'addCheckPoint',
+            value: '添加检查项',
           },
         ],
       }

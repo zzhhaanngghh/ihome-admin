@@ -102,6 +102,25 @@
         label="销售状态"
         :formatter="formatterType"
       ></el-table-column>
+      <el-table-column show-overflow-tooltip label="操作">
+        <template #default="{ row }">
+          <!-- <el-button
+            type="primary"
+            icon="el-icon-edit"
+            @click="handleEdit(row)"
+          ></el-button> -->
+          <el-button
+            type="primary"
+            icon="el-icon-connection"
+            @click="handleMapTree(row)"
+          ></el-button>
+          <el-button
+            type="danger"
+            icon="el-icon-delete"
+            @click="handleDelete(row)"
+          ></el-button>
+        </template>
+      </el-table-column>
     </el-table>
     <el-pagination
       :background="background"
@@ -112,13 +131,16 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination>
+    <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
   </div>
 </template>
 <script>
   import { fetchHouseList } from '@/api/house'
+  import SetMapTree from './components/SetMapTree.vue'
   import store from '@/store'
   export default {
     name: 'HouseList',
+    components: { SetMapTree },
     filters: {
       statusFilter(status) {
         const statusMap = {
@@ -170,24 +192,15 @@
         this.selectRows = val
       },
       handleDelete(row) {
-        if (row.id) {
+        if (row.estateId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage(msg, 'success')
             this.fetchData()
           })
         } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
+          this.$baseMessage('未选中任何行', 'error')
+          return false
         }
       },
       handleSizeChange(val) {
@@ -197,6 +210,10 @@
       handleCurrentChange(val) {
         this.queryForm.pageNum = val
         this.fetchData()
+      },
+      //自定义maptree
+      handleMapTree(row) {
+        this.$refs['tree'].showEdit(row.estateId)
       },
       handleQuery() {
         this.queryForm.pageNum = 1

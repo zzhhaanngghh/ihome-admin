@@ -208,6 +208,11 @@
         )
       },
       transformData() {
+        console.log(this.data)
+        if (!this.data) {
+          this.allData = [{ key: 0, label: '根节点', id: '001' }]
+          return
+        }
         let AllData = _.cloneDeep(this.data)
         // console.log(AllData)
         let treeMapList = AllData.reduce((memo, current) => {
