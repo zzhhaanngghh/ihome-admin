@@ -4,7 +4,7 @@ import request from '@/utils/request'
 export function updateProgress(data) {
   return request({
     url: '/progress/updateProgress',
-    method: 'get',
+    method: 'post',
     data,
   })
 }

@@ -9,15 +9,29 @@
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryForm.queryBean.userId"
+            v-model.trim="queryForm.queryBean.partId"
             placeholder="进度ID"
           />
         </el-form-item>
         <el-form-item>
-          <el-input
-            v-model.trim="queryForm.queryBean.userName"
-            placeholder="进度类别"
-          />
+          <el-date-picker
+            v-model.trim="queryForm.queryBean.queryStartTime"
+            format="yyyy-MM-dd"
+            value-format="yyyy-MM-dd"
+            :style="{ width: '100%' }"
+            placeholder="开始时间"
+            clearable
+          ></el-date-picker>
+        </el-form-item>
+        <el-form-item>
+          <el-date-picker
+            v-model.trim="queryForm.queryBean.queryEndTime"
+            format="yyyy-MM-dd"
+            value-format="yyyy-MM-dd"
+            :style="{ width: '100%' }"
+            placeholder="结束时间"
+            clearable
+          ></el-date-picker>
         </el-form-item>
         <el-form-item>
           <el-button
@@ -41,23 +55,33 @@
     >
       <el-table-column
         show-overflow-tooltip
-        prop="userName"
+        prop="partId"
         label="进度ID"
         width="100"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="进度名称"
-        prop=""
+        label="地产或房产ID"
+        prop="estateId"
+        width="120"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="进度值"
+        prop="progressValue"
         width="120"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
-        prop="status"
+        prop="progressStatus"
+        :formatter="formatterType"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="创建时间"></el-table-column>
-      <el-table-column show-overflow-tooltip label="审核时间"></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="创建时间"
+        prop="createTime"
+      ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button type="primary" size="mini" @click="handlePass(row)">
@@ -82,6 +106,7 @@
 </template>
 <script>
   import { getProgressList, updateProgress } from '@/api/checked'
+  import _ from 'lodash'
   export default {
     name: 'Progress',
     data() {
@@ -117,22 +142,32 @@
     },
     mounted() {},
     methods: {
+      // progressStatus (integer, optional): 审核状态 1 -未审核 2-通过审核 3-审核失败 ,
+      formatterType(row) {
+        let type = row.saleStatus
+        switch (type) {
+          case '1':
+            return '未审核'
+          case '2':
+            return '通过审核'
+          case '3':
+            return '审核失败'
+        }
+      },
       setSelectRows(val) {
         this.selectRows = val
       },
-      handlePass(row) {},
-      handleSet(row) {},
-      handleRefuse(row) {
-        if (row.roleId) {
-          this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
-            this.fetchData()
-          })
-        } else {
-          this.$baseMessage('未选中任何行', 'error')
-          return false
-        }
+      async handlePass(row) {
+        let temp = _.cloneDeep(row)
+        temp.progressStatus = 2
+        const { data } = await updateProgress(temp)
+        this.fetchData()
+      },
+      async handleRefuse(row) {
+        let temp = _.cloneDeep(row)
+        temp.progressStatus = 3
+        const { data } = await updateProgress(temp)
+        this.fetchData()
       },
       handleSizeChange(val) {
         this.queryForm.pageSize = val
