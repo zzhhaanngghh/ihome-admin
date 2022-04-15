@@ -16,3 +16,19 @@ export function getProgressList(data) {
     data,
   })
 }
+// 获取问题列表
+export function getQualityPage(data) {
+  return request({
+    url: '/qualityIssue/getQualityPage',
+    method: 'post',
+    data,
+  })
+}
+// 更新问题（审核状态）
+export function modQualityIssue(data) {
+  return request({
+    url: '/qualityIssue/modQualityIssue',
+    method: 'post',
+    data,
+  })
+}

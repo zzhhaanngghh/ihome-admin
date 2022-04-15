@@ -266,12 +266,12 @@ export const asyncRoutes = [
         },
       },
       {
-        path: 'list',
-        name: 'EditorList',
-        component: () => import('@/views/editor/list'),
+        path: 'question',
+        name: 'Question',
+        component: () => import('@/views/check/question'),
         meta: {
-          title: '动态资讯',
-          icon: 'pencil-alt',
+          title: '问题审核',
+          icon: 'question',
         },
       },
     ],
