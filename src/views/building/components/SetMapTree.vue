@@ -54,6 +54,7 @@
         const { data } = await setMapTree(this.item)
         if (data.message == '成功') {
           this.$baseMessage('更新成功', 'success')
+          this.close()
         }
       },
       getCheckedNodes() {
