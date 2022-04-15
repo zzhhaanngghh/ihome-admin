@@ -142,7 +142,6 @@
               item.constantValue = JSON.stringify(list[index])
               await addConstant(item)
             }
-            alert('submit!')
           } else {
             console.log('error submit!!')
             return false
