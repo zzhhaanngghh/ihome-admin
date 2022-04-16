@@ -106,9 +106,9 @@ module.exports = {
       .options({ symbolId: 'colorful-icon-[name]' })
       .end()
 
-    /*  config.when(process.env.NODE_ENV === "development", (config) => {
-      config.devtool("source-map");
-    }); */
+    config.when(process.env.NODE_ENV === 'development', (config) => {
+      config.devtool('source-map')
+    })
     config.when(process.env.NODE_ENV !== 'development', (config) => {
       config.performance.set('hints', false)
       config.devtool('none')

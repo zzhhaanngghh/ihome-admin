@@ -17,7 +17,7 @@
           <el-date-picker
             v-model.trim="queryForm.queryBean.queryStartTime"
             format="yyyy-MM-dd"
-            value-format="yyyy-MM-dd"
+            value-format="yyyy-MM-dd HH:mm:ss"
             :style="{ width: '100%' }"
             placeholder="开始时间"
             clearable
@@ -27,7 +27,7 @@
           <el-date-picker
             v-model.trim="queryForm.queryBean.queryEndTime"
             format="yyyy-MM-dd"
-            value-format="yyyy-MM-dd"
+            value-format="yyyy-MM-dd HH:mm:ss"
             :style="{ width: '100%' }"
             placeholder="结束时间"
             clearable
@@ -144,14 +144,16 @@
     methods: {
       // progressStatus (integer, optional): 审核状态 1 -未审核 2-通过审核 3-审核失败 ,
       formatterType(row) {
-        let type = row.saleStatus
+        let type = row.progressStatus
         switch (type) {
-          case '1':
+          case 1:
             return '未审核'
-          case '2':
+          case 2:
             return '通过审核'
-          case '3':
+          case 3:
             return '审核失败'
+          default:
+            return '未审核'
         }
       },
       setSelectRows(val) {

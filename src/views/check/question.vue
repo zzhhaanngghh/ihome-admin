@@ -22,7 +22,7 @@ qualityId (string, optional): 质量问题id -->
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryForm.queryBean.partId"
+            v-model.trim="queryForm.queryBean.estateId"
             placeholder="问题id"
           />
         </el-form-item>
@@ -36,24 +36,21 @@ qualityId (string, optional): 质量问题id -->
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-date-picker
-            v-model.trim="queryForm.queryBean.queryStartTime"
-            format="yyyy-MM-dd"
-            value-format="yyyy-MM-dd"
+          <el-select
+            v-model.trim="queryForm.queryBean.statusList"
+            multiple
+            collapse-tags
             :style="{ width: '100%' }"
-            placeholder="开始时间"
+            placeholder="请选择审核状态"
             clearable
-          ></el-date-picker>
-        </el-form-item>
-        <el-form-item>
-          <el-date-picker
-            v-model.trim="queryForm.queryBean.queryEndTime"
-            format="yyyy-MM-dd"
-            value-format="yyyy-MM-dd"
-            :style="{ width: '100%' }"
-            placeholder="结束时间"
-            clearable
-          ></el-date-picker>
+          >
+            <el-option
+              v-for="item in options"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            ></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button
@@ -96,7 +93,7 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
-        prop="progressStatus"
+        prop="issueStatus"
         :formatter="formatterType"
       ></el-table-column>
       <el-table-column
@@ -143,6 +140,24 @@ qualityId (string, optional): 质量问题id -->
     name: 'Progress',
     data() {
       return {
+        options: [
+          {
+            value: 0,
+            label: '待上传',
+          },
+          {
+            value: 1,
+            label: '未审核',
+          },
+          {
+            value: 2,
+            label: '已通过',
+          },
+          {
+            value: 3,
+            label: '未通过',
+          },
+        ],
         list: [],
         listLoading: true,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -155,12 +170,7 @@ qualityId (string, optional): 质量问题id -->
           pageSize: 10,
           queryBean: {
             issuesType: '质量问题',
-            //    progressStatus: 0,
-            // progressValue: 0,
-            // projectName: '',
-            // queryEndTime: '',
-            // queryStartTime: '',
-            // rootPartId: '',
+            statusList: [0, 1, 2, 3],
           },
         },
       }
@@ -175,7 +185,6 @@ qualityId (string, optional): 质量问题id -->
     },
     mounted() {},
     methods: {
-      // issueStatus (integer, optional): 0-待上传 1-未审核 2-已通过 3-未通过 ,,
       formatterType(row) {
         let type = row.issueStatus
         switch (type) {
@@ -187,20 +196,26 @@ qualityId (string, optional): 质量问题id -->
             return '已通过'
           case 3:
             return '未通过'
+          default:
+            return '待上传'
         }
       },
       setSelectRows(val) {
         this.selectRows = val
       },
       async handlePass(row) {
-        let temp = _.cloneDeep(row)
-        temp.issueStatus = 2
+        let temp = {
+          qualityId: row.qualityId,
+          issueStatus: 2,
+        }
         const { data } = await modQualityIssue(temp)
         this.fetchData()
       },
       async handleRefuse(row) {
-        let temp = _.cloneDeep(row)
-        temp.issueStatus = 3
+        let temp = {
+          qualityId: row.qualityId,
+          issueStatus: 3,
+        }
         const { data } = await modQualityIssue(temp)
         this.fetchData()
       },
@@ -226,7 +241,7 @@ qualityId (string, optional): 质量问题id -->
           )
         }
         this.listLoading = true
-        const { data } = await getProgressList(temp)
+        const { data } = await getQualityPage(temp)
         const { body } = data
         console.log(body.data)
         this.list = body.data

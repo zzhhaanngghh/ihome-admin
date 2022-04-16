@@ -26,7 +26,7 @@ let loadingInstance
 const handleCode = (code, msg) => {
   switch (code) {
     case invalidCode:
-      Vue.prototype.$baseMessage(msg || `后端接口${code}异常`, 'error')
+      // Vue.prototype.$baseMessage(msg || `后端接口${code}异常`, 'error')
       store.dispatch('user/resetAccessToken').catch(() => {})
       if (loginInterception) {
         location.reload()
@@ -90,12 +90,12 @@ instance.interceptors.response.use(
       // console.log(response)
       return response
     } else {
+      // return response
       handleCode(20005, message)
       return Promise.reject(
         '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
           'Error'
       )
-      return response
     }
   },
   (error) => {
