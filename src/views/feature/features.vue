@@ -56,7 +56,19 @@
       }
     },
     computed: {},
-    created() {},
+    created() {
+      // let temp = {
+      //   imageId: null,
+      //   isLeaf: false,
+      //   parentId: null,
+      //   parentIds: null,
+      //   partId: '01',
+      //   partLevel: 0,
+      //   partName: '地产信息',
+      //   sort: 0,
+      // }
+      // this.addNode(temp)
+    },
     mounted() {
       this.fetchTree()
     },
@@ -67,7 +79,11 @@
         const { data: res } = await deleteById(push)
       },
       async rename(item) {
-        const { data: res } = await updatePart(item)
+        let updateData = {
+          partId: item.partId,
+          partName: item.partName,
+        }
+        const { data: res } = await updatePart(updateData)
       },
       async fetchTree() {
         const { data: res } = await getAllPart()

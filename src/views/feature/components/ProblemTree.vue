@@ -72,7 +72,7 @@
         if (this.add_node) {
           this.add_node(this.node).then(() => {
             list.push(this.node)
-            this.$emit('update:data', list)
+            this.$baseEventBus.$emit('reload-router-view')
             this.$message({
               type: 'success',
               message: '添加成功!',

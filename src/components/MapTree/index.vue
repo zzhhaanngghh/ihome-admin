@@ -75,11 +75,12 @@
         if (this.add_node) {
           this.add_node(this.node).then(() => {
             list.push(this.node)
-            this.$emit('update:data', list)
             this.$message({
               type: 'success',
               message: '添加成功!',
             })
+            // this.$emit('update:data', list)
+            this.$baseEventBus.$emit('reload-router-view')
             this.newPartName = ''
             this.centerDialogVisible = false
           })
@@ -224,6 +225,13 @@
       transformData() {
         let AllData = _.cloneDeep(this.data)
         // console.log(AllData)
+        let _ss = []
+        for (let index = 0; index < AllData.length; index++) {
+          if (AllData[index].partLevel == 0) {
+            _ss.push(AllData[index])
+          }
+        }
+        console.log(_ss)
         //   isLeaf: false, parentId: '',partId: '0',partLevel: 0, partName: 'NO1',sort: 0,
         let treeMapList = AllData.reduce((memo, current) => {
           memo[current['partId']] = current
@@ -233,15 +241,15 @@
           let parentId = current.parentId
           let partLevel = current.partLevel
           let parent = treeMapList[parentId]
-          if (parent) {
+          if (partLevel == 0) {
+            //根元素
+            current.isLeaf = false
+            array.push(current)
+          } else if (parent) {
             current.isLeaf = true
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel === 0) {
-            //根元素
-            current.isLeaf = false
-            array.push(current)
           }
           return array
         }, [])
