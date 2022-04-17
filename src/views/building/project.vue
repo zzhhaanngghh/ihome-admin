@@ -40,7 +40,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -77,7 +76,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <el-pagination
+    <!-- <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
       :layout="layout"
@@ -85,14 +84,23 @@
       :total="total"
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
-    ></el-pagination>
+    ></el-pagination> -->
+    <!-- 新建项目对话框 -->
     <el-dialog title="新建项目" :visible.sync="dialogFormVisible">
-      <el-row :gutter="20">
+      <el-row :gutter="10">
         <el-form ref="ruleForm" :model="form" :rules="rules">
           <el-form-item label="项目名称" label-width="120px" prop="projectName">
             <el-input
               v-model.trim="form.projectName"
               autocomplete="off"
+            ></el-input>
+          </el-form-item>
+
+          <el-form-item label="地产名称" prop="estateName" label-width="120px">
+            <el-input
+              v-model.trim="form.estateName"
+              clearable
+              @focus="showBuildingDialog"
             ></el-input>
           </el-form-item>
           <el-form-item label="项目描述" label-width="120px" prop="projectDes">
@@ -102,9 +110,8 @@
               autocomplete="off"
             ></el-input>
           </el-form-item>
-
           <el-col :span="12">
-            <el-form-item label="项目面积" label-width="120px" prop="area">
+            <el-form-item label="项目面积(平方米)" prop="area">
               <el-input-number
                 v-model.trim="form.area"
                 autocomplete="off"
@@ -131,20 +138,95 @@
         </el-button>
       </div>
     </el-dialog>
+    <!-- 地产选择框 -->
+    <el-dialog
+      title="请选择地产"
+      :visible.sync="buildingDialogVisible"
+      width="30%"
+      append-to-body
+      @close="() => (buildingDialogVisible = false)"
+    >
+      <vab-query-form>
+        <el-form
+          ref="form"
+          :model="queryBuildingForm.queryBean"
+          :inline="true"
+          @submit.native.prevent
+        >
+          <el-form-item>
+            <el-input
+              v-model.trim="queryBuildingForm.queryBean.floorName"
+              placeholder="楼盘名称"
+              clearable
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button
+              icon="el-icon-search"
+              type="primary"
+              native-type="submit"
+              @click="_handleQuery"
+            >
+              查询
+            </el-button>
+          </el-form-item>
+        </el-form>
+      </vab-query-form>
+      <el-table
+        ref="table"
+        v-loading="listLoading"
+        :data="buildingList"
+        :element-loading-text="elementLoadingText"
+        :height="height"
+      >
+        <el-table-column
+          show-overflow-tooltip
+          prop="floorName"
+          label="楼盘名称"
+        ></el-table-column>
+        <!-- <el-table-column
+          show-overflow-tooltip
+          label="项目名称"
+          prop="base.projectName"
+        ></el-table-column> -->
+        <el-table-column show-overflow-tooltip label="选择">
+          <template #default="{ row }">
+            <el-button
+              type="primary"
+              icon="el-icon-connection"
+              @click="handleSelect(row)"
+            ></el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-pagination
+        :background="background"
+        :current-page="queryBuildingForm.pageNum"
+        :layout="layout"
+        :page-size="queryBuildingForm.pageSize"
+        :total="buildingTotal"
+        @current-change="_handleCurrentChange"
+        @size-change="_handleSizeChange"
+      ></el-pagination>
+    </el-dialog>
   </div>
 </template>
 <script>
   import { addProject, getProjectList } from '@/api/project'
+  import { fetchBuildingList } from '@/api/building'
   import { parseTime } from '@/utils/index'
   export default {
     name: 'List',
     data() {
       return {
+        buildingDialogVisible: false,
         imgShow: true,
         list: [],
+        buildingList: [],
         listLoading: true,
         layout: 'total, sizes, prev, pager, next, jumper',
         total: 0,
+        buildingTotal: 0,
         background: true,
         selectRows: '',
         elementLoadingText: '正在加载...',
@@ -153,9 +235,21 @@
           pageSize: 10,
           queryBean: {},
         },
+        queryBuildingForm: {
+          pageNum: 1,
+          pageSize: 10,
+          queryBean: {},
+        },
         form: {},
         dialogFormVisible: false,
         rules: {
+          estateName: [
+            {
+              required: true,
+              message: '请输入地产名称',
+              trigger: 'blur',
+            },
+          ],
           projectName: [
             { required: true, message: '请输入项目名称', trigger: 'blur' },
           ],
@@ -187,6 +281,27 @@
     },
     mounted() {},
     methods: {
+      handleSelect(row) {
+        this.form.estateName = row.floorName
+        this.form.estateId = row.floorId
+        this.buildingDialogVisible = false
+      },
+      _handleSizeChange(val) {
+        this.queryBuildingForm.pageSize = val
+        this.fetchBuildingData()
+      },
+      _handleCurrentChange(val) {
+        this.queryBuildingForm.pageNum = val
+        this.fetchBuildingData()
+      },
+      _handleQuery() {
+        this.queryBuildingForm.pageNum = 1
+        this.fetchBuildingData()
+      },
+      showBuildingDialog() {
+        this.fetchBuildingData()
+        this.buildingDialogVisible = true
+      },
       submitForm(formName) {
         this.$refs[formName].validate(async (valid) => {
           if (valid) {
@@ -226,17 +341,31 @@
           return false
         }
       },
-      handleSizeChange(val) {
-        this.queryForm.pageSize = val
-        this.fetchData()
-      },
-      handleCurrentChange(val) {
-        this.queryForm.pageNum = val
-        this.fetchData()
-      },
+      // handleSizeChange(val) {
+      //   this.queryForm.pageSize = val
+      //   this.fetchData()
+      // },
+      // handleCurrentChange(val) {
+      //   this.queryForm.pageNum = val
+      //   this.fetchData()
+      // },
       handleQuery() {
-        this.queryForm.pageNum = 1
+        // this.queryForm.pageNum = 1
         this.fetchData()
+      },
+      async fetchBuildingData() {
+        this.listLoading = true
+        // const
+        const { data } = await fetchBuildingList(this.queryBuildingForm)
+        const { body, message } = data
+        if (message == '成功') {
+          const { data, totalSize } = body
+          this.buildingTotal = totalSize
+          this.buildingList = data
+          this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
+          console.log(data)
+        }
+        this.listLoading = false
       },
       async fetchData() {
         this.listLoading = true

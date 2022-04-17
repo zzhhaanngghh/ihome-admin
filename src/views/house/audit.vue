@@ -11,7 +11,7 @@
         <el-form-item>
           <el-input
             v-model.trim="queryForm.queryBean.userName"
-            placeholder="提交人ID"
+            placeholder="提交人"
           />
         </el-form-item>
         <el-form-item>

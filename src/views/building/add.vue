@@ -108,7 +108,7 @@
             ></el-input>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="项目名称" prop="projectName">
             <el-select
               v-model.trim="formatFormData.base.projectName"
@@ -121,7 +121,7 @@
               </div>
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
       </el-card>
       <el-card class="card-form" shadow="hover">
         <el-divider>建筑规划</el-divider>
@@ -282,7 +282,6 @@
             salesAddress: '',
             preSaleCertificate: '',
             address: '',
-            projectName: '',
           },
           estateStatus: 0,
           floorName: '',

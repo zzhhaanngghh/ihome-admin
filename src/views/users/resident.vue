@@ -111,16 +111,6 @@
   export default {
     name: 'List',
     components: { ResidentForm, SetTree },
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
     data() {
       return {
         imgShow: true,

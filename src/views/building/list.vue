@@ -160,7 +160,7 @@
         elementLoadingText: '正在加载...',
         queryForm: {
           pageNum: 1,
-          pageSize: 20,
+          pageSize: 10,
           queryBean: {},
         },
         queryBean: { floorName: '' },

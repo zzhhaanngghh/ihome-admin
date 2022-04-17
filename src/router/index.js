@@ -93,6 +93,16 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
+      {
+        path: 'develop',
+        name: 'UsersDevelop',
+        component: () => import('@/views/users/develop'),
+        meta: {
+          title: '开发商',
+          icon: 'laptop-code',
+          permissions: ['admin'],
+        },
+      },
     ],
   },
   {
@@ -126,8 +136,8 @@ export const asyncRoutes = [
         },
       },
       {
-        path: 'bind',
-        name: 'BuildingBind',
+        path: 'project',
+        name: 'BuildingProject',
         component: () => import('@/views/building/project'),
         meta: {
           title: '项目管理',
