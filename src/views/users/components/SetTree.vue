@@ -44,7 +44,7 @@
             </template>
           </el-table-column>
         </el-table>
-        <el-pagination
+        <!-- <el-pagination
           :background="background"
           :current-page="bindBuildingQueryForm.pageNum"
           :layout="layout"
@@ -52,7 +52,7 @@
           :total="bindBuildingTotal"
           @current-change="BuildingHandleCurrentChange"
           @size-change="BuildingHandleSizeChange"
-        ></el-pagination>
+        ></el-pagination> -->
       </el-card>
       <el-card shadow="hover" class="card">
         <vab-query-form>

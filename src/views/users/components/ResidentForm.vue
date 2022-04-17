@@ -89,13 +89,13 @@
         this.$refs['form'].validate(async (valid) => {
           if (valid) {
             if (this.title == '添加驻场人员') {
-              const { msg } = await Register(this.form)
-              this.$baseMessage(msg, 'success')
+              const { data } = await Register(this.form)
+              this.$baseMessage(data.message, 'success')
               this.$emit('fetch-data')
               this.close()
             } else {
-              const { msg } = await updateUserInfo(this.form)
-              this.$baseMessage(msg, 'success')
+              const { data } = await updateUserInfo(this.form)
+              this.$baseMessage(data.message, 'success')
               this.$emit('fetch-data')
               this.close()
             }

@@ -333,7 +333,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //todo:delete op
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage('删除成功！', 'success')
             this.fetchData()
           })
         } else {

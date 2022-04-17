@@ -59,14 +59,13 @@
       },
       async getInfo() {
         const { data } = await getCompanyInfo(String(this.form.userId))
-
         data.body === null ? this.form : (this.form = data.body)
       },
       save() {
         this.$refs['form'].validate(async (valid) => {
           if (valid) {
-            const { msg } = await setCompanyInfo(this.form)
-            this.$baseMessage(msg, 'success')
+            const { data } = await setCompanyInfo(this.form)
+            this.$baseMessage(data.message, 'success')
             this.$emit('fetch-data')
             this.close()
           } else {

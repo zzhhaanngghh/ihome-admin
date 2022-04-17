@@ -162,7 +162,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //TODO:删除操作
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage('删除成功！', 'success')
             this.fetchData()
           })
         } else {
@@ -187,16 +187,9 @@
         console.log(this.queryForm)
         const { data } = await getUserList(this.queryForm)
         const { body } = data
-        console.log(body.data)
         this.list = body.data
-        // data.forEach((item, index) => {})
         this.total = body.totalSize
-        this.$baseNotify(
-          '驻场人员数据获取完毕！',
-          '成功',
-          'success',
-          'top-right'
-        )
+        this.$baseNotify('开发商数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false
         }, 500)

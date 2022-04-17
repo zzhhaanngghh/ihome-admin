@@ -1,7 +1,10 @@
 <template>
   <div class="container">
     <el-card shadow="hover" class="card">
-      <el-divider content-position="left">首页广告位配置</el-divider>
+      <el-divider content-position="left">
+        首页广告位配置（备注：小程序会显示最新的5个广告位）
+      </el-divider>
+
       <el-form
         ref="dynamicValidateForm"
         :model="dynamicValidateForm"

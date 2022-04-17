@@ -125,7 +125,6 @@
       title="请选择地产"
       :visible.sync="buildingDialogVisible"
       width="30%"
-      :before-close="handleClose"
     >
       <vab-query-form>
         <el-form
@@ -297,6 +296,11 @@
         optionProject: [],
         optionHouseType: [],
       }
+    },
+    computed: {
+      height() {
+        return this.$baseTableHeight()
+      },
     },
     created() {
       this.getDefaultData()

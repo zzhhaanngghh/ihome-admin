@@ -3,7 +3,6 @@
     <el-card>
       <el-tree
         :data="allData"
-        :props="defaultProps"
         default-expand-all
         :expand-on-click-node="false"
         :render-content="render"

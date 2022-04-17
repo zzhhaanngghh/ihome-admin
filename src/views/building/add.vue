@@ -179,11 +179,12 @@
               placeholder="请输入开发商"
               clearable
               :style="{ width: '100%' }"
+              @focus="handleFocus"
             ></el-input>
           </el-form-item>
         </el-col>
         <el-col :span="6">
-          <el-form-item label="建筑面积" prop="floorSpace">
+          <el-form-item label="建筑面积(平方米)" prop="floorSpace">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.floorSpace"
               placeholder="请输入建筑面积"
@@ -195,7 +196,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="6">
-          <el-form-item label="绿化率" prop="greeningRate">
+          <el-form-item label="绿化率(%)" prop="greeningRate">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.greeningRate"
               :style="{ width: '100%' }"
@@ -207,7 +208,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="6">
-          <el-form-item label="占地面积" prop="constructionArea">
+          <el-form-item label="占地面积(平方米)" prop="constructionArea">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.constructionArea"
               placeholder="请输入占地面积"
@@ -234,7 +235,7 @@
           <el-form-item label="产权" prop="property">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.property"
-              placeholder="请输入产权"
+              placeholder="请输入产权(年)"
               clearable
               :step="1"
               :max="100"
@@ -263,14 +264,17 @@
         <el-button @click="resetForm()">重置</el-button>
       </el-form-item>
     </el-form>
+    <develop-dialog ref="dialog" @click="getRow"></develop-dialog>
   </div>
 </template>
 <script>
   import { createBuilding } from '@/api/building'
   import { getProjectList } from '@/api/project'
+  import DevelopDialog from './components/DevelopDialog.vue'
   import _ from 'lodash'
   export default {
     name: 'Add',
+    components: { DevelopDialog },
     data() {
       return {
         formatFormData: {
@@ -323,6 +327,15 @@
     },
     mounted() {},
     methods: {
+      handleFocus() {
+        console.log('ssss')
+        this.$refs['dialog'].showEdit()
+      },
+      getRow(row) {
+        console.log(row)
+        this.formatFormData.sellInfo.developerName = row.userName
+        this.formatFormData.sellInfo.developerId = row.userId
+      },
       async getDefaultData() {
         const { data } = await getProjectList()
         let temp = []

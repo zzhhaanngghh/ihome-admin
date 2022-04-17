@@ -8,6 +8,11 @@
         :class="{ 'hidden-xs-only': layout === 'horizontal' }"
         :title="title"
       >
+        <img
+          class="user-avatar"
+          src="https://s1.328888.xyz/2022/04/17/iBRyQ.jpg"
+          alt=""
+        />
         {{ title }}
       </span>
     </router-link>
@@ -68,6 +73,8 @@
     }
 
     .title {
+      display: inline-flex !important;
+      align-items: center;
       @include title;
     }
   }
@@ -88,5 +95,11 @@
 
       max-width: calc(#{$base-left-menu-width} - 60px);
     }
+  }
+  .user-avatar {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    margin-right: 20px;
   }
 </style>

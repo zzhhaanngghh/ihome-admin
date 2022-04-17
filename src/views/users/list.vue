@@ -149,11 +149,6 @@
     methods: {
       formatterType(row) {
         let type = row.roleId
-        console.log(
-          '%c [ row.roleId ]-138',
-          'font-size:13px; background:pink; color:#bf2c9f;',
-          row.roleId
-        )
         switch (type) {
           case '1':
             return '游客'
@@ -181,7 +176,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //TODO:删除用户
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage('删除成功！', 'success')
             this.fetchData()
           })
         } else {
@@ -199,14 +194,12 @@
       },
       handleQuery() {
         this.queryForm.pageNum = 1
-        console.log(this.queryForm)
         this.fetchData()
       },
       async fetchData() {
         this.listLoading = true
         const { data } = await getUserList(this.queryForm)
         const { body } = data
-        console.log(body.data)
         this.list = body.data
         this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')

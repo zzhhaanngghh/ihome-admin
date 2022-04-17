@@ -36,7 +36,7 @@
         </el-form-item>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="最低价格(元)">
+            <el-form-item label="最低价格(万元)">
               <el-input-number
                 v-model.trim="extraForm.priceMin"
                 autocomplete="off"
@@ -45,7 +45,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="最高价格(元)">
+            <el-form-item label="最高价格(万元)">
               <el-input-number
                 v-model.trim="extraForm.priceMax"
                 autocomplete="off"
@@ -156,7 +156,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="每平米价格">
+            <el-form-item label="每平米价格(万元)">
               <el-input-number
                 v-model.trim="houseTypeForm.price"
                 autocomplete="off"
@@ -231,12 +231,6 @@
         show: false,
       }
     },
-    created() {
-      // this.fetchBuildingTagData()
-      // this.fetchHouseTagData()
-      // this.fetchHouseIdData()
-    },
-
     methods: {
       //添加户型
       addHousesType() {
@@ -265,8 +259,8 @@
         )
         this.$refs['houseTypeForm'].validate(async (valid) => {
           if (valid) {
-            const { msg } = await addHouseType(item)
-            this.$baseMessage(msg, 'success')
+            const { data } = await addHouseType(item)
+            this.$baseMessage(data.message, 'success')
             this.$emit('fetch-data')
             this.Houses.push({
               value: this.houseTypeForm.houseTypeId,
@@ -345,8 +339,8 @@
             item.imgs = item.imgs.substring(0, item.imgs.length - 1)
             item.priceMax = Number(item.priceMax)
             item.priceMin = Number(item.priceMin)
-            const { msg } = await setExtraInfo(item)
-            this.$baseMessage(msg, 'success')
+            const { data } = await setExtraInfo(item)
+            this.$baseMessage(data.message, 'success')
             this.$emit('fetch-data')
             this.close()
           }
