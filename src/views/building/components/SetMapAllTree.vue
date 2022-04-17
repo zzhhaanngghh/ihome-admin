@@ -41,7 +41,7 @@
         data: [],
         title: '',
         dialogFormVisible: false,
-        item: { estateType: 2 },
+        item: { estateType: 3 },
       }
     },
     created() {
