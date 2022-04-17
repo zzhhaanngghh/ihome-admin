@@ -42,9 +42,10 @@
       return {
         // StatusOptions : [{ key: '1', display_name: '游客' },{ key: '2', display_name: '业主' },{ key: '3', display_name: '开发商' },{ key: '4', display_name: '驻场人员' },{ key: '5', display_name: '管理员' }],
         form: {
+          headerUrl: '',
           userName: '',
           phone: '',
-          roleId: '3',
+          roleId: '5',
           wxId: '',
           password: '',
         },

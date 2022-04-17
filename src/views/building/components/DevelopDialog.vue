@@ -2,43 +2,41 @@
   <el-dialog
     title="开发商列表"
     :visible.sync="dialogFormVisible"
-    width="600px"
+    width="1000px"
     @close="() => (dialogFormVisible = false)"
   >
     <el-card shadow="hover">
       <vab-query-form>
-        <vab-query-form-right-panel :span="12">
-          <el-form
-            :model="queryForm.queryBean"
-            :inline="true"
-            @submit.native.prevent
-          >
-            <el-form-item>
-              <el-input
-                v-model.trim="queryForm.queryBean.phone"
-                placeholder="手机号码"
-                clearable
-              />
-            </el-form-item>
-            <el-form-item>
-              <el-input
-                v-model.trim="queryForm.queryBean.userName"
-                placeholder="用户名"
-                clearable
-              />
-            </el-form-item>
-            <el-form-item>
-              <el-button
-                icon="el-icon-search"
-                type="primary"
-                native-type="submit"
-                @click="handleQuery"
-              >
-                查询
-              </el-button>
-            </el-form-item>
-          </el-form>
-        </vab-query-form-right-panel>
+        <el-form
+          :model="queryForm.queryBean"
+          :inline="true"
+          @submit.native.prevent
+        >
+          <el-form-item>
+            <el-input
+              v-model.trim="queryForm.queryBean.phone"
+              placeholder="手机号码"
+              clearable
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-input
+              v-model.trim="queryForm.queryBean.userName"
+              placeholder="用户名"
+              clearable
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button
+              icon="el-icon-search"
+              type="primary"
+              native-type="submit"
+              @click="handleQuery"
+            >
+              查询
+            </el-button>
+          </el-form-item>
+        </el-form>
       </vab-query-form>
       <el-table
         v-loading="listLoading"

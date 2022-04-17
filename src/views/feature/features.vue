@@ -19,14 +19,13 @@
   export default {
     name: 'Features',
     components: { MapTree },
-
     data() {
       return {
         treeData: [],
         buildingDrops: [
           {
             op: 'addCheckPoint',
-            value: '添加检查项',
+            value: '添加子项',
           },
           {
             op: 'rename',
@@ -50,7 +49,7 @@
         rootDrops: [
           {
             op: 'addCheckPoint',
-            value: '添加检查项',
+            value: '添加子项',
           },
         ],
       }
@@ -62,9 +61,9 @@
       //   isLeaf: false,
       //   parentId: null,
       //   parentIds: null,
-      //   partId: '01',
+      //   partId: '02',
       //   partLevel: 0,
-      //   partName: '地产信息',
+      //   partName: '故障类型',
       //   sort: 0,
       // }
       // this.addNode(temp)

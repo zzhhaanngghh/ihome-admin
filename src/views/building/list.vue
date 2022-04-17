@@ -32,8 +32,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
-      @sort-change="tableSortChange"
     >
       <el-table-column
         show-overflow-tooltip
@@ -191,16 +189,6 @@
       handleMapTree(row) {
         this.$refs['tree'].showEdit(row.floorId)
       },
-      tableSortChange() {
-        const imageList = []
-        this.$refs.tableSort.tableData.forEach((item, index) => {
-          imageList.push(item.img)
-        })
-        this.imageList = imageList
-      },
-      setSelectRows(val) {
-        this.selectRows = val
-      },
       handleEdit(row) {},
       handleSet(row) {
         this.$refs['set'].showEdit(row)
@@ -210,7 +198,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //TODO:删除操作
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            this.$baseMessage('删除成功！', 'success')
             this.fetchData()
           })
         } else {

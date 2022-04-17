@@ -200,7 +200,6 @@
             <el-input-number
               v-model.trim="formatFormData.sellInfo.greeningRate"
               :style="{ width: '100%' }"
-              :precision="2"
               :step="1"
               :max="100"
               :min="0"
@@ -372,6 +371,7 @@
         this.$refs['buildingInfoForm'].validate((valid) => {
           this.checkRule()
           if (valid) {
+            console.log(JSON.stringify(this.formatFormData))
             createBuilding(this.formatFormData).then(() => {
               this.$notify({
                 title: '成功',

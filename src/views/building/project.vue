@@ -69,6 +69,11 @@
             @click="handleEdit(row)"
           ></el-button>
           <el-button
+            type="primary"
+            icon="el-icon-connection"
+            @click="handleMapTree(row)"
+          ></el-button>
+          <el-button
             type="danger"
             icon="el-icon-delete"
             @click="handleDelete(row)"
@@ -209,14 +214,17 @@
         @size-change="_handleSizeChange"
       ></el-pagination>
     </el-dialog>
+    <set-map-all-tree ref="tree" @fetch-data="fetchData"></set-map-all-tree>
   </div>
 </template>
 <script>
   import { addProject, getProjectList } from '@/api/project'
   import { fetchBuildingList } from '@/api/building'
   import { parseTime } from '@/utils/index'
+  import SetMapAllTree from './components/SetMapAllTree.vue'
   export default {
     name: 'List',
+    components: { SetMapAllTree },
     data() {
       return {
         buildingDialogVisible: false,
@@ -328,6 +336,10 @@
         this.dialogFormVisible = true
       },
       handleEdit(row) {},
+      //自定义maptree
+      handleMapTree(row) {
+        this.$refs['tree'].showEdit(row.projectId)
+      },
       handleDelete(row) {
         if (row.projectId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
