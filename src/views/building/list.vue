@@ -55,6 +55,7 @@
         show-overflow-tooltip
         label="预售证"
         prop="base.preSaleCertificate"
+        width="200px"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -72,11 +73,13 @@
         show-overflow-tooltip
         label="售楼地址"
         prop="base.salesAddress"
+        width="200px"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="项目地址"
         prop="base.address"
+        width="200px"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -91,7 +94,7 @@
         prop="base.projectName"
         width="100px"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作">
+      <el-table-column show-overflow-tooltip label="操作" width="260px">
         <template #default="{ row }">
           <el-button
             type="primary"

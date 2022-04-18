@@ -75,7 +75,7 @@
         <el-form-item
           v-for="(house, index) in Houses"
           :key="house.key"
-          label="户型ID"
+          label="户型名称"
           :prop="'house.' + index + '.value'"
         >
           <el-row :gutter="10">
@@ -263,7 +263,7 @@
             this.$baseMessage(data.message, 'success')
             this.$emit('fetch-data')
             this.Houses.push({
-              value: this.houseTypeForm.houseTypeId,
+              value: this.houseTypeIds[this.houseTypeForm.houseTypeId].typeName,
               key: Date.now(),
             })
             this.closeHouseType()
@@ -363,6 +363,7 @@
       async fetchHouseIdData() {
         const { data } = await getHouseType()
         this.houseTypeIds = data.body
+        console.log(houseTypeIds)
         this.$baseNotify('房源ID获取完毕！', '成功', 'success', 'top-right')
       },
       removeHouseType(item) {
