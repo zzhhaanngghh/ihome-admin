@@ -179,7 +179,7 @@ module.exports = {
     }
   },
   runtimeCompiler: true,
-  productionSourceMap: true,
+  productionSourceMap: false,
   css: {
     requireModuleExtension: true,
     sourceMap: true,

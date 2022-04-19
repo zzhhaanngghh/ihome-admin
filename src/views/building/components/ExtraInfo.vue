@@ -252,11 +252,6 @@
           0,
           item.estatesTags.length - 1
         )
-        console.log(
-          '%c [ this.houseTypeForm ]-245',
-          'font-size:13px; background:pink; color:#bf2c9f;',
-          item
-        )
         this.$refs['houseTypeForm'].validate(async (valid) => {
           if (valid) {
             const { data } = await addHouseType(item)
@@ -289,6 +284,22 @@
           ? (this.houseTypeForm.imgId = data.body.fileId)
           : this.extraForm.imgs.push(data.body.fileId)
       },
+      //获取绑定后过的户型
+      async getBindHouseType() {
+        const { data } = await getAllHouseType({
+          businessEstateId: this.extraForm.estateId,
+        })
+        if (data.status === 0) {
+          if (data.body.length != 0) {
+            let _array = data.body
+            for (let index = 0; index < _array.length; index++) {
+              let item = {}
+              item.value = _array[index].houseTypeId
+              this.Houses.push(item)
+            }
+          }
+        }
+      },
       showEdit(row) {
         if (row) {
           this.title = '配置额外信息'
@@ -298,6 +309,7 @@
           this.fetchBuildingTagData()
           this.fetchHouseTagData()
           this.fetchHouseIdData()
+          this.getBindHouseType()
         }
         this.dialogFormVisible = true
       },
@@ -367,6 +379,7 @@
         this.$baseNotify('房源ID获取完毕！', '成功', 'success', 'top-right')
       },
       removeHouseType(item) {
+        //todo;删除户型
         var index = this.Houses.indexOf(item)
         if (index !== -1) {
           this.Houses.splice(index, 1)
