@@ -142,7 +142,6 @@
               <el-select
                 v-model="houseTypeForm.estatesTags"
                 multiple
-                collapse-tags
                 placeholder="请选择"
                 size="medium"
               >
@@ -236,9 +235,9 @@
           priceMax: [
             { required: true, trigger: 'blur', message: '请输入最高价格' },
           ],
-          imageUrlfileList: [
-            { required: true, trigger: 'blur', message: '请上传户型图片' },
-          ],
+          // imageUrlfileList: [
+          //   { required: true, trigger: 'blur', message: '请上传户型图片' },
+          // ],
         },
         houseTypeForm: {
           businessRealEstateId: '',
@@ -262,19 +261,7 @@
         item.constructionArea = Number(this.houseTypeForm.constructionArea)
         item.businessRealEstateId = this.buildingVo.floorId
         //处理estatesTags
-        item.estatesTags = ''
-        for (
-          let index = 0;
-          index < this.houseTypeForm.estatesTags.length;
-          index++
-        ) {
-          item.estatesTags =
-            this.houseTypeForm.estatesTags[index] + ',' + item.estatesTags
-        }
-        item.estatesTags = item.estatesTags.substring(
-          0,
-          item.estatesTags.length - 1
-        )
+        item.estatesTags = this.houseTypeForm.estatesTags
         if (item.constructionArea == 0) {
           this.$baseMessage('建筑面积不能为0', 'error')
           return
@@ -379,9 +366,7 @@
         this.$refs['extraForm'].validate(async (valid) => {
           if (valid) {
             let item = _.cloneDeep(this.extraForm)
-            for (let index = 0; index < this.extraForm.tags.length; index++) {
-              item.tags = this.extraForm.tags[index] + ',' + item.tags
-            }
+            item.tags = this.extraForm.tags.toString()
             item.tags = item.tags.substring(0, item.tags.length - 1)
             for (let index = 0; index < this.extraForm.imgs.length; index++) {
               item.imgs = this.extraForm.imgs[index] + ',' + item.imgs
