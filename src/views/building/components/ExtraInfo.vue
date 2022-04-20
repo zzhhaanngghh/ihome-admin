@@ -49,7 +49,7 @@
               <el-input-number
                 v-model.trim="extraForm.priceMax"
                 autocomplete="off"
-                :max="0"
+                :min="0"
               ></el-input-number>
             </el-form-item>
           </el-col>

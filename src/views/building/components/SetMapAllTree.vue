@@ -112,7 +112,7 @@
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel === 0) {
+          } else if (partLevel === 0 && current.partName != '故障类型') {
             //根元素
             current.isLeaf = false
             array.push(current)

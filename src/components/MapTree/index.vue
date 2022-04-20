@@ -165,7 +165,7 @@
       },
       render(h, { node, data, store }) {
         let list =
-          data.partLevel === 5
+          data.partLevel === 4
             ? this.end_drop
             : data.partLevel === 0
             ? this.root_drops
@@ -240,7 +240,7 @@
           let parentId = current.parentId
           let partLevel = current.partLevel
           let parent = treeMapList[parentId]
-          if (partLevel == 0) {
+          if (partLevel == 0 && current.partName != '故障类型') {
             //根元素
             current.isLeaf = false
             array.push(current)

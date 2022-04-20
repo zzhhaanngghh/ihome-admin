@@ -1,21 +1,13 @@
 <template>
   <div class="list-container">
-    <el-divider>故障类型维护树</el-divider>
-    <problem-tree
-      v-if="qualityData.length"
-      :data.sync="qualityData"
-      :usual_drop="buildingDrops"
-      :end_drop="houseDrops"
-      :delete_node="deleteNode"
-      :rename="rename"
-      :add_node="addNode"
-    ></problem-tree>
+    <el-divider>安全问题维护树</el-divider>
     <problem-tree
       v-if="safeData.length"
       :data.sync="safeData"
       :usual_drop="buildingDrops"
       :end_drop="houseDrops"
       :delete_node="deleteNode"
+      :root_drop="rootDrops"
       :rename="rename"
       :add_node="addNode"
     ></problem-tree>
@@ -23,13 +15,12 @@
 </template>
 <script>
   import ProblemTree from './components/ProblemTree.vue'
-  import { getAllPart, getByParentId, add, deleteById } from '@/api/problem'
+  import { getAllPart, add, deleteById } from '@/api/problem'
   export default {
     name: 'Problem',
     components: { ProblemTree },
     data() {
       return {
-        qualityData: [],
         safeData: [],
         buildingDrops: [
           {
@@ -55,6 +46,12 @@
             value: '删除该节点',
           },
         ],
+        rootDrops: [
+          {
+            op: 'addCheckPoint',
+            value: '添加问题项',
+          },
+        ],
       }
     },
     computed: {},
@@ -74,17 +71,7 @@
       async fetchTree() {
         const { data: res } = await getAllPart()
         let list = _.cloneDeep(res.body)
-        this.qualityData = list.filter((l) => l.faultType == 1)
         this.safeData = list.filter((l) => l.faultType == 2)
-        let root1 = {
-          parentId: 'root',
-          faultName: '质量问题类别',
-          faultLevel: 0,
-          sort: 1,
-          faultId: '-1',
-          faultType: 1,
-        }
-        this.qualityData.push(root1)
         let root2 = {
           parentId: 'root',
           faultName: '安全问题类别',

@@ -111,7 +111,7 @@
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel === 0 && current.partName != '房产信息') {
+          } else if (partLevel === 0 && current.partName == '地产信息') {
             //根元素
             current.isLeaf = false
             array.push(current)

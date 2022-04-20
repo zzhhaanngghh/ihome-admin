@@ -35,6 +35,7 @@
       delete_node: Function,
       rename: Function,
       add_node: Function,
+      root_drop: Array,
     },
     data() {
       return {
@@ -158,7 +159,12 @@
         }
       },
       render(h, { node, data, store }) {
-        let list = data.faultLevel === 2 ? this.end_drop : this.usual_drop
+        let list =
+          data.faultLevel === 2
+            ? this.end_drop
+            : data.faultLevel === 0
+            ? this.root_drop
+            : this.usual_drop
         return (
           <div style={{ with: '100%' }}>
             {data.faultLevel === 0 ? (

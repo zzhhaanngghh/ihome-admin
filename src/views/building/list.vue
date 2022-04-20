@@ -96,11 +96,11 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="260px">
         <template #default="{ row }">
-          <el-button
+          <!-- <el-button
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
-          ></el-button>
+          ></el-button> -->
           <el-button
             type="primary"
             icon="el-icon-connection"
