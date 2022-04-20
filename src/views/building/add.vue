@@ -358,18 +358,24 @@
         switch (rule) {
           case 1:
             this.$baseMessage('基本信息参数输入错误！', 'error')
+            return false
             break
           case 2:
             this.$baseMessage('建筑规划参数输入错误！', 'error')
+            return false
             break
           case 3:
             this.$baseMessage('销售信息参数输入错误！', 'error')
+            return false
             break
         }
+        return true
       },
       createBuildingInfo() {
+        if (!this.checkRule()) {
+          return
+        }
         this.$refs['buildingInfoForm'].validate((valid) => {
-          this.checkRule()
           if (valid) {
             console.log(JSON.stringify(this.formatFormData))
             createBuilding(this.formatFormData).then(() => {

@@ -12,7 +12,7 @@
         :rules="rules"
         label-width="100px"
       >
-        <el-form-item label="地产ID" prop="floorName">
+        <el-form-item label="地产ID" prop="estateId">
           <el-input
             v-model.trim="extraForm.estateId"
             autocomplete="off"
@@ -36,7 +36,7 @@
         </el-form-item>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="最低价格(万元)">
+            <el-form-item label="最低价格(万元)" prop="priceMin">
               <el-input-number
                 v-model.trim="extraForm.priceMin"
                 autocomplete="off"
@@ -45,7 +45,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="最高价格(万元)">
+            <el-form-item label="最高价格(万元)" prop="priceMax">
               <el-input-number
                 v-model.trim="extraForm.priceMax"
                 autocomplete="off"
@@ -54,7 +54,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="地产标签">
+        <el-form-item label="地产标签" prop="tags">
           <el-select
             v-model="extraForm.tags"
             multiple
@@ -82,11 +82,11 @@
             <el-col :span="18">
               <el-input v-model="house.value" disabled></el-input>
             </el-col>
-            <el-col :span="4">
+            <!-- <el-col :span="4">
               <el-button @click.prevent="removeHouseType(house)">
                 删除
               </el-button>
-            </el-col>
+            </el-col> -->
           </el-row>
         </el-form-item>
       </el-form>
@@ -105,12 +105,12 @@
       <el-form
         ref="houseTypeForm"
         :model="houseTypeForm"
-        :rules="rules"
+        :rules="houseRules"
         label-width="120px"
       >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="户型名称">
+            <el-form-item label="户型名称" prop="houseTypeId">
               <el-select
                 v-model="houseTypeForm.houseTypeId"
                 collapse-tags
@@ -127,7 +127,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="建筑面积(平方米)">
+            <el-form-item label="建筑面积(平方米)" prop="constructionArea">
               <el-input-number
                 v-model.trim="houseTypeForm.constructionArea"
                 autocomplete="off"
@@ -138,7 +138,7 @@
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="标签">
+            <el-form-item label="标签" prop="estatesTags">
               <el-select
                 v-model="houseTypeForm.estatesTags"
                 multiple
@@ -156,7 +156,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="每平米价格(万元)">
+            <el-form-item label="每平米价格(万元)" prop="price">
               <el-input-number
                 v-model.trim="houseTypeForm.price"
                 autocomplete="off"
@@ -165,7 +165,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="图片" prop="imageUrl">
+        <el-form-item label="图片" prop="imageUrlfileList">
           <el-upload
             ref="imageUrl"
             :file-list="imageUrlfileList"
@@ -216,6 +216,29 @@
           userName: [
             { required: true, trigger: 'blur', message: '请输入用户昵称' },
           ],
+          priceMin: [
+            { required: true, trigger: 'blur', message: '请输入最低价格' },
+          ],
+          priceMax: [
+            { required: true, trigger: 'blur', message: '请输入最高价格' },
+          ],
+          tags: [
+            { required: true, trigger: 'blur', message: '请选择地产标签' },
+          ],
+        },
+        houseRules: {
+          estatesTags: [
+            { required: true, trigger: 'blur', message: '请选择户型标签' },
+          ],
+          houseTypeId: [
+            { required: true, trigger: 'blur', message: '请选择户型名称' },
+          ],
+          priceMax: [
+            { required: true, trigger: 'blur', message: '请输入最高价格' },
+          ],
+          imageUrlfileList: [
+            { required: true, trigger: 'blur', message: '请上传户型图片' },
+          ],
         },
         houseTypeForm: {
           businessRealEstateId: '',
@@ -252,6 +275,13 @@
           0,
           item.estatesTags.length - 1
         )
+        if (item.constructionArea == 0) {
+          this.$baseMessage('建筑面积不能为0', 'error')
+          return
+        } else if (item.price == 0) {
+          this.$baseMessage('价格不能为0', 'error')
+          return
+        }
         this.$refs['houseTypeForm'].validate(async (valid) => {
           if (valid) {
             const { data } = await addHouseType(item)
@@ -294,7 +324,7 @@
             let _array = data.body
             for (let index = 0; index < _array.length; index++) {
               let item = {}
-              item.value = _array[index].houseTypeId
+              item.value = _array[index].houseTypeNme
               this.Houses.push(item)
             }
           }
@@ -338,6 +368,14 @@
       },
       // 保存额外信息
       save() {
+        if (this.extraForm.tags.length == 0) {
+          this.$baseMessage('请上传样图', 'error')
+          return 0
+        } else if (this.extraForm.priceMax == 0) {
+          this.$baseMessage('最高价不能为0', 'error')
+        } else if (this.extraForm.priceMin == 0) {
+          this.$baseMessage('最低价不能为0', 'error')
+        }
         this.$refs['extraForm'].validate(async (valid) => {
           if (valid) {
             let item = _.cloneDeep(this.extraForm)
