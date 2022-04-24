@@ -160,7 +160,7 @@
       },
       render(h, { node, data, store }) {
         let list =
-          data.faultLevel === 2
+          data.faultLevel === 3
             ? this.end_drop
             : data.faultLevel === 0
             ? this.root_drop

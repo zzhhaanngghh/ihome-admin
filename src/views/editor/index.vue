@@ -6,8 +6,8 @@
       </el-form-item> -->
       <el-form-item label="所属模块" prop="module">
         <el-select v-model="form.module">
-          <!-- <el-option label="资讯动态" value="1"></el-option> -->
-          <el-option label="隐私权限" value="2"></el-option>
+          <el-option label="隐私协议" value="2"></el-option>
+          <el-option label="用户协议" value="6"></el-option>
           <el-option label="产品使命" value="3"></el-option>
           <el-option label="产品价值" value="4"></el-option>
           <el-option label="产品愿景" value="5"></el-option>
@@ -161,16 +161,22 @@
             const formatData = {}
             formatData.baseId =
               'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
-            if (condition == '2') {
+            if (condition == '2' || condition == '6') {
               let pushData = {}
-              pushData.agreementId = '123123123124'
+              if (condition == 2) {
+                pushData.agreementId = '123123123124'
+              }
+              if (condition == 6) {
+                pushData.agreementId =
+                  'abhpfoxtvvpaweotxfbxhearnrykscuyfusbrlhebgvyfykmukqqcrsnrcozrbnu'
+              }
               pushData.text = this.form.content
               console.log(JSON.stringify(pushData))
               modUserAgreement(pushData).then((res) => {
                 console.log(res)
                 this.$notify({
-                  title: 'Success',
-                  message: 'Created Successfully',
+                  title: '成功',
+                  message: '提交成功！',
                   type: 'success',
                   duration: 2000,
                 })
@@ -188,8 +194,8 @@
               setInfo(formatData).then((res) => {
                 console.log(res)
                 this.$notify({
-                  title: 'Success',
-                  message: 'Created Successfully',
+                  title: '成功',
+                  message: '提交成功！',
                   type: 'success',
                   duration: 2000,
                 })

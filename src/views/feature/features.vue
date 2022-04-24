@@ -61,12 +61,12 @@
       //   isLeaf: false,
       //   parentId: null,
       //   parentIds: null,
-      //   partId: '02',
+      //   partId: '006',
       //   partLevel: 0,
-      //   partName: '故障类型',
+      //   partName: '房屋节点',
       //   sort: 0,
       // }
-      // this.addNode(temp)
+      // this.deleteNode(temp)
     },
     mounted() {
       this.fetchTree()

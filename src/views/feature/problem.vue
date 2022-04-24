@@ -2,6 +2,15 @@
   <div class="list-container">
     <el-divider>安全问题维护树</el-divider>
     <problem-tree
+      v-if="qualityData.length"
+      :data.sync="qualityData"
+      :usual_drop="buildingDrops"
+      :end_drop="houseDrops"
+      :delete_node="deleteNode"
+      :rename="rename"
+      :add_node="addNode"
+    ></problem-tree>
+    <problem-tree
       v-if="safeData.length"
       :data.sync="safeData"
       :usual_drop="buildingDrops"
@@ -21,6 +30,7 @@
     components: { ProblemTree },
     data() {
       return {
+        qualityData: [],
         safeData: [],
         buildingDrops: [
           {
@@ -71,7 +81,17 @@
       async fetchTree() {
         const { data: res } = await getAllPart()
         let list = _.cloneDeep(res.body)
+        this.qualityData = list.filter((l) => l.faultType == 1)
         this.safeData = list.filter((l) => l.faultType == 2)
+        let root1 = {
+          parentId: 'root',
+          faultName: '质量问题类别',
+          faultLevel: 0,
+          sort: 1,
+          faultId: '-1',
+          faultType: 1,
+        }
+        this.qualityData.push(root1)
         let root2 = {
           parentId: 'root',
           faultName: '安全问题类别',

@@ -210,19 +210,19 @@ export const asyncRoutes = [
         name: 'Safe',
         component: () => import('@/views/feature/problem'),
         meta: {
-          title: '安全问题维护',
+          title: '问题维护',
           icon: 'question',
         },
       },
-      {
-        path: 'quality_problem',
-        name: 'Quality',
-        component: () => import('@/views/feature/quality'),
-        meta: {
-          title: '质量问题维护',
-          icon: 'question',
-        },
-      },
+      // {
+      //   path: 'quality_problem',
+      //   name: 'Quality',
+      //   component: () => import('@/views/feature/quality'),
+      //   meta: {
+      //     title: '质量问题维护',
+      //     icon: 'question',
+      //   },
+      // },
       {
         path: 'tags',
         name: 'Tags',
@@ -250,7 +250,7 @@ export const asyncRoutes = [
         name: 'EditorIndex',
         component: () => import('@/views/editor/index'),
         meta: {
-          title: '文章编写',
+          title: '基本配置',
           icon: 'pen-square',
         },
       },
