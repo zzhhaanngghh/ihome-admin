@@ -104,11 +104,11 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作">
         <template #default="{ row }">
-          <!-- <el-button
+          <el-button
             type="primary"
-            icon="el-icon-edit"
-            @click="handleEdit(row)"
-          ></el-button> -->
+            icon="el-icon-upload"
+            @click="handleUpload(row)"
+          ></el-button>
           <el-button
             type="primary"
             icon="el-icon-connection"
@@ -132,10 +132,36 @@
       @size-change="handleSizeChange"
     ></el-pagination>
     <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
+    <el-dialog
+      title="上传平面图"
+      :visible.sync="uploadVisible"
+      class="container"
+      width="400px"
+      @close="() => (uploadVisible = false)"
+    >
+      <el-upload
+        class="upload-demo"
+        drag
+        :file-list="imageUrlfileList"
+        action="imageUrl"
+        :before-upload="imageUrlBeforeUpload"
+        name="file"
+        :http-request="uploadImage"
+      >
+        <i class="el-icon-upload"></i>
+        <div class="el-upload__text">
+          将文件拖到此处，或
+          <em>点击上传</em>
+        </div>
+        <div slot="tip" class="el-upload__tip">
+          只能上传jpg/png文件，且不超过2M
+        </div>
+      </el-upload>
+    </el-dialog>
   </div>
 </template>
 <script>
-  import { fetchHouseList } from '@/api/house'
+  import { fetchHouseList, uploadImage } from '@/api/house'
   import SetMapTree from './components/SetMapTree.vue'
   import store from '@/store'
   export default {
@@ -153,6 +179,8 @@
     },
     data() {
       return {
+        imageUrlfileList: [],
+        uploadVisible: false,
         list: [],
         listLoading: true,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -165,6 +193,8 @@
           pageSize: 10,
           queryBean: {},
         },
+        fileId: '',
+        estateId: '',
       }
     },
     computed: {
@@ -177,14 +207,43 @@
     },
     mounted() {},
     methods: {
+      async uploadImage(param) {
+        const formData = new FormData()
+        formData.append('fileType', 1)
+        formData.append('file', param.file)
+        const data = await upload(formData)
+        if (data.status === 0) {
+          this.$baseMessage('上传成功', 'success')
+          this.fileId = data.body.fileId
+          let uploadParams = {}
+          uploadParams.estateId = this.estateId
+          uploadParams.value = this.fileId
+          uploadParams.key = 'plan'
+          const res = await uploadImage(uploadParams)
+          if (res.status === 0) {
+            this.$baseMessage('上传成功', 'success')
+          } else {
+            this.$baseMessage(res.message, 'error')
+          }
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+      },
+      imageUrlBeforeUpload(file) {
+        let isRightSize = file.size / 1024 / 1024 < 2
+        if (!isRightSize) {
+          this.$message.error('文件大小超过 2MB')
+        }
+        return isRightSize
+      },
       formatterType(row) {
         let type = row.saleStatus
         switch (type) {
-          case '1':
+          case 1:
             return '未售'
-          case '2':
+          case 2:
             return '在售'
-          case '3':
+          case 3:
             return '已售'
         }
       },
@@ -215,6 +274,10 @@
       handleMapTree(row) {
         this.$refs['tree'].showEdit(row.estateId)
       },
+      handleUpload(row) {
+        // this.$refs['tree'].showEdit(row.estateId)
+        this.uploadVisible = true
+      },
       handleQuery() {
         this.queryForm.pageNum = 1
         this.fetchData()
@@ -236,3 +299,10 @@
     },
   }
 </script>
+<style lang="scss" scoped>
+  // .container {
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+  // }
+</style>

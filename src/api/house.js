@@ -81,3 +81,10 @@ export function addType(data) {
     data,
   })
 }
+export function uploadImage(params) {
+  return request({
+    url: '/realEstateManage/setAttributes',
+    method: 'post',
+    data,
+  })
+}
