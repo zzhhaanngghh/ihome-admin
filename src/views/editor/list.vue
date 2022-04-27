@@ -191,24 +191,13 @@
         }
       },
       handleDelete(row) {
-        if (row.roleId) {
+        if (row.infoId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            // const { msg } = await doDelete({ ids: row.id })
+            // this.$baseMessage(msg, 'success')
+            this.$baseMessage('尚未做删除功能！', 'warning')
             this.fetchData()
           })
-        } else {
-          if (this.selectRows.length > 0) {
-            const ids = this.selectRows.map((item) => item.id).join()
-            this.$baseConfirm('你确定要删除选中项吗', null, async () => {
-              const { msg } = await doDelete({ ids: ids })
-              this.$baseMessage(msg, 'success')
-              this.fetchData()
-            })
-          } else {
-            this.$baseMessage('未选中任何行', 'error')
-            return false
-          }
         }
       },
       handleSizeChange(val) {

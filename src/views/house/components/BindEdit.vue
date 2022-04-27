@@ -86,11 +86,12 @@
 <script>
   import { reviewRealEstate } from '@/api/house'
   import { parseTime } from '@/utils/index'
-
+  import _ from 'lodash'
   export default {
     name: 'BindEdit',
     data() {
       return {
+        setStatus: {},
         textarea: '通过审核',
         form: {
           realEstate: {
@@ -114,30 +115,34 @@
           this.title = '添加'
         } else {
           this.title = '审核表单'
-          console.log(row)
-          this.form = Object.assign({}, row)
+          this.setStatus = row
+          this.form = _.cloneDeep(row)
         }
         this.dialogFormVisible = true
       },
       close() {
         this.dialogFormVisible = false
+        // console.log(this.form.realEstateReview)
         this.$emit('fetch-data')
       },
       async confirm(value) {
-        const form = this.form.realEstateReview
-        form.evaluate = this.textarea
-        form.userId = this.form.userInfo.userId
-        value ? (form.reviewStatus = 3) : (form.reviewStatus = 2)
+        let _form = this.form.realEstateReview
+        _form.evaluate = this.textarea
+        _form.userId = this.form.userInfo.userId
+        _form.reviewStatus = value ? 3 : 2
         const time = new Date()
-        form.reviewTime = parseTime(time)
-        const { data } = await reviewRealEstate(form)
+        _form.reviewTime = parseTime(time)
+        const { data } = await reviewRealEstate(_form)
+        console.log(data)
         if (data.status === 0) {
           this.dialogFormVisible = false
+          this.setStatus.realEstateReview.reviewStatus = 2
           this.$emit('fetch-data')
         } else {
+          this.setStatus.realEstateReview.reviewStatus = 3
           if (value) {
-            this.dialogFormVisible = false
             this.$emit('fetch-data')
+            this.dialogFormVisible = false
           } else {
             this.$baseMessage(data.message, 'error')
           }

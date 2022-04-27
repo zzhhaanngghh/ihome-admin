@@ -36,3 +36,10 @@ export function updatePart(data) {
     data,
   })
 }
+export function getBindData(from) {
+  return request({
+    url: '/realEstatePart/getAllByParentIdAndEstateId',
+    method: 'get',
+    params: from,
+  })
+}

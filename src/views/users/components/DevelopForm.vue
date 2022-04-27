@@ -45,7 +45,7 @@
           headerUrl: '',
           userName: '',
           phone: '',
-          roleId: '5',
+          roleId: '3',
           wxId: '',
           password: '',
         },
@@ -89,15 +89,23 @@
         this.$refs['form'].validate(async (valid) => {
           if (valid) {
             if (this.title == '添加开发商') {
-              const { msg } = await Register(this.form)
-              this.$baseMessage(msg, 'success')
-              this.$emit('fetch-data')
-              this.close()
+              const { data } = await Register(this.form)
+              if (data.status === 0) {
+                this.$baseMessage('添加成功！', 'success')
+                this.$emit('fetch-data')
+                this.close()
+              } else {
+                this.$baseMessage(data.message, 'error')
+              }
             } else {
-              const { msg } = await updateUserInfo(this.form)
-              this.$baseMessage(msg, 'success')
-              this.$emit('fetch-data')
-              this.close()
+              const { data } = await updateUserInfo(this.form)
+              if (data.status === 0) {
+                this.$baseMessage('更新成功！', 'success')
+                this.$emit('fetch-data')
+                this.close()
+              } else {
+                this.$baseMessage(data.message, 'error')
+              }
             }
           } else {
             return false

@@ -210,19 +210,19 @@ export const asyncRoutes = [
         name: 'Safe',
         component: () => import('@/views/feature/problem'),
         meta: {
-          title: '问题维护',
+          title: '安全问题维护',
           icon: 'question',
         },
       },
-      // {
-      //   path: 'quality_problem',
-      //   name: 'Quality',
-      //   component: () => import('@/views/feature/quality'),
-      //   meta: {
-      //     title: '质量问题维护',
-      //     icon: 'question',
-      //   },
-      // },
+      {
+        path: 'quality_problem',
+        name: 'Quality',
+        component: () => import('@/views/feature/quality'),
+        meta: {
+          title: '质量问题维护',
+          icon: 'question',
+        },
+      },
       {
         path: 'tags',
         name: 'Tags',

@@ -45,7 +45,7 @@ const setting = {
   //是否显示logo，不显示时设置false，显示时请填写remixIcon图标名称，暂时只支持设置remixIcon
   logo: 'false',
   //是否显示在页面高亮错误
-  errorLog: ['development', 'production'],
+  errorLog: [],
   //是否开启登录拦截
   loginInterception: true,
   //是否开启登录RSA加密
@@ -65,6 +65,6 @@ const setting = {
   //代码生成机生成在view下的文件夹名称
   templateFolder: 'project',
   //是否显示终端donation打印
-  donation: true,
+  donation: false,
 }
 module.exports = setting

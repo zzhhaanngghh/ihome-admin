@@ -226,14 +226,15 @@
         }, {})
         let treeData = AllData.reduce((array, current) => {
           let parentId = current.parentId
+          let faultLevel = current.faultLevel
           let parent = treeMapList[parentId]
-          if (parent) {
+          if (faultLevel == '0') {
+            //根元素
+            array.push(current)
+          } else if (parent) {
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (parentId === 'root') {
-            //根元素
-            array.push(current)
           }
           return array
         }, [])

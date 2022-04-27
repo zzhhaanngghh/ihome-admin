@@ -23,7 +23,7 @@
         <el-form-item>
           <el-input
             v-model.trim="queryForm.queryBean.estateName"
-            placeholder="房源名称"
+            placeholder="地产名称"
           />
         </el-form-item>
         <el-form-item>

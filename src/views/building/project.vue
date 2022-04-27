@@ -101,9 +101,13 @@
             ></el-input>
           </el-form-item>
 
-          <el-form-item label="地产名称" prop="estateName" label-width="120px">
+          <el-form-item
+            label="地产名称"
+            prop="businessEstateName"
+            label-width="120px"
+          >
             <el-input
-              v-model.trim="form.estateName"
+              v-model.trim="form.businessEstateName"
               clearable
               @focus="showBuildingDialog"
             ></el-input>
@@ -251,7 +255,7 @@
         form: {},
         dialogFormVisible: false,
         rules: {
-          estateName: [
+          businessEstateName: [
             {
               required: true,
               message: '请输入地产名称',
@@ -290,8 +294,8 @@
     mounted() {},
     methods: {
       handleSelect(row) {
-        this.form.estateName = row.floorName
-        this.form.estateId = row.floorId
+        this.form.businessEstateName = row.floorName
+        this.form.businessEstateId = row.floorId
         this.buildingDialogVisible = false
       },
       _handleSizeChange(val) {

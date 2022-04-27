@@ -10,6 +10,7 @@
         v-model="value"
         :data="allData"
         filterable
+        :right-default-checked="bindData"
         @change="handleChange"
       ></i-tree-transfer>
       <!-- <div>
@@ -24,9 +25,9 @@
 </template>
 
 <script>
-  import { getAllPart } from '@/api/tree'
+  import { getAllPart, getBindData } from '@/api/tree'
   import ITreeTransfer from '@/components/ITreeTransfer'
-  import { fetchBuildingList, setMapTree } from '@/api/building'
+  import { setMapTree } from '@/api/building'
 
   import _ from 'lodash'
 
@@ -42,6 +43,8 @@
         title: '',
         dialogFormVisible: false,
         item: { estateType: 2 },
+        bandedData: [],
+        bindData: [],
       }
     },
     created() {
@@ -81,6 +84,7 @@
         } else {
           this.title = '绑定映射树'
           this.item.estateId = row
+          this.fetchBindTree()
           this.transformData()
         }
         this.dialogFormVisible = true
@@ -91,6 +95,14 @@
       async fetchTree() {
         const { data: res } = await getAllPart()
         this.data = res.body
+      },
+      async fetchBindTree() {
+        let _push_form = {}
+        _push_form.parentId =
+          'ncfaciwokvktcyfbaqpxoxnmctlbgzvmvofvdotymcwfgsgygetlwibyuooffesp'
+        _push_form.estateId = this.item.estateId
+        const { data: res } = await getBindData(_push_form)
+        this.bandedData = res.body
       },
       transformData() {
         let AllData = _.cloneDeep(this.data)
@@ -119,6 +131,32 @@
           return array
         }, [])
         this.allData = treeData
+        let bind = _.cloneDeep(this.bandedData)
+        let _treeMapList = bind.reduce((memo, current) => {
+          memo[current['partId']] = current
+          return memo
+        }, {})
+        let _treeData = bind.reduce((array, current) => {
+          let parentId = current.parentId
+          let partLevel = current.partLevel
+          current.id = current.partId
+          current.disabled = true
+          current.key = current.partId
+          current.label = current.partName
+          let parent = _treeMapList[parentId]
+          if (parent) {
+            current.isLeaf = true
+            parent.children
+              ? parent.children.push(current)
+              : (parent.children = [current])
+          } else if (partLevel === 0 && current.partName == '地产信息') {
+            //根元素
+            current.isLeaf = false
+            array.push(current)
+          }
+          return array
+        }, [])
+        this.bindData = _treeData
       },
     },
   }
