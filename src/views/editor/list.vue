@@ -27,7 +27,7 @@
           <el-form-item>
             <el-input
               v-model.trim="queryForm.queryBean.publisherName"
-              placeholder="编辑人"
+              placeholder="发布人"
               clearable
             />
           </el-form-item>

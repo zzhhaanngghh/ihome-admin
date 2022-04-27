@@ -175,15 +175,6 @@ export const asyncRoutes = [
           icon: 'plus-circle',
         },
       },
-      {
-        path: 'audit',
-        name: 'HouseAudit',
-        component: () => import('@/views/house/audit'),
-        meta: {
-          title: '房屋审核',
-          icon: 'check-double',
-        },
-      },
     ],
   },
   {
@@ -291,6 +282,15 @@ export const asyncRoutes = [
         meta: {
           title: '问题审核',
           icon: 'question',
+        },
+      },
+      {
+        path: 'audit',
+        name: 'HouseAudit',
+        component: () => import('@/views/house/audit'),
+        meta: {
+          title: '房屋审核',
+          icon: 'check-double',
         },
       },
     ],

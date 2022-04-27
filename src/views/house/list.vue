@@ -141,12 +141,13 @@
     >
       <el-upload
         class="upload-demo"
+        action=""
         drag
+        :limit="1"
         :file-list="imageUrlfileList"
-        action="imageUrl"
         :before-upload="imageUrlBeforeUpload"
-        name="file"
-        :http-request="uploadImage"
+        name="fileId"
+        :http-request="uploadImages"
       >
         <i class="el-icon-upload"></i>
         <div class="el-upload__text">
@@ -156,27 +157,27 @@
         <div slot="tip" class="el-upload__tip">
           只能上传jpg/png文件，且不超过2M
         </div>
+        <!-- <el-progress
+          style="width: 200px; margin-top: 8px"
+          :percentage="progressPercent"
+        /> -->
       </el-upload>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" size="small" @click="pushImage()">
+          提交
+        </el-button>
+      </div>
     </el-dialog>
   </div>
 </template>
 <script>
   import { fetchHouseList, uploadImage } from '@/api/house'
   import SetMapTree from './components/SetMapTree.vue'
-  import store from '@/store'
+  import { upload } from '@/api/upload'
+
   export default {
     name: 'HouseList',
     components: { SetMapTree },
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
     data() {
       return {
         imageUrlfileList: [],
@@ -207,24 +208,34 @@
     },
     mounted() {},
     methods: {
-      async uploadImage(param) {
+      async pushImage() {
+        if (this.fileId == '') {
+          this.$baseMessage('请先上传平面图', 'warning')
+          return
+        }
+        let uploadParams = {}
+        uploadParams.estateId = this.estateId
+        uploadParams.value = this.fileId
+        uploadParams.key = 'plan'
+        const { data } = await uploadImage(uploadParams)
+        if (data.status === 0) {
+          this.$baseMessage('提交成功', 'success')
+          this.uploadVisible = false
+        } else {
+          this.$baseMessage(res.message, 'error')
+        }
+      },
+      async uploadImages(param) {
+        const file = param.file
+        // 实例化一个formData，用来做文件上传
+        console.log(param)
         const formData = new FormData()
         formData.append('fileType', 1)
-        formData.append('file', param.file)
-        const data = await upload(formData)
+        formData.append('file', file)
+        const { data } = await upload(formData)
         if (data.status === 0) {
           this.$baseMessage('上传成功', 'success')
           this.fileId = data.body.fileId
-          let uploadParams = {}
-          uploadParams.estateId = this.estateId
-          uploadParams.value = this.fileId
-          uploadParams.key = 'plan'
-          const res = await uploadImage(uploadParams)
-          if (res.status === 0) {
-            this.$baseMessage('上传成功', 'success')
-          } else {
-            this.$baseMessage(res.message, 'error')
-          }
         } else {
           this.$baseMessage(data.message, 'error')
         }
@@ -275,6 +286,7 @@
         this.$refs['tree'].showEdit(row.estateId)
       },
       handleUpload(row) {
+        this.estateId = row.estateId
         // this.$refs['tree'].showEdit(row.estateId)
         this.uploadVisible = true
       },

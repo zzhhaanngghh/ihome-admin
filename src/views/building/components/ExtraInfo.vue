@@ -261,7 +261,7 @@
         item.constructionArea = Number(this.houseTypeForm.constructionArea)
         item.businessRealEstateId = this.buildingVo.floorId
         //处理estatesTags
-        item.estatesTags = this.houseTypeForm.estatesTags
+        item.estatesTags = this.houseTypeForm.estatesTags.toString()
         if (item.constructionArea == 0) {
           this.$baseMessage('建筑面积不能为0', 'error')
           return
