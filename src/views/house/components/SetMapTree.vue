@@ -105,16 +105,15 @@
           current.key = current.partId
           current.label = current.partName
           let parent = treeMapList[parentId]
-          if (parent) {
-            current.isLeaf = true
+          if (partLevel == 1 && current.partName == '房产信息') {
+            //根元素
+            array.push(current)
+          } else if (parent) {
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel == 0 && current.partName == '房产信息') {
-            //根元素
-            current.isLeaf = false
-            array.push(current)
           }
+
           return array
         }, [])
         this.allData = treeData

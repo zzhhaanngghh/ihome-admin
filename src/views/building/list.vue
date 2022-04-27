@@ -88,12 +88,12 @@
         :formatter="formatterType"
         width="100px"
       ></el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="项目名称"
         prop="base.projectName"
         width="100px"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column show-overflow-tooltip label="操作" width="260px">
         <template #default="{ row }">
           <!-- <el-button
@@ -180,11 +180,11 @@
       formatterType(row) {
         let type = row.estateStatus
         switch (type) {
-          case '0':
+          case 0:
             return '未开售'
-          case '1':
+          case 1:
             return '销售中'
-          case '2':
+          case 2:
             return '已售罄'
         }
       },

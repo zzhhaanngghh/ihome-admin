@@ -32,10 +32,10 @@
       data: { type: Array, default: () => [] },
       usual_drop: Array,
       end_drop: Array,
+      root_drop: Array,
       delete_node: Function,
       rename: Function,
       add_node: Function,
-      root_drop: Array,
     },
     data() {
       return {
@@ -62,7 +62,12 @@
     mounted() {
       this.transformData()
     },
-    created() {},
+    created() {
+      console.log(this.data)
+      console.log(this.root_drop)
+      console.log(this.end_drop)
+      console.log(this.usual_drop)
+    },
 
     methods: {
       addNode() {
@@ -159,12 +164,15 @@
         }
       },
       render(h, { node, data, store }) {
-        let list =
-          data.faultLevel === 2
-            ? this.end_drop
-            : data.faultLevel === 0
-            ? this.root_drop
-            : this.usual_drop
+        let list = []
+        if (data.faultLevel == 0) {
+          list = this.root_drop
+        } else if (data.faultLevel == 3) {
+          list = this.end_drop
+        } else {
+          list = this.usual_drop
+        }
+        console.log(list)
         return (
           <div style={{ with: '100%' }}>
             {data.faultLevel === 0 ? (

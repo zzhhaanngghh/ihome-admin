@@ -1,129 +1,82 @@
 <template>
   <div class="list-container">
-    <el-divider>质量问题维护</el-divider>
-    <vab-query-form>
-      <vab-query-form-left-panel :span="12">
-        <el-button icon="el-icon-plus" type="primary" @click="handleAdd">
-          添加
-        </el-button>
-      </vab-query-form-left-panel>
-    </vab-query-form>
-    <el-table
-      ref="tableSort"
-      v-loading="listLoading"
-      :data="list"
-      :element-loading-text="elementLoadingText"
-    >
-      <el-table-column
-        show-overflow-tooltip
-        prop="constantId"
-        label="问题ID"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        prop="constantValue"
-        label="问题名称"
-      ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
-        <template #default="{ row }">
-          <el-button
-            type="danger"
-            icon="el-icon-delete"
-            @click="handleDelete(row)"
-          ></el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    <el-dialog title="新建问题项" :visible.sync="dialogFormVisible">
-      <el-form ref="ruleForm" :model="form" :rules="rules">
-        <el-form-item label="问题名称" label-width="120px" prop="constantValue">
-          <el-input
-            v-model.trim="form.constantValue"
-            autocomplete="off"
-          ></el-input>
-        </el-form-item>
-      </el-form>
-      <div slot="footer">
-        <el-button @click="dialogFormVisible = false">取 消</el-button>
-        <el-button type="primary" @click="submitForm('ruleForm')">
-          确 定
-        </el-button>
-      </div>
-    </el-dialog>
-    <!-- 地产选择框 -->
+    <el-divider>质量问题维护树</el-divider>
+    <problem-tree
+      v-if="qualityData.length"
+      :data.sync="qualityData"
+      :usual_drop="buildingDrops"
+      :end_drop="houseDrops"
+      :root_drop="rootDrops"
+      :delete_node="deleteNode"
+      :rename="rename"
+      :add_node="addNode"
+    ></problem-tree>
   </div>
 </template>
 <script>
-  import { getByType, addConstant } from '@/api/tag'
+  import ProblemTree from './components/ProblemTree.vue'
+  import { getAllPart, add, deleteById } from '@/api/problem'
   export default {
-    name: 'List',
+    name: 'Problem',
+    components: { ProblemTree },
     data() {
       return {
-        list: [],
-        listLoading: true,
-        layout: 'total, sizes, prev, pager, next, jumper',
-        background: true,
-        elementLoadingText: '正在加载...',
-        form: { constantType: 5 },
-        dialogFormVisible: false,
-        rules: {
-          estateName: [
-            {
-              required: true,
-              message: '请输入地产名称',
-              trigger: 'blur',
-            },
-          ],
-        },
+        qualityData: [],
+        buildingDrops: [
+          {
+            op: 'addCheckPoint',
+            value: '添加问题项',
+          },
+          {
+            op: 'rename',
+            value: '重命名',
+          },
+          {
+            op: 'rm',
+            value: '删除该节点',
+          },
+        ],
+        houseDrops: [
+          {
+            op: 'rename',
+            value: '重命名',
+          },
+          {
+            op: 'rm',
+            value: '删除该节点',
+          },
+        ],
+        rootDrops: [
+          {
+            op: 'addCheckPoint',
+            value: '添加问题项',
+          },
+        ],
       }
     },
+    computed: {},
     created() {
-      this.fetchData()
+      // this.fetchTree()
     },
-    mounted() {},
+    mounted() {
+      this.fetchTree()
+    },
     methods: {
-      submitForm(formName) {
-        this.$refs[formName].validate(async (valid) => {
-          if (valid) {
-            const { data } = await addConstant(this.form)
-            if (data.message == '成功') {
-              this.$baseNotify('添加成功！', '成功', 'success', 'top-right')
-              this.dialogFormVisible = false
-              this.fetchData()
-            } else {
-              this.$baseNotify('添加失败', '失败', 'error', 'top-right')
-            }
-          } else {
-            console.log('error submit!!')
-          }
-        })
+      async deleteNode(id) {
+        let push = {}
+        push.faultId = id
+        const { data: res } = await deleteById(push)
       },
-      handleAdd() {
-        this.dialogFormVisible = true
+      async rename(item) {
+        const { data: res } = await updatePart(item)
       },
-      handleDelete(row) {
-        if (row.constantId) {
-          this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            //todo:delete op
-            // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('删除成功！', 'success')
-            this.fetchData()
-          })
-        } else {
-          this.$baseMessage('未选中任何行', 'error')
-          return false
-        }
+      async fetchTree() {
+        const { data: res } = await getAllPart()
+        let list = _.cloneDeep(res.body)
+        this.qualityData = list.filter((l) => l.faultType == 1)
       },
-      async fetchData() {
-        this.listLoading = true
-        let pushData = {}
-        pushData.type = 5
-        const { data } = await getByType(pushData)
-        this.list = data.body
-        this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
-        setTimeout(() => {
-          this.listLoading = false
-        }, 500)
+      async addNode(node) {
+        const { data: res } = await add(node)
       },
     },
   }

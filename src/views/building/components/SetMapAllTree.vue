@@ -112,7 +112,7 @@
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel === 0 && current.partName == '项目大事记') {
+          } else if (partLevel === 1 && current.partName == '项目大事记') {
             //根元素
             current.isLeaf = false
             array.push(current)

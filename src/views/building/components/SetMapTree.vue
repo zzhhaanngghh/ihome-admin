@@ -84,7 +84,7 @@
         } else {
           this.title = '绑定映射树'
           this.item.estateId = row
-          this.fetchBindTree()
+          // this.fetchBindTree()
           this.transformData()
         }
         this.dialogFormVisible = true
@@ -98,8 +98,7 @@
       },
       async fetchBindTree() {
         let _push_form = {}
-        _push_form.parentId =
-          'ncfaciwokvktcyfbaqpxoxnmctlbgzvmvofvdotymcwfgsgygetlwibyuooffesp'
+        _push_form.parentId = '1'
         _push_form.estateId = this.item.estateId
         const { data: res } = await getBindData(_push_form)
         this.bandedData = res.body
@@ -118,45 +117,17 @@
           current.key = current.partId
           current.label = current.partName
           let parent = treeMapList[parentId]
-          if (parent) {
-            current.isLeaf = true
+          if (partLevel == 1 && current.partName == '地产信息') {
+            //根元素
+            array.push(current)
+          } else if (parent) {
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel === 0 && current.partName == '地产信息') {
-            //根元素
-            current.isLeaf = false
-            array.push(current)
           }
           return array
         }, [])
         this.allData = treeData
-        let bind = _.cloneDeep(this.bandedData)
-        let _treeMapList = bind.reduce((memo, current) => {
-          memo[current['partId']] = current
-          return memo
-        }, {})
-        let _treeData = bind.reduce((array, current) => {
-          let parentId = current.parentId
-          let partLevel = current.partLevel
-          current.id = current.partId
-          current.disabled = true
-          current.key = current.partId
-          current.label = current.partName
-          let parent = _treeMapList[parentId]
-          if (parent) {
-            current.isLeaf = true
-            parent.children
-              ? parent.children.push(current)
-              : (parent.children = [current])
-          } else if (partLevel === 0 && current.partName == '地产信息') {
-            //根元素
-            current.isLeaf = false
-            array.push(current)
-          }
-          return array
-        }, [])
-        this.bindData = _treeData
       },
     },
   }

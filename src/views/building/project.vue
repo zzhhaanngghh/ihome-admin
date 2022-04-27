@@ -63,16 +63,16 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
-          <el-button
+          <!-- <el-button
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
-          ></el-button>
-          <el-button
+          ></el-button> -->
+          <!-- <el-button
             type="primary"
             icon="el-icon-connection"
             @click="handleMapTree(row)"
-          ></el-button>
+          ></el-button> -->
           <el-button
             type="danger"
             icon="el-icon-delete"
@@ -349,7 +349,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //todo:delete op
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('删除成功！', 'success')
+            this.$baseMessage('删除接口待完成！', 'warning')
             this.fetchData()
           })
         } else {
