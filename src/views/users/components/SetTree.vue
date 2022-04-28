@@ -419,7 +419,9 @@
           this.$baseNotify('绑定数据失败！', '失败', 'error', 'top-right')
         }
       },
-      handleUnbindBuilding(row) {},
+      handleUnbindBuilding(row) {
+        this.$baseMessage('功能待开发', 'warning')
+      },
       async handleBindHouse(row) {
         this.byQuery.estateType = 1
         this.byQuery.estateId = row.estateId
@@ -432,7 +434,9 @@
           this.$baseNotify('绑定数据失败！', '失败', 'error', 'top-right')
         }
       },
-      handleUnbindHouse(row) {},
+      handleUnbindHouse(row) {
+        this.$baseMessage('功能待开发', 'warning')
+      },
       BuildingHandleSizeChange(val) {
         this.buildingQueryForm.pageSize = val
         this.fetchBuildingData()

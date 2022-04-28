@@ -236,7 +236,7 @@
           let parentId = current.parentId
           let faultLevel = current.faultLevel
           let parent = treeMapList[parentId]
-          if (faultLevel == '0') {
+          if (faultLevel == 0) {
             //根元素
             array.push(current)
           } else if (parent) {

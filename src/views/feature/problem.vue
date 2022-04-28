@@ -76,7 +76,9 @@
         this.safeData = list.filter((l) => l.faultType == 2)
       },
       async addNode(node) {
-        const { data: res } = await add(node)
+        let temp = node
+        temp.faultType = 2
+        const { data: res } = await add(temp)
       },
     },
   }

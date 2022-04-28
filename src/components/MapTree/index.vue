@@ -13,10 +13,36 @@
     <el-dialog
       title="添加新节点"
       :visible.sync="centerDialogVisible"
-      width="30%"
+      width="40%"
       center
     >
-      <el-input v-model="newPartName"></el-input>
+      <el-form
+        ref="houseInfoForm"
+        :model="nodeFormData"
+        :rules="nodeFormRules"
+        size="medium"
+        label-width="120px"
+        label-position="right"
+      >
+        <el-form-item label="节点名称">
+          <el-input v-model.trim="nodeFormData.newPartName"></el-input>
+        </el-form-item>
+        <el-form-item label="是否为叶节点">
+          <el-radio-group v-model.trim="nodeFormData.newIsLeaf" size="medium">
+            <el-radio
+              v-for="(item, index) in newIsLeafOptions"
+              :key="index"
+              :label="item.value"
+              :disabled="item.disabled"
+            >
+              {{ item.label }}
+            </el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="备注：">
+          若设为叶子节点，该节点下不可添加子项
+        </el-form-item>
+      </el-form>
       <span slot="footer" class="dialog-footer">
         <el-button @click="centerDialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="addNode">确 定</el-button>
@@ -41,11 +67,21 @@
     },
     data() {
       return {
+        nodeFormData: { newPartName: '', newIsLeaf: false },
+        newIsLeafOptions: [
+          {
+            label: '是',
+            value: true,
+          },
+          {
+            label: '否',
+            value: false,
+          },
+        ],
         allData: [],
         currentId: '',
         currenContent: '',
         centerDialogVisible: false,
-        newPartName: '',
         node: {
           parentId: '',
           partName: '',
@@ -53,6 +89,22 @@
           partLevel: 1,
           sort: 1,
           parentId: '',
+          nodeFormRules: {
+            newPartName: [
+              {
+                required: true,
+                message: '请输入新节点名称',
+                trigger: 'blur',
+              },
+            ],
+            newIsLeaf: [
+              {
+                required: true,
+                message: '请选择是否为叶节点',
+                trigger: 'blur',
+              },
+            ],
+          },
         },
       }
     },
@@ -69,7 +121,8 @@
     methods: {
       addNode() {
         let list = _.cloneDeep(this.data)
-        this.node.partName = this.newPartName
+        this.node.partName = this.nodeFormData.newPartName
+        this.node.isLeaf = this.nodeFormData.newIsLeaf
         //调用add API
         if (this.add_node) {
           this.add_node(this.node).then(() => {
@@ -149,9 +202,6 @@
         this.node.partId = uuid(32)
         this.node.partLevel = data.partLevel + 1
         this.node.sort = 1
-        this.data.partLevel === 4
-          ? (this.node.isLeaf = true)
-          : (this.node.isLeaf = false)
       },
       handleCommand(data, value) {
         console.log(value)

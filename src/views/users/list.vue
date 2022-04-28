@@ -176,7 +176,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //TODO:删除用户
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('删除成功！', 'success')
+            this.$baseMessage('功能待开发', 'warning')
             this.fetchData()
           })
         } else {
