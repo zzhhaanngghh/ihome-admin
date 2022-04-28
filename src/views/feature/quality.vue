@@ -24,10 +24,6 @@
         qualityData: [],
         buildingDrops: [
           {
-            op: 'addCheckPoint',
-            value: '添加问题项',
-          },
-          {
             op: 'rename',
             value: '重命名',
           },

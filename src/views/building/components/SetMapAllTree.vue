@@ -107,15 +107,15 @@
           current.key = current.partId
           current.label = current.partName
           let parent = treeMapList[parentId]
-          if (parent) {
+          if (partLevel === 1 && current.partName == '地产信息') {
+            //根元素
+            current.isLeaf = false
+            array.push(current)
+          } else if (parent && partLevel === 2) {
             current.isLeaf = true
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])
-          } else if (partLevel === 1 && current.partName == '项目大事记') {
-            //根元素
-            current.isLeaf = false
-            array.push(current)
           }
           return array
         }, [])
