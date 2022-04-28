@@ -78,6 +78,7 @@
     name: 'SelectEstate',
     data() {
       return {
+        tempData: {},
         list: [],
         listLoading: false,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -104,6 +105,7 @@
           type: 'estate',
         }
         _data.id = row.floorId
+        _data.tempData = this.tempData
         this.$emit('setAd', _data)
         this.dialogFormVisible = false
       },
@@ -124,8 +126,9 @@
         }
         this.fetchData()
       },
-      showEdit() {
+      showEdit(_data) {
         this.fetchData()
+        this.tempData = _data
         this.dialogFormVisible = true
       },
       async fetchData() {

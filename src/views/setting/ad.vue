@@ -17,17 +17,17 @@
             v-for="(domain, index) in dynamicValidateForm.domains"
             :key="domain.key"
             :label="'广告位' + index"
-            :prop="'domains.' + index + '.src'"
+            :prop="'domains.' + index + '.id'"
             :rules="{
               required: true,
-              message: '外链不能为空！',
+              message: '广告不能为空！',
               trigger: 'blur',
             }"
           >
             <el-row :gutter="10">
               <el-col :span="18">
                 <el-input
-                  v-model="domain.src"
+                  v-model="domain.id"
                   placeholder="请设置广告"
                   clearable
                   prefix-icon="el-icon-link"
@@ -39,7 +39,7 @@
                       size="small"
                       type="primary"
                       icon="el-icon-upload"
-                      @click.stop="setEstateId"
+                      @click.stop="setEstateId(domain)"
                     >
                       设置地产
                     </el-button>
@@ -47,7 +47,7 @@
                       size="small"
                       type="primary"
                       icon="el-icon-upload"
-                      @click.stop="setNew"
+                      @click.stop="setNew(domain)"
                     >
                       设置资讯
                     </el-button>
@@ -96,8 +96,7 @@
         dynamicValidateForm: {
           domains: [
             {
-              src: '',
-              pixId: '',
+              id: '',
               key: Date.now(),
             },
           ],
@@ -112,18 +111,28 @@
       //   this.buildingDialogVisible = true
       // },
       setAd(childData) {
+        let temp = childData
+        for (let i = 0; i < this.dynamicValidateForm.domains.length; i++) {
+          const element = this.dynamicValidateForm.domains[i]
+          if (temp.tempData.key === element.key) {
+            this.dynamicValidateForm.domains[i].id = childData.id
+            this.dynamicValidateForm.domains[i].type = childData.type
+          }
+        }
         console.log(childData)
       },
-      setEstateId() {
-        this.$refs['estate'].showEdit()
+      setEstateId(_data) {
+        this.$refs['estate'].showEdit(_data)
         console.log('设置地产')
       },
-      setNew() {
-        this.$refs['news'].showEdit()
+      setNew(_data) {
+        this.$refs['news'].showEdit(_data)
         console.log('设置资讯')
       },
       submitForm(formName) {
         this.$refs[formName].validate(async (valid) => {
+          console.log(valid)
+          console.log(this.dynamicValidateForm)
           if (valid) {
             let list = _.cloneDeep(this.dynamicValidateForm.domains)
             for (let index = 0; index < list.length; index++) {
@@ -150,9 +159,8 @@
       },
       addAD() {
         this.dynamicValidateForm.domains.push({
-          src: '',
           key: Date.now(),
-          pixId: '',
+          id: '',
         })
       },
     },

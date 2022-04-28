@@ -94,6 +94,7 @@
     name: 'SelectNew',
     data() {
       return {
+        tempData: {},
         list: [],
         listLoading: false,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -120,6 +121,7 @@
           type: 'news',
         }
         _data.id = row.infoId
+        _data.tempData = this.tempData
         this.$emit('setAd', _data)
         this.dialogFormVisible = false
       },
@@ -147,8 +149,9 @@
           this.listLoading = false
         }, 500)
       },
-      showEdit() {
+      showEdit(_x) {
         this.fetchData()
+        this.tempData = _x
         this.dialogFormVisible = true
       },
       close() {
