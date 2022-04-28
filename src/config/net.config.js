@@ -12,7 +12,9 @@ const network = {
   //最长请求时间
   requestTimeout: 5000,
   //操作正常code，支持String、Array、int多种类型
-  successCode: [200, 0, 20004, 10001, 50001, 500],
+  successCode: [
+    200, 0, 20004, 10001, 50001, 500, 60001, 40002, 10003, 10001, 10000,
+  ],
   //登录失效code
   invalidCode: 20005,
   //无权限code

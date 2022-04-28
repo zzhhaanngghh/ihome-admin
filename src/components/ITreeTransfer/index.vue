@@ -5,7 +5,7 @@
       ref="leftPanel"
       :data="sourceData"
       :title="titles[0] || '维护树'"
-      :default-checked="leftDefaultChecked"
+      :default-checked="left_default_checked"
       :placeholder="filterPlaceholder || '请输入搜索内容'"
       @checked-change="onSourceCheckedChange"
     >
@@ -36,7 +36,7 @@
       ref="rightPanel"
       :data="targetData"
       :title="titles[1] || '映射树'"
-      :default-checked="rightDefaultChecked"
+      :default-checked="right_default_checked"
       :placeholder="filterPlaceholder || '请输入搜索内容'"
       @checked-change="onTargetCheckedChange"
     >
@@ -83,13 +83,13 @@
         default: '',
       },
       filterMethod: Function,
-      leftDefaultChecked: {
+      left_default_checked: {
         type: Array,
         default() {
           return []
         },
       },
-      rightDefaultChecked: {
+      right_default_checked: {
         type: Array,
         default() {
           return []
@@ -137,7 +137,6 @@
     computed: {
       sourceData() {
         const data = deepCopy(this.data)
-
         const filterData = (list) => {
           return list.filter((item) => {
             if (
@@ -149,10 +148,8 @@
             return this.value.indexOf(item[this.props.key]) === -1
           })
         }
-
         return filterData(data)
       },
-
       targetData() {
         const data = deepCopy(this.data)
 

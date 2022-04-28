@@ -215,7 +215,7 @@
       },
       render(h, { node, data, store }) {
         let list =
-          data.partLevel === 4
+          data.partLevel === 5
             ? this.end_drop
             : data.partLevel === 0
             ? this.root_drops

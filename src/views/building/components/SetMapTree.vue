@@ -10,7 +10,8 @@
         v-model="value"
         :data="allData"
         filterable
-        :right-default-checked="bindData"
+        :left_default_checked="checkedData"
+        :right_default_checked="bindData"
         @change="handleChange"
       ></i-tree-transfer>
       <!-- <div>
@@ -37,6 +38,12 @@
     data() {
       return {
         //已添加功能树id数组
+        // checkedData: [
+        //   'foessokqblznwwrbdvswqtatqyoyzkkgulrsiaaxvsadvscvwmagbapaazxdykkx',
+        //   'ecoasyxmazpgptsraivtizpbeorfvdzygvtknnoatyapsntmlcygifoftvbcfivx',
+        //   'ynxcrvlsnndoydklynydfzsoymxbinffausdrufoarprmgwokyoqplzktzotxlvc',
+        //   'gellzoyxufmvobaddxpliizvzfycwbxscaextskgttwhsrlgimwfitirtzglblob',
+        // ],
         allData: [],
         value: [],
         data: [],
@@ -44,7 +51,12 @@
         dialogFormVisible: false,
         item: { estateType: 2 },
         bandedData: [],
-        bindData: [],
+        // bindData: [
+        //   'foessokqblznwwrbdvswqtatqyoyzkkgulrsiaaxvsadvscvwmagbapaazxdykkx',
+        //   'ecoasyxmazpgptsraivtizpbeorfvdzygvtknnoatyapsntmlcygifoftvbcfivx',
+        //   'ynxcrvlsnndoydklynydfzsoymxbinffausdrufoarprmgwokyoqplzktzotxlvc',
+        //   'gellzoyxufmvobaddxpliizvzfycwbxscaextskgttwhsrlgimwfitirtzglblob',
+        // ],
       }
     },
     created() {

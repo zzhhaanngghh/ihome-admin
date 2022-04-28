@@ -68,11 +68,11 @@
             icon="el-icon-edit"
             @click="handleEdit(row)"
           ></el-button> -->
-          <el-button
+          <!-- <el-button
             type="primary"
             icon="el-icon-connection"
             @click="handleMapTree(row)"
-          ></el-button>
+          ></el-button> -->
           <el-button
             type="danger"
             icon="el-icon-delete"
