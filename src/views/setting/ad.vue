@@ -4,13 +4,15 @@
       <el-divider content-position="left">
         首页广告位配置（备注：小程序会显示最新的5个广告位） TODO：有待改动
       </el-divider>
+      <select-estate ref="estate" @setAd="setAd"></select-estate>
+      <select-new ref="news" @setAd="setAd"></select-new>
       <el-form
         ref="dynamicValidateForm"
         :model="dynamicValidateForm"
         label-width="100px"
         class="demo-dynamic"
       >
-        <el-col :span="12" :offset="4">
+        <el-col :span="15" :offset="4">
           <el-form-item
             v-for="(domain, index) in dynamicValidateForm.domains"
             :key="domain.key"
@@ -82,10 +84,13 @@
 <script>
   import { addConstant } from '@/api/tag'
   import { uuid } from '@/utils/index'
-
   import _ from 'lodash'
+  import SelectEstate from './components/SelectEstate.vue'
+  import SelectNew from './components/SelectNew.vue'
+
   export default {
     name: 'Ad',
+    components: { SelectEstate, SelectNew },
     data() {
       return {
         dynamicValidateForm: {
@@ -106,10 +111,15 @@
       //   this.fetchData()
       //   this.buildingDialogVisible = true
       // },
+      setAd(childData) {
+        console.log(childData)
+      },
       setEstateId() {
+        this.$refs['estate'].showEdit()
         console.log('设置地产')
       },
       setNew() {
+        this.$refs['news'].showEdit()
         console.log('设置资讯')
       },
       submitForm(formName) {

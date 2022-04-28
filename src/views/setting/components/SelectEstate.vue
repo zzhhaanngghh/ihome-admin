@@ -9,7 +9,7 @@
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryBean.floorName"
+            v-model.trim="queryForm.queryBean.floorName"
             placeholder="楼盘名称"
             clearable
           />
@@ -40,8 +40,13 @@
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="项目名称"
-        prop="base.projectName"
+        prop="base.openingQuotation"
+        label="开盘时间"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        prop="base.address"
+        label="开盘时间"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="选择">
         <template #default="{ row }">
@@ -87,16 +92,40 @@
         },
       }
     },
+    computed: {
+      height() {
+        return this.$baseTableHeight()
+      },
+    },
     created() {},
     methods: {
-      showEdit(row) {
-        if (!row) {
-          this.title = '添加'
-        } else {
-          this.title = '审核表单'
-          this.setStatus = row
-          this.form = _.cloneDeep(row)
+      handleSelect(row) {
+        let _data = {
+          type: 'estate',
         }
+        _data.id = row.floorId
+        this.$emit('setAd', _data)
+        this.dialogFormVisible = false
+      },
+      handleSizeChange(val) {
+        this.queryForm.pageSize = val
+        this.fetchData()
+      },
+      handleCurrentChange(val) {
+        this.queryForm.pageNum = val
+        this.fetchData()
+      },
+      handleQuery() {
+        this.queryForm.pageNum = 1
+        if (this.queryBean.floorName == '') {
+          this.queryForm.queryBean = {}
+        } else {
+          this.queryForm.queryBean = this.queryBean
+        }
+        this.fetchData()
+      },
+      showEdit() {
+        this.fetchData()
         this.dialogFormVisible = true
       },
       async fetchData() {
