@@ -326,7 +326,7 @@
               this.$baseNotify('添加项目失败', '失败', 'error', 'top-right')
             }
           } else {
-            console.log('error submit!!')
+            console.log('填写数据校验失败')
             // return false
           }
         })
@@ -349,11 +349,10 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //todo:delete op
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('删除接口待完成！', 'warning')
+            this.$baseMessage('功能待开发！', 'warning')
             this.fetchData()
           })
         } else {
-          this.$baseMessage('未选中任何行', 'error')
           return false
         }
       },

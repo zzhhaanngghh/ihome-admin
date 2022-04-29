@@ -164,7 +164,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="图片" prop="imageUrlfileList">
+        <el-form-item label="图片" prop="imgId">
           <el-upload
             ref="imageUrl"
             :file-list="imageUrlfileList"
@@ -224,6 +224,9 @@
           tags: [
             { required: true, trigger: 'blur', message: '请选择地产标签' },
           ],
+          imgs: [
+            { required: true, trigger: 'blur', message: '请上传户型图片' },
+          ],
         },
         houseRules: {
           estatesTags: [
@@ -235,10 +238,11 @@
           priceMax: [
             { required: true, trigger: 'blur', message: '请输入最高价格' },
           ],
-          // imageUrlfileList: [
-          //   { required: true, trigger: 'blur', message: '请上传户型图片' },
-          // ],
+          imgId: [
+            { required: true, trigger: 'blur', message: '请上传户型图片' },
+          ],
         },
+
         houseTypeForm: {
           businessRealEstateId: '',
           constructionArea: 0,
@@ -331,7 +335,8 @@
         this.dialogFormVisible = true
       },
       close() {
-        this.$refs['extraForm'].resetFields()
+        console.log('准备关闭')
+        // this.$refs['extraForm'].resetFields()
         this.dialogFormVisible = false
         this.extraForm = {
           estateId: '',
@@ -398,7 +403,6 @@
       async fetchHouseIdData() {
         const { data } = await getHouseType()
         this.houseTypeIds = data.body
-        console.log(houseTypeIds)
         this.$baseNotify('房源ID获取完毕！', '成功', 'success', 'top-right')
       },
       removeHouseType(item) {

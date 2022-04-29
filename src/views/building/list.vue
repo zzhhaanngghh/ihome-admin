@@ -88,12 +88,6 @@
         :formatter="formatterType"
         width="100px"
       ></el-table-column>
-      <!-- <el-table-column
-        show-overflow-tooltip
-        label="项目名称"
-        prop="base.projectName"
-        width="100px"
-      ></el-table-column> -->
       <el-table-column show-overflow-tooltip label="操作" width="260px">
         <template #default="{ row }">
           <!-- <el-button
@@ -139,16 +133,6 @@
   export default {
     name: 'BuildingList',
     components: { ExtraInfo, SetMapTree },
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
     data() {
       return {
         list: [],
@@ -201,11 +185,12 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //TODO:删除操作
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('删除成功！', 'success')
+            // this.$baseMessage('删除成功！', 'success')
+            this.$baseMessage('功能待开发！', 'warning')
             this.fetchData()
           })
         } else {
-          this.$baseMessage('未选中任何行', 'error')
+          // this.$baseMessage('未选中任何行', 'error')
           return false
         }
       },

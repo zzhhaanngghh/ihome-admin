@@ -162,11 +162,11 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             //TODO:删除操作
             // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('删除成功！', 'success')
+            // this.$baseMessage('删除成功！', 'success')
+            this.$baseMessage('功能待开发', 'warning')
             this.fetchData()
           })
         } else {
-          this.$baseMessage('未选中任何行', 'error')
           return false
         }
       },
