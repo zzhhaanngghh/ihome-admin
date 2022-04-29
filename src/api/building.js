@@ -41,3 +41,10 @@ export function setMapTree(data) {
     data,
   })
 }
+
+export function getAllHouse() {
+  return request({
+    url: '/realEstate/getBusinessHouseTypePreview',
+    method: 'get',
+  })
+}

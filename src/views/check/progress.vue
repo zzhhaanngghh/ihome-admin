@@ -147,13 +147,13 @@
         let type = row.progressStatus
         switch (type) {
           case 1:
-            return '未审核'
+            return '未上传'
           case 2:
-            return '通过审核'
+            return '待审核'
           case 3:
-            return '审核失败'
+            return '已通过'
           default:
-            return '未审核'
+            return '审核失败'
         }
       },
       setSelectRows(val) {
@@ -161,13 +161,13 @@
       },
       async handlePass(row) {
         let temp = _.cloneDeep(row)
-        temp.progressStatus = 2
+        temp.progressStatus = 3
         const { data } = await updateProgress(temp)
         this.fetchData()
       },
       async handleRefuse(row) {
         let temp = _.cloneDeep(row)
-        temp.progressStatus = 3
+        temp.progressStatus = 4
         const { data } = await updateProgress(temp)
         this.fetchData()
       },

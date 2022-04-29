@@ -122,6 +122,7 @@
         }
         _data.id = row.infoId
         _data.tempData = this.tempData
+        _data.image = row.imageUrl
         this.$emit('setAd', _data)
         this.dialogFormVisible = false
       },

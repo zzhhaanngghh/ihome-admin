@@ -41,7 +41,7 @@
                       icon="el-icon-upload"
                       @click.stop="setEstateId(domain)"
                     >
-                      设置地产
+                      设置芯房
                     </el-button>
                     <el-button
                       size="small"
@@ -117,6 +117,7 @@
           if (temp.tempData.key === element.key) {
             this.dynamicValidateForm.domains[i].id = childData.id
             this.dynamicValidateForm.domains[i].type = childData.type
+            this.dynamicValidateForm.domains[i].image = childData.image
           }
         }
         console.log(childData)

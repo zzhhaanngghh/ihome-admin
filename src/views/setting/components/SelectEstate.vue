@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title="请选择地产" :visible.sync="dialogFormVisible" width="30%">
+  <el-dialog title="请选择芯房" :visible.sync="dialogFormVisible" width="30%">
     <vab-query-form>
       <el-form
         ref="form"
@@ -7,7 +7,7 @@
         :inline="true"
         @submit.native.prevent
       >
-        <el-form-item>
+        <!-- <el-form-item>
           <el-input
             v-model.trim="queryForm.queryBean.floorName"
             placeholder="楼盘名称"
@@ -23,7 +23,7 @@
           >
             查询
           </el-button>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
     </vab-query-form>
     <el-table
@@ -35,18 +35,23 @@
     >
       <el-table-column
         show-overflow-tooltip
-        prop="floorName"
-        label="楼盘名称"
+        prop="businessEstateId"
+        label="楼盘ID"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        prop="base.openingQuotation"
-        label="开盘时间"
+        prop="estateType"
+        label="类型"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        prop="base.address"
-        label="开盘时间"
+        prop="status"
+        label="状态"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        prop="price"
+        label="价格"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="选择">
         <template #default="{ row }">
@@ -71,7 +76,7 @@
 </template>
 
 <script>
-  import { fetchBuildingList } from '@/api/building'
+  import { getAllHouse } from '@/api/building'
   import { parseTime } from '@/utils/index'
   import _ from 'lodash'
   export default {
@@ -105,6 +110,7 @@
           type: 'estate',
         }
         _data.id = row.floorId
+        _data.image = row.image
         _data.tempData = this.tempData
         this.$emit('setAd', _data)
         this.dialogFormVisible = false
@@ -134,12 +140,12 @@
       async fetchData() {
         this.listLoading = true
         // const
-        const { data } = await fetchBuildingList(this.queryForm)
+        const { data } = await getAllHouse(this.queryForm)
         const { body, message } = data
         if (message == '成功') {
-          const { data, totalSize } = body
-          this.total = totalSize
-          this.list = data
+          // const { data, totalSize } = body
+          // this.total = totalSize
+          this.list = body
           this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')
           console.log(data)
         }
