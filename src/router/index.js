@@ -323,13 +323,31 @@ export const asyncRoutes = [
       //     icon: 'shield-alt',
       //   },
       // },
+      // {
+      //   path: 'client',
+      //   name: 'Client',
+      //   component: () => import('@/views/setting/client'),
+      //   meta: {
+      //     title: '客服',
+      //     icon: 'microphone',
+      //   },
+      // },
       {
-        path: 'client',
-        name: 'Client',
-        component: () => import('@/views/setting/client'),
+        path: 'want',
+        name: 'Want',
+        component: () => import('@/views/setting/want'),
         meta: {
-          title: '客服',
-          icon: 'microphone',
+          title: '招募令',
+          icon: 'network-wired',
+        },
+      },
+      {
+        path: 'wish',
+        name: 'Wish',
+        component: () => import('@/views/setting/wish'),
+        meta: {
+          title: '愿望池',
+          icon: 'star-and-crescent',
         },
       },
     ],
