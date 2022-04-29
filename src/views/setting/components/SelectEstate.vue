@@ -109,7 +109,7 @@
         let _data = {
           type: 'estate',
         }
-        _data.id = row.floorId
+        _data.id = row.businessEstateId
         _data.image = row.image
         _data.tempData = this.tempData
         this.$emit('setAd', _data)
