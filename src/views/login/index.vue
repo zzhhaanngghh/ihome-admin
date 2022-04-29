@@ -109,6 +109,11 @@
               trigger: 'blur',
               validator: validateusername,
             },
+            // {
+            //   pattern: /^1[3|5|7|8|9]\d{9}$/,
+            //   message: '请输入正确的号码格式',
+            //   trigger: 'change',
+            // },
           ],
           password: [
             {
