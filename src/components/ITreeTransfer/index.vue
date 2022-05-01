@@ -191,7 +191,7 @@
         this.dispatch('ElFormItem', 'el.form.change', val)
       },
     },
-
+    mounted() {},
     methods: {
       getMigratingConfig() {
         return {
@@ -230,7 +230,6 @@
       addToRight() {
         let currentValue = this.value.slice()
         const itemsToBeMoved = []
-
         const findSelectkey = (list) => {
           const key = this.props.key
           const itemsToBeMoved = []

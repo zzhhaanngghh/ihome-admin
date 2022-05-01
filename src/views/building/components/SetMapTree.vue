@@ -7,6 +7,7 @@
   >
     <div class="transfer">
       <i-tree-transfer
+        ref="tree"
         v-model="value"
         :data="allData"
         filterable
@@ -36,12 +37,14 @@
     data() {
       return {
         //已添加功能树id数组
-        // checkedData: [
-        //   'foessokqblznwwrbdvswqtatqyoyzkkgulrsiaaxvsadvscvwmagbapaazxdykkx',
-        //   'ecoasyxmazpgptsraivtizpbeorfvdzygvtknnoatyapsntmlcygifoftvbcfivx',
-        //   'ynxcrvlsnndoydklynydfzsoymxbinffausdrufoarprmgwokyoqplzktzotxlvc',
-        //   'gellzoyxufmvobaddxpliizvzfycwbxscaextskgttwhsrlgimwfitirtzglblob',
-        // ],
+        checkedData: [
+          'qaotlyoriuwluyggisicnvodufmtbhmmggqymnvxovkpxguavclguxialtbozlrq',
+          'scymlpeisxhwtxqaztomcouuntufcntirzqfhfszbsfplzgtsqphftmgbclxtqkx',
+          'aoefdzyqwlztuztghrstklzgoydnubilwqqzcrglvhxrgmvynbpfbusrdyleoysy',
+          'rbtiqcgzsgguolymbwfcedqlmmlfbpocgslmfmpukmhgzwsmgxwdtzagthopmevo',
+          'xzfmakxmsikmtygctotdwtlkarhnsvuysgwxugaemczvgyimcvwuqzkiqugpykey',
+          'ruglumgmgnggnrgqgtowhnbwdnrpgdmbfpfakyzmzuimrneaursnpvmvfmnevcgi',
+        ],
         allData: [],
         value: [],
         data: [],
@@ -98,6 +101,11 @@
           this.item.estateId = row
           // this.fetchBindTree()
           this.transformData()
+          //数据回显
+          this.$nextTick(() => {
+            console.log('nextTick')
+            this.$refs['tree'].addToRight()
+          })
         }
         this.dialogFormVisible = true
       },

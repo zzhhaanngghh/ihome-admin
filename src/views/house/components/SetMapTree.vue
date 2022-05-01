@@ -7,9 +7,11 @@
   >
     <div class="transfer">
       <i-tree-transfer
+        ref="tree"
         v-model="value"
         :data="allData"
         filterable
+        :left_default_checked="checkedData"
         @change="handleChange"
       ></i-tree-transfer>
       <!-- <div>
@@ -35,6 +37,7 @@
     data() {
       return {
         //已添加功能树id数组
+        checkedData: [],
         allData: [],
         value: [],
         data: [],
@@ -83,6 +86,11 @@
           this.title = '绑定映射树'
           this.item.estateId = row
           this.transformData()
+          //数据回显
+          this.$nextTick(() => {
+            console.log('nextTick')
+            this.$refs['tree'].addToRight()
+          })
         }
         this.dialogFormVisible = true
       },
