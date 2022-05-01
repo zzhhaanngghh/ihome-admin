@@ -285,11 +285,20 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'house_node',
+        name: 'HouseNode',
+        component: () => import('@/views/check/house'),
+        meta: {
+          title: '房屋节点审核',
+          icon: 'question',
+        },
+      },
+      {
         path: 'audit',
         name: 'HouseAudit',
         component: () => import('@/views/house/audit'),
         meta: {
-          title: '房屋审核',
+          title: '绑定房源审核',
           icon: 'check-double',
         },
       },

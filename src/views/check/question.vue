@@ -154,6 +154,10 @@ qualityId (string, optional): 质量问题id -->
             label: '待上传',
           },
           {
+            value: 11,
+            label: '已上传',
+          },
+          {
             value: 2,
             label: '未审核',
           },
@@ -178,7 +182,7 @@ qualityId (string, optional): 质量问题id -->
           pageSize: 10,
           queryBean: {
             issuesType: '质量问题',
-            statusList: [4, 1, 2, 3],
+            statusList: [4, 1, 2, 3, 11],
           },
         },
       }
@@ -198,6 +202,8 @@ qualityId (string, optional): 质量问题id -->
         switch (type) {
           case 1:
             return '待上传'
+          case 11:
+            return '已上传'
           case 2:
             return '未审核'
           case 3:
