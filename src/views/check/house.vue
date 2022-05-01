@@ -49,47 +49,40 @@
       :element-loading-text="elementLoadingText"
       :height="height"
     >
+      <el-table-column show-overflow-tooltip label="目标位置" width="200">
+        <template #default="{ row }">
+          {{ row.estateLocation ? row.estateLocation : row.partName }}
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
-        prop="faultName"
-        label="问题名称"
-        width="100"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="地产或房产ID"
-        prop="estateId"
-        width="120"
+        label="ID"
+        prop="eventId"
+        width="150"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="问题描述"
-        prop="issuesDesc"
-        width="120"
+        prop="feedBack"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
         prop="eventStatus"
         :formatter="formatterType"
+        width="100"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="发现时间"
+        label="开始时间"
         prop="startTime"
-        width="100"
+        width="160"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="预计处理时间"
-        prop="estimatedProcessingTime"
-        width="100"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="处理人"
-        prop="handlerUserId"
-        width="100"
+        label="结束时间"
+        prop="endTime"
+        width="160"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
@@ -218,10 +211,7 @@
         temp.rootPartId = '-1'
         const { data } = await getEventList(temp)
         const { body } = data
-        console.log(body.data)
-        this.list = body.data
-        // data.forEach((item, index) => {})
-        // this.total = body.totalSize
+        this.list = body
         this.$baseNotify('进度数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false

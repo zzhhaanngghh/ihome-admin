@@ -22,7 +22,7 @@ qualityId (string, optional): 质量问题id -->
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryForm.queryBean.estateId"
+            v-model.trim="queryForm.queryBean.faultId"
             placeholder="问题id"
           />
         </el-form-item>
@@ -80,33 +80,33 @@ qualityId (string, optional): 质量问题id -->
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="地产或房产ID"
-        prop="estateId"
-        width="120"
+        label="问题id"
+        prop="faultId"
+        width="300"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="问题描述"
         prop="issuesDesc"
-        width="120"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
         prop="issueStatus"
         :formatter="formatterType"
+        width="120"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="发现时间"
         prop="discoveryTime"
-        width="100"
+        width="160"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="预计处理时间"
         prop="estimatedProcessingTime"
-        width="100"
+        width="160"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip

@@ -289,8 +289,8 @@ export const asyncRoutes = [
         name: 'HouseNode',
         component: () => import('@/views/check/house'),
         meta: {
-          title: '房屋节点审核',
-          icon: 'question',
+          title: '事记节点审核',
+          icon: 'sticky-note',
         },
       },
       {
