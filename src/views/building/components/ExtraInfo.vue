@@ -71,7 +71,7 @@
           </el-select>
         </el-form-item>
         <!-- 添加户型 -->
-        <el-button type="primary" @click="addHouse">新增户型</el-button>
+        <!-- <el-button type="primary" @click="addHouse">新增户型</el-button>
         <el-form-item
           v-for="(house, index) in Houses"
           :key="house.key"
@@ -82,13 +82,8 @@
             <el-col :span="18">
               <el-input v-model="house.value" disabled></el-input>
             </el-col>
-            <!-- <el-col :span="4">
-              <el-button @click.prevent="removeHouseType(house)">
-                删除
-              </el-button>
-            </el-col> -->
           </el-row>
-        </el-form-item>
+        </el-form-item> -->
       </el-form>
     </el-card>
     <div slot="footer" class="dialog-footer">
@@ -372,11 +367,7 @@
           if (valid) {
             let item = _.cloneDeep(this.extraForm)
             item.tags = this.extraForm.tags.toString()
-            item.tags = item.tags.substring(0, item.tags.length - 1)
-            for (let index = 0; index < this.extraForm.imgs.length; index++) {
-              item.imgs = this.extraForm.imgs[index] + ',' + item.imgs
-            }
-            item.imgs = item.imgs.substring(0, item.imgs.length - 1)
+            item.imgs = this.extraForm.imgs.toString()
             item.priceMax = Number(item.priceMax)
             item.priceMin = Number(item.priceMin)
             const { data } = await setExtraInfo(item)

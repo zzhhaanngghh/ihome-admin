@@ -74,8 +74,8 @@ qualityId (string, optional): 质量问题id -->
     >
       <el-table-column
         show-overflow-tooltip
-        prop="partId"
-        label="质量问题id"
+        prop="faultName"
+        label="问题名称"
         width="100"
       ></el-table-column>
       <el-table-column
@@ -87,7 +87,7 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column
         show-overflow-tooltip
         label="问题描述"
-        prop="progressValue"
+        prop="issuesDesc"
         width="120"
       ></el-table-column>
       <el-table-column
@@ -99,12 +99,20 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column
         show-overflow-tooltip
         label="发现时间"
-        prop="createTime"
+        prop="discoveryTime"
+        width="100"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="预计处理时间"
-        prop="createTime"
+        prop="estimatedProcessingTime"
+        width="100"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="处理人"
+        prop="handlerUserId"
+        width="100"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
@@ -142,19 +150,19 @@ qualityId (string, optional): 质量问题id -->
       return {
         options: [
           {
-            value: 0,
+            value: 1,
             label: '待上传',
           },
           {
-            value: 1,
+            value: 2,
             label: '未审核',
           },
           {
-            value: 2,
+            value: 3,
             label: '已通过',
           },
           {
-            value: 3,
+            value: 4,
             label: '未通过',
           },
         ],
@@ -170,7 +178,7 @@ qualityId (string, optional): 质量问题id -->
           pageSize: 10,
           queryBean: {
             issuesType: '质量问题',
-            statusList: [0, 1, 2, 3],
+            statusList: [4, 1, 2, 3],
           },
         },
       }
@@ -186,18 +194,16 @@ qualityId (string, optional): 质量问题id -->
     mounted() {},
     methods: {
       formatterType(row) {
-        let type = row.issueStatus
+        let type = row.issuesStatus
         switch (type) {
-          case 0:
-            return '待上传'
           case 1:
-            return '未审核'
-          case 2:
-            return '已通过'
-          case 3:
-            return '未通过'
-          default:
             return '待上传'
+          case 2:
+            return '未审核'
+          case 3:
+            return '已通过'
+          case 4:
+            return '未通过'
         }
       },
       setSelectRows(val) {
@@ -206,7 +212,7 @@ qualityId (string, optional): 质量问题id -->
       async handlePass(row) {
         let temp = {
           qualityId: row.qualityId,
-          issueStatus: 2,
+          issuesStatus: 3,
         }
         const { data } = await modQualityIssue(temp)
         this.fetchData()
@@ -214,7 +220,7 @@ qualityId (string, optional): 质量问题id -->
       async handleRefuse(row) {
         let temp = {
           qualityId: row.qualityId,
-          issueStatus: 3,
+          issuesStatus: 4,
         }
         const { data } = await modQualityIssue(temp)
         this.fetchData()

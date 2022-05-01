@@ -88,32 +88,24 @@
         :formatter="formatterType"
         width="100px"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="260px">
+      <el-table-column show-overflow-tooltip label="操作" width="300px">
         <template #default="{ row }">
           <!-- <el-button
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
           ></el-button> -->
-          <el-button
-            type="primary"
-            icon="el-icon-connection"
-            @click="handleMapTree(row)"
-          ></el-button>
-          <el-button
-            type="primary"
-            icon="el-icon-set-up"
-            @click="handleSet(row)"
-          ></el-button>
-          <el-button
-            type="danger"
-            icon="el-icon-delete"
-            @click="handleDelete(row)"
-          ></el-button>
+          <el-button type="primary" @click="handleMapTree(row)">绑定</el-button>
+          <el-button type="primary" @click="handleSet(row)">额外信息</el-button>
+          <el-button type="primary" @click="handleHouseType(row)">
+            户型
+          </el-button>
+          <el-button type="danger" @click="handleDelete(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
     <extra-info ref="set" @fetch-data="fetchData"></extra-info>
+    <add-house-type ref="house" @fetch-data="fetchData"></add-house-type>
     <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
     <el-pagination
       :background="background"
@@ -130,9 +122,10 @@
   import { fetchBuildingList } from '@/api/building'
   import ExtraInfo from './components/ExtraInfo.vue'
   import SetMapTree from './components/SetMapTree.vue'
+  import AddHouseType from './components/AddHouseType.vue'
   export default {
     name: 'BuildingList',
-    components: { ExtraInfo, SetMapTree },
+    components: { ExtraInfo, SetMapTree, AddHouseType },
     data() {
       return {
         list: [],
@@ -179,6 +172,9 @@
       handleEdit(row) {},
       handleSet(row) {
         this.$refs['set'].showEdit(row)
+      },
+      handleHouseType(row) {
+        this.$refs['house'].showEdit(row)
       },
       handleDelete(row) {
         if (row.floorId) {

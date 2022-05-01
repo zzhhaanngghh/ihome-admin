@@ -51,9 +51,11 @@
       async save() {
         this.item.partIdList = this.value
         const { data } = await setMapTree(this.item)
-        if (data.message == '成功') {
-          this.$baseMessage('更新成功', 'success')
+        if (data.status == 0) {
+          this.$baseMessage('添加成功', 'success')
           this.close()
+        } else {
+          this.$baseMessage(data.message, 'error')
         }
       },
       getCheckedNodes() {
@@ -105,7 +107,7 @@
           current.key = current.partId
           current.label = current.partName
           let parent = treeMapList[parentId]
-          if (partLevel == 1 && current.partName == '房产信息') {
+          if (partLevel == 1 && current.partName == '房屋信息') {
             //根元素
             array.push(current)
           } else if (parent) {

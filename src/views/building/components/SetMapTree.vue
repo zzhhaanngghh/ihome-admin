@@ -29,9 +29,7 @@
   import { getAllPart, getBindData } from '@/api/tree'
   import ITreeTransfer from '@/components/ITreeTransfer'
   import { setMapTree } from '@/api/building'
-
   import _ from 'lodash'
-
   export default {
     name: 'SetMapTree',
     components: { ITreeTransfer },
@@ -67,9 +65,11 @@
       async save() {
         this.item.partIdList = this.value
         const { data } = await setMapTree(this.item)
-        if (data.message == '成功') {
-          this.$baseMessage('更新成功', 'success')
+        if (data.status == 0) {
+          this.$baseMessage('添加成功', 'success')
           this.close()
+        } else {
+          this.$baseMessage(data.message, 'error')
         }
       },
       getCheckedNodes() {
