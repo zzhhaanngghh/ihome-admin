@@ -1,43 +1,21 @@
 <template>
-  <!-- discoveryTime (string, optional): 发现时间 ,
-estateId (string, optional): 房产或地产id ,
-estimatedProcessingTime (string, optional): 预计处理时间 ,
-faultId (string, optional): 问题类别 ,
-handlerUserId (string, optional): 处理人id ,
-issueImages (string, optional): 图片信息 ,
-issueStatus (integer, optional): 0-待上传 1-未审核 2-已通过 3-未通过 ,
-issueTags (string, optional),
-issuesDesc (string, optional): 问题描述 ,
-issuesType (integer, optional): 1-质量问题 2-安全问题 ,
-partId (string, optional): 问题部分 ,
-projectName (string, optional): 项目名称 ,
-qualityId (string, optional): 质量问题id -->
   <div class="list-container">
     <vab-query-form>
       <el-form
         ref="form"
-        :model="queryForm.queryBean"
+        :model="queryForm"
         :inline="true"
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input
-            v-model.trim="queryForm.queryBean.estateId"
-            placeholder="问题id"
-          />
-        </el-form-item>
-        <el-form-item>
-          <el-select
-            v-model="queryForm.queryBean.issuesType"
-            placeholder="类别筛选"
-          >
-            <el-option label="质量问题" value="1"></el-option>
-            <el-option label="安全问题" value="2"></el-option>
+          <el-select v-model="queryForm.type" placeholder="类别筛选">
+            <el-option label="项目大事记" value="1"></el-option>
+            <el-option label="房屋节点" value="2"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-select
-            v-model.trim="queryForm.queryBean.statusList"
+            v-model.trim="queryForm.statusList"
             multiple
             collapse-tags
             :style="{ width: '100%' }"
@@ -70,7 +48,6 @@ qualityId (string, optional): 质量问题id -->
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -93,13 +70,13 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
-        prop="issueStatus"
+        prop="eventStatus"
         :formatter="formatterType"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="发现时间"
-        prop="discoveryTime"
+        prop="startTime"
         width="100"
       ></el-table-column>
       <el-table-column
@@ -125,7 +102,7 @@ qualityId (string, optional): 质量问题id -->
         </template>
       </el-table-column>
     </el-table>
-    <el-pagination
+    <!-- <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
       :layout="layout"
@@ -133,11 +110,11 @@ qualityId (string, optional): 质量问题id -->
       :total="total"
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
-    ></el-pagination>
+    ></el-pagination> -->
   </div>
 </template>
 <script>
-  import { getEventList } from '@/api/houseNode'
+  import { getEventList, modSingleItem } from '@/api/houseNode'
   import _ from 'lodash'
   export default {
     name: 'Progress',
@@ -166,15 +143,16 @@ qualityId (string, optional): 质量问题id -->
         layout: 'total, sizes, prev, pager, next, jumper',
         total: 0,
         background: true,
-        selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
-          pageNum: 1,
-          pageSize: 10,
-          queryBean: {
-            issuesType: '房屋节点',
-            statusList: [4, 1, 2, 3],
-          },
+          // pageNum: 1,
+          // pageSize: 10,
+          // queryBean: {
+          //   type: '房屋节点',
+          //
+          // },
+          type: '项目大事记',
+          statusList: [4, 1, 2, 3],
         },
       }
     },
@@ -189,7 +167,7 @@ qualityId (string, optional): 质量问题id -->
     mounted() {},
     methods: {
       formatterType(row) {
-        let type = row.issuesStatus
+        let type = row.eventStatus
         switch (type) {
           case 1:
             return '待上传'
@@ -201,53 +179,49 @@ qualityId (string, optional): 质量问题id -->
             return '未通过'
         }
       },
-      setSelectRows(val) {
-        this.selectRows = val
-      },
       async handlePass(row) {
         let temp = {
-          qualityId: row.qualityId,
-          issuesStatus: 3,
+          eventId: row.eventId,
+          eventStatus: 3,
         }
-        const { data } = await modQualityIssue(temp)
+        const { data } = await modSingleItem(temp)
         this.fetchData()
       },
       async handleRefuse(row) {
         let temp = {
-          qualityId: row.qualityId,
-          issuesStatus: 4,
+          eventId: row.eventId,
+          eventStatus: 4,
         }
-        const { data } = await modQualityIssue(temp)
+        const { data } = await modSingleItem(temp)
         this.fetchData()
       },
-      handleSizeChange(val) {
-        this.queryForm.pageSize = val
-        this.fetchData()
-      },
-      handleCurrentChange(val) {
-        this.queryForm.pageNum = val
-        this.fetchData()
-      },
+      // handleSizeChange(val) {
+      //   this.queryForm.pageSize = val
+      //   this.fetchData()
+      // },
+      // handleCurrentChange(val) {
+      //   this.queryForm.pageNum = val
+      //   this.fetchData()
+      // },
       handleQuery() {
-        this.queryForm.pageNum = 1
+        // this.queryForm.pageNum = 1
         this.fetchData()
       },
       async fetchData() {
         let temp = _.cloneDeep(this.queryForm)
-        if (this.queryForm.queryBean.issuesType == '质量问题') {
-          temp.queryBean.issuesType = 1
+        if (this.queryForm.type == '项目大事记') {
+          temp.type = 1
         } else {
-          temp.queryBean.issuesType = Number(
-            this.queryForm.queryBean.issuesType
-          )
+          temp.type = Number(this.queryForm.type)
         }
         this.listLoading = true
-        const { data } = await getQualityPage(temp)
+        temp.rootPartId = '-1'
+        const { data } = await getEventList(temp)
         const { body } = data
         console.log(body.data)
         this.list = body.data
         // data.forEach((item, index) => {})
-        this.total = body.totalSize
+        // this.total = body.totalSize
         this.$baseNotify('进度数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false
