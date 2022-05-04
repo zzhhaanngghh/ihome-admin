@@ -43,3 +43,12 @@ export function getBindData(from) {
     params: from,
   })
 }
+// /realEstatePart/getAllByParentIdAndEstateId
+//查询已绑定的节点
+export function getBindSingleData(from) {
+  return request({
+    url: '/realEstatePart/getPartInfoByParentIdAndEstateId',
+    method: 'get',
+    params: from,
+  })
+}

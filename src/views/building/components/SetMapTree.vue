@@ -12,7 +12,6 @@
         :data="allData"
         filterable
         :left_default_checked="checkedData"
-        :right_default_checked="bindData"
         @change="handleChange"
       ></i-tree-transfer>
       <!-- <div>
@@ -27,7 +26,7 @@
 </template>
 
 <script>
-  import { getAllPart, getBindData } from '@/api/tree'
+  import { getAllPart, getBindData, getBindSingleData } from '@/api/tree'
   import ITreeTransfer from '@/components/ITreeTransfer'
   import { setMapTree } from '@/api/building'
   import _ from 'lodash'
@@ -37,14 +36,7 @@
     data() {
       return {
         //已添加功能树id数组
-        checkedData: [
-          'qaotlyoriuwluyggisicnvodufmtbhmmggqymnvxovkpxguavclguxialtbozlrq',
-          'scymlpeisxhwtxqaztomcouuntufcntirzqfhfszbsfplzgtsqphftmgbclxtqkx',
-          'aoefdzyqwlztuztghrstklzgoydnubilwqqzcrglvhxrgmvynbpfbusrdyleoysy',
-          'rbtiqcgzsgguolymbwfcedqlmmlfbpocgslmfmpukmhgzwsmgxwdtzagthopmevo',
-          'xzfmakxmsikmtygctotdwtlkarhnsvuysgwxugaemczvgyimcvwuqzkiqugpykey',
-          'ruglumgmgnggnrgqgtowhnbwdnrpgdmbfpfakyzmzuimrneaursnpvmvfmnevcgi',
-        ],
+        checkedData: [],
         allData: [],
         value: [],
         data: [],
@@ -52,12 +44,6 @@
         dialogFormVisible: false,
         item: { estateType: 2 },
         bandedData: [],
-        // bindData: [
-        //   'foessokqblznwwrbdvswqtatqyoyzkkgulrsiaaxvsadvscvwmagbapaazxdykkx',
-        //   'ecoasyxmazpgptsraivtizpbeorfvdzygvtknnoatyapsntmlcygifoftvbcfivx',
-        //   'ynxcrvlsnndoydklynydfzsoymxbinffausdrufoarprmgwokyoqplzktzotxlvc',
-        //   'gellzoyxufmvobaddxpliizvzfycwbxscaextskgttwhsrlgimwfitirtzglblob',
-        // ],
       }
     },
     created() {
@@ -74,6 +60,7 @@
         } else {
           this.$baseMessage(data.message, 'error')
         }
+        this.value = []
       },
       getCheckedNodes() {
         console.log(this.$refs.tree.getCheckedNodes())
@@ -99,18 +86,15 @@
         } else {
           this.title = '绑定映射树'
           this.item.estateId = row
-          // this.fetchBindTree()
+          this.fetchBindTree()
           this.transformData()
           //数据回显
-          this.$nextTick(() => {
-            console.log('nextTick')
-            this.$refs['tree'].addToRight()
-          })
         }
         this.dialogFormVisible = true
       },
       close() {
         this.dialogFormVisible = false
+        this.value = []
       },
       async fetchTree() {
         const { data: res } = await getAllPart()
@@ -120,8 +104,42 @@
         let _push_form = {}
         _push_form.parentId = '1'
         _push_form.estateId = this.item.estateId
+        const { data } = await getBindSingleData(_push_form)
+        if (data.status === 0) {
+          if (data.body.length == 0) {
+            this.checkedData = []
+            return
+          }
+          let temp = []
+          for (let index = 0; index < data.body.length; index++) {
+            const element = data.body[index]
+            if (element.partName == '地产信息') {
+              _push_form.parentId = element.partId
+            }
+          }
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+        console.log(_push_form)
         const { data: res } = await getBindData(_push_form)
-        this.bandedData = res.body
+        if (res.status === 0) {
+          if (res.body.length == 0) {
+            this.checkedData = []
+            return
+          }
+          let temp = []
+          for (let index = 0; index < res.body.length; index++) {
+            const element = res.body[index].partId
+            temp.push(element)
+          }
+          this.checkedData = temp
+          this.$nextTick(() => {
+            console.log('nextTick')
+            this.$refs['tree'].addToRight()
+          })
+        } else {
+          this.$baseMessage(res.message, 'error')
+        }
       },
       transformData() {
         let AllData = _.cloneDeep(this.data)
