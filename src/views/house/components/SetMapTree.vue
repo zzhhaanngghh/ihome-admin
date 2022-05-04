@@ -26,7 +26,7 @@
 </template>
 
 <script>
-  import { getAllPart } from '@/api/tree'
+  import { getAllPart, getBindData, getBindSingleData } from '@/api/tree'
   import ITreeTransfer from '@/components/ITreeTransfer'
   import { setMapTree } from '@/api/building'
   import _ from 'lodash'
@@ -86,20 +86,58 @@
           this.title = '绑定映射树'
           this.item.estateId = row
           this.transformData()
-          //数据回显
-          this.$nextTick(() => {
-            console.log('nextTick')
-            this.$refs['tree'].addToRight()
-          })
+          this.fetchBindTree()
         }
         this.dialogFormVisible = true
       },
       close() {
         this.dialogFormVisible = false
+        this.value = []
       },
       async fetchTree() {
         const { data: res } = await getAllPart()
         this.data = res.body
+      },
+      async fetchBindTree() {
+        let _push_form = {}
+        _push_form.parentId = '1'
+        _push_form.estateId = this.item.estateId
+        const { data } = await getBindSingleData(_push_form)
+        if (data.status === 0) {
+          if (data.body.length == 0) {
+            this.checkedData = []
+            return
+          }
+          let temp = []
+          for (let index = 0; index < data.body.length; index++) {
+            const element = data.body[index]
+            if (element.partName == '房屋信息') {
+              _push_form.parentId = element.partId
+            }
+          }
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+        console.log(_push_form)
+        const { data: res } = await getBindData(_push_form)
+        if (res.status === 0) {
+          if (res.body.length == 0) {
+            this.checkedData = []
+            return
+          }
+          let temp = []
+          for (let index = 0; index < res.body.length; index++) {
+            const element = res.body[index].partId
+            temp.push(element)
+          }
+          this.checkedData = temp
+          this.$nextTick(() => {
+            console.log('nextTick')
+            this.$refs['tree'].addToRight()
+          })
+        } else {
+          this.$baseMessage(res.message, 'error')
+        }
       },
       transformData() {
         let AllData = _.cloneDeep(this.data)

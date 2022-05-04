@@ -148,7 +148,7 @@
         switch (type) {
           case 1:
             return '未上传'
-          case 2:
+          case 11:
             return '待审核'
           case 3:
             return '已通过'
