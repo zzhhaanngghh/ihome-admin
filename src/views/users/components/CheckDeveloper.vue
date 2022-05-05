@@ -1,0 +1,153 @@
+<template>
+  <el-dialog
+    :title="title"
+    :visible.sync="dialogFormVisible"
+    width="800px"
+    @close="close"
+  >
+    <el-descriptions
+      ref="form"
+      class="margin-top"
+      title="开发商信息"
+      :column="3"
+      border
+      :model="form"
+    >
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-document"></i>
+          项目信息
+        </template>
+        {{ form.realEstate.projectName }}
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-collection-tag"></i>
+          房源类型
+        </template>
+        {{ form.realEstate.estateType }}
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-c-scale-to-original"></i>
+          地产信息
+        </template>
+        {{ form.realEstate.estateName }}
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-office-building"></i>
+          楼栋
+        </template>
+        {{ form.realEstate.building }}
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-school"></i>
+          单元
+        </template>
+        {{ form.realEstate.unit }}
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-house"></i>
+          房间号
+        </template>
+        <el-tag size="small">{{ form.realEstate.num }}</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-location-outline"></i>
+          地址
+        </template>
+        {{ form.realEstate.address }}
+      </el-descriptions-item>
+    </el-descriptions>
+    <el-input
+      v-model="textarea"
+      type="textarea"
+      :rows="2"
+      placeholder="请输入备注"
+      required
+    >
+      >
+    </el-input>
+    <div slot="footer" class="dialog-footer">
+      <el-button type="danger" size="small" @click="confirm(true)">
+        不通过审核
+      </el-button>
+      <el-button type="primary" size="small" @click="confirm(false)">
+        通过审核
+      </el-button>
+    </div>
+  </el-dialog>
+</template>
+
+<script>
+  import { reviewRealEstate } from '@/api/house'
+  import { parseTime } from '@/utils/index'
+  import _ from 'lodash'
+  export default {
+    name: 'CheckDeveloper',
+    data() {
+      return {
+        setStatus: {},
+        textarea: '通过审核',
+        form: {
+          realEstate: {
+            projectName: '',
+            estateName: '',
+            estateType: '',
+            address: '',
+            building: 0,
+            unit: 0,
+            num: 0,
+          },
+        },
+        title: '',
+        dialogFormVisible: false,
+      }
+    },
+    created() {},
+    methods: {
+      showEdit(row) {
+        if (!row) {
+          this.title = '添加'
+        } else {
+          this.title = '审核表单'
+          this.setStatus = row
+          this.form = _.cloneDeep(row)
+        }
+        this.dialogFormVisible = true
+      },
+      close() {
+        this.dialogFormVisible = false
+        // console.log(this.form.realEstateReview)
+        this.$emit('fetch-data')
+      },
+      async confirm(value) {
+        let _form = this.form.realEstateReview
+        _form.evaluate = this.textarea
+        _form.userId = this.form.userInfo.userId
+        _form.reviewStatus = value ? 3 : 2
+        const time = new Date()
+        _form.reviewTime = parseTime(time)
+        const { data } = await reviewRealEstate(_form)
+        console.log(data)
+        if (data.status === 0) {
+          this.dialogFormVisible = false
+          this.setStatus.realEstateReview.reviewStatus = 2
+          this.$emit('fetch-data')
+        } else {
+          this.setStatus.realEstateReview.reviewStatus = 3
+          if (value) {
+            this.$emit('fetch-data')
+            this.dialogFormVisible = false
+          } else {
+            this.$baseMessage(data.message, 'error')
+          }
+        }
+      },
+    },
+  }
+</script>

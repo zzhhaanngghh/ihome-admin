@@ -149,10 +149,10 @@ qualityId (string, optional): 质量问题id -->
     data() {
       return {
         options: [
-          {
-            value: 1,
-            label: '待上传',
-          },
+          // {
+          //   value: 1,
+          //   label: '待上传',
+          // },
           {
             value: 11,
             label: '已上传',
@@ -182,7 +182,7 @@ qualityId (string, optional): 质量问题id -->
           pageSize: 10,
           queryBean: {
             issuesType: '质量问题',
-            statusList: [4, 1, 2, 3, 11],
+            statusList: [4, 2, 3, 11],
           },
         },
       }
