@@ -159,16 +159,16 @@
             // this.handleActions()
             const condition = this.form.module
             const formatData = {}
-            formatData.baseId =
-              'ubyybhriwczrapggaxyiporyzodanoibydlucfcmdsnbptezstotgmzgyzdnienu'
+            formatData.baseId = '110120119'
             if (condition == '2' || condition == '6') {
               let pushData = {}
               if (condition == 2) {
-                pushData.agreementId = '123123123124'
+                pushData.agreementId =
+                  'dnyavfunwtbhhegovkxyxoudbxexnpwhvgovphhvziazblvptgcyuqsetxggoukr'
               }
               if (condition == 6) {
                 pushData.agreementId =
-                  'abhpfoxtvvpaweotxfbxhearnrykscuyfusbrlhebgvyfykmukqqcrsnrcozrbnu'
+                  'ihbdwxqmtpgmygmglskcqkbuhyoocpemtoxopweysxzwnlsoggxinukagsmytsrp'
               }
               pushData.text = this.form.content
               console.log(JSON.stringify(pushData))
