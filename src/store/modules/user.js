@@ -61,9 +61,16 @@ const actions = {
   },
   async login({ commit }, userInfo) {
     const { data } = await login(userInfo)
-    const { body } = data
-    const { authCode } = body
-    const accessToken = authCode
+    console.log(data)
+    if (data.status === 0) {
+      const { body } = data
+      const { authCode } = body
+      const accessToken = authCode
+    } else {
+      console.log(data.message)
+      // Vue.prototype.$baseMessage('删除成功！', 'success')
+      Vue.prototype.$baseMessage(data.message, 'error')
+    }
 
     if (accessToken) {
       commit('setAccessToken', accessToken)

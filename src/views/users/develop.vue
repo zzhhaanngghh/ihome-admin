@@ -166,7 +166,6 @@
             this.fetchData()
           })
         } else {
-          this.$baseMessage('未选中任何行', 'error')
           return false
         }
       },
