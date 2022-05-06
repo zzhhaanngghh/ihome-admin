@@ -217,8 +217,10 @@
         let list =
           data.partLevel === 5
             ? this.end_drop
-            : data.partLevel === 0
+            : data.partLevel === 1
             ? this.root_drops
+            : data.partLevel === 0
+            ? []
             : this.usual_drop
         return (
           <div style={{ with: '100%' }}>

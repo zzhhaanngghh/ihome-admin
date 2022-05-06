@@ -14,21 +14,14 @@
       <vab-query-form-right-panel :span="12">
         <el-form
           ref="form"
-          :model="queryForm.queryBean"
+          :model="queryForm"
           :inline="true"
           @submit.native.prevent
         >
           <el-form-item>
             <el-input
-              v-model.trim="queryForm.queryBean.phone"
+              v-model.trim="queryForm.phone"
               placeholder="手机号码"
-              clearable
-            />
-          </el-form-item>
-          <el-form-item>
-            <el-input
-              v-model.trim="queryForm.queryBean.userName"
-              placeholder="用户名"
               clearable
             />
           </el-form-item>
@@ -56,7 +49,7 @@
       <el-table-column
         show-overflow-tooltip
         prop="userName"
-        label="用户名称"
+        label="真实姓名"
         width="100"
       ></el-table-column>
       <el-table-column
@@ -67,26 +60,36 @@
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="用户ID"
-        prop="userId"
+        label="地产名称"
+        prop="businessEstateName"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="项目名称"
+        prop="projectName"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="审核状态"
+        prop="status"
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
-          <el-button
+          <!-- <el-button
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
-          ></el-button>
+          ></el-button> -->
           <el-button
             type="primary"
             icon="el-icon-set-up"
             @click="handleSet(row)"
           ></el-button>
-          <el-button
+          <!-- <el-button
             type="danger"
             icon="el-icon-delete"
             @click="handleDelete(row)"
-          ></el-button>
+          ></el-button> -->
           <!-- <el-button type="text" >删除</el-button> -->
         </template>
       </el-table-column>
@@ -105,7 +108,7 @@
   </div>
 </template>
 <script>
-  import { getUserList } from '@/api/user'
+  import { getDevelopList } from '@/api/user'
   import SetCompany from './components/SetCompany.vue'
   import DevelopForm from './components/DevelopForm.vue'
   export default {
@@ -122,11 +125,10 @@
         selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
-          pageNum: 1,
-          pageSize: 10,
-          queryBean: {
-            roleId: '3',
-          },
+          // endTime: 'string',
+          phone: '',
+          // startTime: 'string',
+          // status: 0,
         },
       }
     },
@@ -169,22 +171,22 @@
           return false
         }
       },
-      handleSizeChange(val) {
-        this.queryForm.pageSize = val
-        this.fetchData()
-      },
-      handleCurrentChange(val) {
-        this.queryForm.pageNum = val
-        this.fetchData()
-      },
+      // handleSizeChange(val) {
+      //   this.queryForm.pageSize = val
+      //   this.fetchData()
+      // },
+      // handleCurrentChange(val) {
+      //   this.queryForm.pageNum = val
+      //   this.fetchData()
+      // },
       handleQuery() {
-        this.queryForm.pageNum = 1
+        // this.queryForm.pageNum = 1
         this.fetchData()
       },
       async fetchData() {
         this.listLoading = true
         console.log(this.queryForm)
-        const { data } = await getUserList(this.queryForm)
+        const { data } = await getDevelopList(this.queryForm)
         const { body } = data
         this.list = body.data
         this.total = body.totalSize

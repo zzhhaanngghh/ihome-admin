@@ -79,3 +79,12 @@ export function addUserBusinessEstate(data) {
     data,
   })
 }
+
+//
+export function getDevelopList(data) {
+  return request({
+    url: '/developer/getPreviewList',
+    method: 'post',
+    data,
+  })
+}

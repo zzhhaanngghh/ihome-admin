@@ -159,7 +159,7 @@
             // this.handleActions()
             const condition = this.form.module
             const formatData = {}
-            formatData.baseId = '110120119'
+            formatData.baseId = '1'
             if (condition == '2' || condition == '6') {
               let pushData = {}
               if (condition == 2) {
@@ -207,11 +207,11 @@
               this.borderColor = '#F56C6C'
             }
           })
-          if (valid) {
-            this.$baseMessage('submit!', 'success')
-          } else {
-            return false
-          }
+          // if (valid) {
+          //   this.$baseMessage('submit!', 'success')
+          // } else {
+          //   return false
+          // }
         })
       },
     },
