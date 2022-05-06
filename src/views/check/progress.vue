@@ -84,10 +84,20 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
-          <el-button type="primary" size="mini" @click="handlePass(row)">
+          <el-button
+            v-if="row.progressStatus != 3"
+            type="primary"
+            size="mini"
+            @click="handlePass(row)"
+          >
             通 过
           </el-button>
-          <el-button type="danger" size="mini" @click="handleRefuse(row)">
+          <el-button
+            v-if="row.progressStatus != 4"
+            type="danger"
+            size="mini"
+            @click="handleRefuse(row)"
+          >
             不通过
           </el-button>
         </template>
@@ -149,6 +159,8 @@
           case 1:
             return '未上传'
           case 11:
+            return '待审核'
+          case 2:
             return '待审核'
           case 3:
             return '已通过'
