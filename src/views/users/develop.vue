@@ -44,7 +44,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -68,18 +67,31 @@
         label="项目名称"
         prop="projectName"
       ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="审核状态"
-        prop="status"
-      ></el-table-column>
+      <el-table-column show-overflow-tooltip label="审核状态">
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.status == 2
+                ? 'success'
+                : row.status == 3
+                ? 'danger'
+                : row.status == 1
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.status) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
-          <!-- <el-button
+          <el-button
             type="primary"
-            icon="el-icon-edit"
+            icon="el-icon-circle-check"
             @click="handleEdit(row)"
-          ></el-button> -->
+          ></el-button>
           <el-button
             type="primary"
             icon="el-icon-set-up"
@@ -96,7 +108,8 @@
     </el-table>
     <develop-form ref="edit" @fetch-data="fetchData"></develop-form>
     <set-company ref="set" @fetch-data="fetchData"></set-company>
-    <el-pagination
+    <check-developer ref="check" @fetch-data="fetchData"></check-developer>
+    <!-- <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
       :layout="layout"
@@ -104,16 +117,17 @@
       :total="total"
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
-    ></el-pagination>
+    ></el-pagination> -->
   </div>
 </template>
 <script>
   import { getDevelopList } from '@/api/user'
   import SetCompany from './components/SetCompany.vue'
   import DevelopForm from './components/DevelopForm.vue'
+  import CheckDeveloper from './components/CheckDeveloper.vue'
   export default {
     name: 'List',
-    components: { SetCompany, DevelopForm },
+    components: { SetCompany, DevelopForm, CheckDeveloper },
     data() {
       return {
         imgShow: true,
@@ -142,18 +156,25 @@
     },
     mounted() {},
     methods: {
-      setSelectRows(val) {
-        this.selectRows = val
+      getValue(value) {
+        switch (value) {
+          case 1:
+            return '未审核'
+          case 2:
+            return '已通过'
+          case 3:
+            return '未通过'
+        }
       },
       handleEdit(row) {
-        if (row.roleId) {
-          this.$refs['edit'].showEdit(row)
+        if (row) {
+          this.$refs['check'].showEdit(row)
         } else {
-          this.$refs['edit'].showEdit()
+          this.$refs['check'].showEdit()
         }
       },
       handleSet(row) {
-        if (row.roleId) {
+        if (row.id) {
           this.$refs['set'].showEdit(row)
         } else {
           this.$refs['set'].showEdit()
@@ -188,8 +209,8 @@
         console.log(this.queryForm)
         const { data } = await getDevelopList(this.queryForm)
         const { body } = data
-        this.list = body.data
-        this.total = body.totalSize
+        this.list = body
+        // this.total = body.totalSize
         this.$baseNotify('开发商数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false

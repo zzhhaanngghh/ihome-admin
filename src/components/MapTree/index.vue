@@ -219,9 +219,9 @@
             ? this.end_drop
             : data.partLevel === 1
             ? this.root_drops
-            : data.partLevel === 0
-            ? []
             : this.usual_drop
+        //  : data.partLevel === 0
+        // ? []
         return (
           <div style={{ with: '100%' }}>
             {data.partLevel === 1 ? (

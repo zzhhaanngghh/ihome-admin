@@ -88,3 +88,11 @@ export function getDevelopList(data) {
     data,
   })
 }
+
+export function updateStatus(data) {
+  return request({
+    url: '/developer/updateStatus',
+    method: 'post',
+    data,
+  })
+}

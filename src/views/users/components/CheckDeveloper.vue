@@ -9,74 +9,88 @@
       ref="form"
       class="margin-top"
       title="开发商信息"
-      :column="3"
+      :column="2"
       border
       :model="form"
     >
       <el-descriptions-item>
         <template slot="label">
-          <i class="el-icon-document"></i>
-          项目信息
+          <i class="el-icon-user"></i>
+          真实姓名
         </template>
-        {{ form.realEstate.projectName }}
+        <el-tag size="small">{{ form.userName }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
-          <i class="el-icon-collection-tag"></i>
-          房源类型
+          <i class="el-icon-phone-outline"></i>
+          手机号码
         </template>
-        {{ form.realEstate.estateType }}
+        <el-tag size="small">{{ form.phone }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-c-scale-to-original"></i>
-          地产信息
+          地产名称
         </template>
-        {{ form.realEstate.estateName }}
+        <el-tag size="small">{{ form.businessEstateName }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-office-building"></i>
-          楼栋
+          项目名称
         </template>
-        {{ form.realEstate.building }}
+        <el-tag size="small">{{ form.projectName }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
-          <i class="el-icon-school"></i>
-          单元
+          <i class="el-icon-time"></i>
+          创建日期
         </template>
-        {{ form.realEstate.unit }}
+        <el-tag size="small" type="info">{{ form.createTime }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
-          <i class="el-icon-house"></i>
-          房间号
+          <i class="el-icon-time"></i>
+          更新日期
         </template>
-        <el-tag size="small">{{ form.realEstate.num }}</el-tag>
+        <el-tag size="small">{{ form.updateTime }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-location-outline"></i>
-          地址
+          当下状态
         </template>
-        {{ form.realEstate.address }}
+        <el-tag
+          size="small"
+          :type="
+            form.status == 2
+              ? 'success'
+              : form.status == 3
+              ? 'danger'
+              : form.status == 1
+              ? 'info'
+              : 'warning'
+          "
+        >
+          {{ getValue(form.status) }}
+        </el-tag>
       </el-descriptions-item>
     </el-descriptions>
-    <el-input
-      v-model="textarea"
-      type="textarea"
-      :rows="2"
-      placeholder="请输入备注"
-      required
-    >
-      >
-    </el-input>
     <div slot="footer" class="dialog-footer">
-      <el-button type="danger" size="small" @click="confirm(true)">
+      <el-button
+        v-if="form.status == 1"
+        type="danger"
+        size="small"
+        @click="confirm(true)"
+      >
         不通过审核
       </el-button>
-      <el-button type="primary" size="small" @click="confirm(false)">
+      <el-button
+        v-if="form.status == 1"
+        type="primary"
+        size="small"
+        @click="confirm(false)"
+      >
         通过审核
       </el-button>
     </div>
@@ -84,7 +98,7 @@
 </template>
 
 <script>
-  import { reviewRealEstate } from '@/api/house'
+  import { updateStatus } from '@/api/user'
   import { parseTime } from '@/utils/index'
   import _ from 'lodash'
   export default {
@@ -92,54 +106,46 @@
     data() {
       return {
         setStatus: {},
-        textarea: '通过审核',
-        form: {
-          realEstate: {
-            projectName: '',
-            estateName: '',
-            estateType: '',
-            address: '',
-            building: 0,
-            unit: 0,
-            num: 0,
-          },
-        },
+        form: {},
         title: '',
         dialogFormVisible: false,
       }
     },
-    created() {},
     methods: {
-      showEdit(row) {
-        if (!row) {
-          this.title = '添加'
-        } else {
-          this.title = '审核表单'
-          this.setStatus = row
-          this.form = _.cloneDeep(row)
+      getValue(value) {
+        switch (value) {
+          case 1:
+            return '未审核'
+          case 2:
+            return '已通过'
+          case 3:
+            return '未通过'
         }
+      },
+      showEdit(row) {
+        this.title = '审核开发商信息'
+        this.setStatus = row
+        this.form = _.cloneDeep(row)
         this.dialogFormVisible = true
       },
       close() {
         this.dialogFormVisible = false
-        // console.log(this.form.realEstateReview)
         this.$emit('fetch-data')
       },
       async confirm(value) {
-        let _form = this.form.realEstateReview
-        _form.evaluate = this.textarea
-        _form.userId = this.form.userInfo.userId
-        _form.reviewStatus = value ? 3 : 2
+        let _form = {}
+        _form.status = value ? 3 : 2
+        _form.id = this.form.id
         const time = new Date()
-        _form.reviewTime = parseTime(time)
-        const { data } = await reviewRealEstate(_form)
+        _form.updateTime = parseTime(time)
+        const { data } = await updateStatus(_form)
         console.log(data)
         if (data.status === 0) {
           this.dialogFormVisible = false
-          this.setStatus.realEstateReview.reviewStatus = 2
+          this.setStatus.status = 2
           this.$emit('fetch-data')
         } else {
-          this.setStatus.realEstateReview.reviewStatus = 3
+          this.setStatus.status = 3
           if (value) {
             this.$emit('fetch-data')
             this.dialogFormVisible = false
