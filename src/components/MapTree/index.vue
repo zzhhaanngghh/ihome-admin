@@ -15,6 +15,12 @@
       :visible.sync="centerDialogVisible"
       width="40%"
       center
+      @close="
+        () => {
+          centerDialogVisible = false
+          resetForm()
+        }
+      "
     >
       <el-form
         ref="houseInfoForm"
@@ -24,7 +30,7 @@
         label-width="120px"
         label-position="right"
       >
-        <el-form-item label="节点名称">
+        <el-form-item label="添加节点名称">
           <el-input v-model.trim="nodeFormData.newPartName"></el-input>
         </el-form-item>
         <el-form-item label="是否为叶节点">
@@ -39,12 +45,28 @@
             </el-radio>
           </el-radio-group>
         </el-form-item>
+        <el-form-item label="支持绑定功能">
+          <el-checkbox-group v-model="nodeFormData.partAttributeVO.dataTypes">
+            <el-checkbox label="addProgress">进度</el-checkbox>
+            <el-checkbox label="addQuality">质量</el-checkbox>
+            <el-checkbox label="addSecurity">安全</el-checkbox>
+          </el-checkbox-group>
+        </el-form-item>
         <el-form-item label="备注：">
           若设为叶子节点，该节点下不可添加子项
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="centerDialogVisible = false">取 消</el-button>
+        <el-button
+          @click="
+            () => {
+              centerDialogVisible = false
+              resetForm()
+            }
+          "
+        >
+          取 消
+        </el-button>
         <el-button type="primary" @click="addNode">确 定</el-button>
       </span>
     </el-dialog>
@@ -67,7 +89,11 @@
     },
     data() {
       return {
-        nodeFormData: { newPartName: '', newIsLeaf: false },
+        nodeFormData: {
+          newPartName: '',
+          newIsLeaf: false,
+          partAttributeVO: { dataTypes: [] },
+        },
         newIsLeafOptions: [
           {
             label: '是',
@@ -89,22 +115,22 @@
           partLevel: 1,
           sort: 1,
           parentId: '',
-          nodeFormRules: {
-            newPartName: [
-              {
-                required: true,
-                message: '请输入新节点名称',
-                trigger: 'blur',
-              },
-            ],
-            newIsLeaf: [
-              {
-                required: true,
-                message: '请选择是否为叶节点',
-                trigger: 'blur',
-              },
-            ],
-          },
+        },
+        nodeFormRules: {
+          newPartName: [
+            {
+              required: true,
+              message: '请输入新节点名称',
+              trigger: 'blur',
+            },
+          ],
+          newIsLeaf: [
+            {
+              required: true,
+              message: '请选择是否为叶节点',
+              trigger: 'blur',
+            },
+          ],
         },
       }
     },
@@ -119,10 +145,27 @@
     created() {},
 
     methods: {
+      resetForm() {
+        this.nodeFormData = {
+          newPartName: '',
+          newIsLeaf: false,
+          partAttributeVO: { dataTypes: [] },
+        }
+      },
       addNode() {
+        if (this.nodeFormData.partAttributeVO.dataTypes.length == 0) {
+          console.log('未绑定功能')
+          this.$baseMessage('未绑定功能!', 'warning')
+          this.nodeFormData.partAttributeVO.dataTypes = []
+          // return
+        } else {
+          console.log(this.nodeFormData.partAttributeVO)
+          // return
+        }
         let list = _.cloneDeep(this.data)
         this.node.partName = this.nodeFormData.newPartName
         this.node.isLeaf = this.nodeFormData.newIsLeaf
+        this.node.partAttributeVO = this.nodeFormData.partAttributeVO
         //调用add API
         if (this.add_node) {
           this.add_node(this.node).then(() => {
@@ -133,8 +176,7 @@
             })
             // this.$emit('update:data', list)
             this.$baseEventBus.$emit('reload-router-view')
-            this.newPartName = ''
-            this.centerDialogVisible = false
+            this.resetForm()
           })
         }
       },
