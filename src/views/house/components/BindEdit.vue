@@ -18,49 +18,61 @@
           <i class="el-icon-document"></i>
           项目信息
         </template>
-        {{ form.realEstate.projectName }}
+        <el-tag size="small">
+          {{ form.realEstate.projectName }}
+        </el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-collection-tag"></i>
           房源类型
         </template>
-        {{ form.realEstate.estateType }}
+        <el-tag size="small">
+          {{ form.realEstate.estateType }}
+        </el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-c-scale-to-original"></i>
           地产信息
         </template>
-        {{ form.realEstate.estateName }}
+        <el-tag size="small">
+          {{ form.realEstate.estateName }}
+        </el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-office-building"></i>
           楼栋
         </template>
-        {{ form.realEstate.building }}
+        <el-tag size="small" type="success">
+          {{ form.realEstate.building }}
+        </el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-school"></i>
           单元
         </template>
-        {{ form.realEstate.unit }}
+        <el-tag size="small" type="success">
+          {{ form.realEstate.unit }}
+        </el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-house"></i>
           房间号
         </template>
-        <el-tag size="small">{{ form.realEstate.num }}</el-tag>
+        <el-tag size="small" type="success">{{ form.realEstate.num }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-location-outline"></i>
           地址
         </template>
-        {{ form.realEstate.address }}
+        <el-tag size="small" type="info">
+          {{ form.realEstate.address }}
+        </el-tag>
       </el-descriptions-item>
     </el-descriptions>
     <el-input

@@ -72,8 +72,24 @@
         prop="realEstateReview.reviewStatus"
         label="审核状态"
         width="80"
-        :formatter="formatterStatus"
-      ></el-table-column>
+      >
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.realEstateReview.reviewStatus == 2
+                ? 'success'
+                : row.realEstateReview.reviewStatus == 3
+                ? 'danger'
+                : row.realEstateReview.reviewStatus == 1
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.realEstateReview.reviewStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
         prop="realEstateReview.reviewTime"
@@ -141,9 +157,8 @@
     },
     mounted() {},
     methods: {
-      formatterStatus(row) {
-        let status = row.realEstateReview.reviewStatus
-        switch (status) {
+      getValue(value) {
+        switch (value) {
           case 1:
             return '待审核'
           case 2:
@@ -160,7 +175,7 @@
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             // const { msg } = await doDelete({ ids: row.id })
             this.$baseMessage('尚未做删除功能！', 'warning')
-            this.$baseMessage(msg, 'success')
+            // this.$baseMessage(msg, 'success')
             this.fetchData()
           })
         } else {
