@@ -69,9 +69,25 @@
         show-overflow-tooltip
         label="审核状态"
         prop="eventStatus"
-        :formatter="formatterType"
         width="100"
-      ></el-table-column>
+      >
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.eventStatus == 3
+                ? 'success'
+                : row.eventStatus == 4
+                ? 'danger'
+                : row.eventStatus == 1
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.eventStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="开始时间"
@@ -159,9 +175,8 @@
     },
     mounted() {},
     methods: {
-      formatterType(row) {
-        let type = row.eventStatus
-        switch (type) {
+      getValue(value) {
+        switch (value) {
           case 1:
             return '待上传'
           case 2:

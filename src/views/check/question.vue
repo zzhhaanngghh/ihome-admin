@@ -70,7 +70,6 @@ qualityId (string, optional): 质量问题id -->
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -93,9 +92,25 @@ qualityId (string, optional): 质量问题id -->
         show-overflow-tooltip
         label="审核状态"
         prop="issueStatus"
-        :formatter="formatterType"
         width="120"
-      ></el-table-column>
+      >
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.issueStatus == 3
+                ? 'success'
+                : row.issueStatus == 4
+                ? 'danger'
+                : row.issueStatus == 1
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.issueStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="发现时间"
@@ -117,7 +132,7 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
-            v-if="row.progressStatus != 3"
+            v-if="row.progressStatus == 2 || row.progressStatus == 11"
             type="primary"
             size="mini"
             @click="handlePass(row)"
@@ -125,7 +140,7 @@ qualityId (string, optional): 质量问题id -->
             通 过
           </el-button>
           <el-button
-            v-if="row.progressStatus != 4"
+            v-if="row.progressStatus == 2 || row.progressStatus == 11"
             type="danger"
             size="mini"
             @click="handleRefuse(row)"
@@ -207,9 +222,8 @@ qualityId (string, optional): 质量问题id -->
     },
     mounted() {},
     methods: {
-      formatterType(row) {
-        let type = row.issuesStatus
-        switch (type) {
+      getValue(value) {
+        switch (value) {
           case 1:
             return '待上传'
           case 11:
@@ -221,9 +235,6 @@ qualityId (string, optional): 质量问题id -->
           case 4:
             return '未通过'
         }
-      },
-      setSelectRows(val) {
-        this.selectRows = val
       },
       async handlePass(row) {
         let temp = {

@@ -51,7 +51,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -140,9 +139,6 @@
     },
     mounted() {},
     methods: {
-      setSelectRows(val) {
-        this.selectRows = val
-      },
       handleEdit(row) {
         if (row.roleId) {
           this.$refs['edit'].showEdit(row)

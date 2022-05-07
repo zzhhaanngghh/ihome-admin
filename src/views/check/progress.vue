@@ -51,7 +51,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -75,8 +74,24 @@
         show-overflow-tooltip
         label="审核状态"
         prop="progressStatus"
-        :formatter="formatterType"
-      ></el-table-column>
+      >
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.progressStatus == 3
+                ? 'success'
+                : row.progressStatus == 4
+                ? 'danger'
+                : row.progressStatus == 1
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.progressStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="创建时间"
@@ -85,7 +100,7 @@
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
-            v-if="row.progressStatus != 3"
+            v-if="row.progressStatus == 2 || row.progressStatus == 11"
             type="primary"
             size="mini"
             @click="handlePass(row)"
@@ -93,7 +108,7 @@
             通 过
           </el-button>
           <el-button
-            v-if="row.progressStatus != 4"
+            v-if="row.progressStatus == 2 || row.progressStatus == 11"
             type="danger"
             size="mini"
             @click="handleRefuse(row)"
@@ -153,9 +168,8 @@
     mounted() {},
     methods: {
       // progressStatus (integer, optional): 审核状态 1 -未审核 2-通过审核 3-审核失败 ,
-      formatterType(row) {
-        let type = row.progressStatus
-        switch (type) {
+      getValue(value) {
+        switch (value) {
           case 1:
             return '未上传'
           case 11:
@@ -167,9 +181,6 @@
           default:
             return '审核失败'
         }
-      },
-      setSelectRows(val) {
-        this.selectRows = val
       },
       async handlePass(row) {
         let temp = _.cloneDeep(row)

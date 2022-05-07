@@ -44,7 +44,6 @@
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"
-      @selection-change="setSelectRows"
     >
       <el-table-column
         show-overflow-tooltip
@@ -96,12 +95,24 @@
         prop="address"
         label="地址"
       ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        prop="saleStatus"
-        label="销售状态"
-        :formatter="formatterType"
-      ></el-table-column>
+      <el-table-column show-overflow-tooltip prop="saleStatus" label="销售状态">
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.saleStatus == 2
+                ? 'success'
+                : row.saleStatus == 3
+                ? 'danger'
+                : row.saleStatus == 1
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.saleStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column show-overflow-tooltip label="操作">
         <template #default="{ row }">
           <el-button
@@ -247,9 +258,8 @@
         }
         return isRightSize
       },
-      formatterType(row) {
-        let type = row.saleStatus
-        switch (type) {
+      getValue(value) {
+        switch (value) {
           case 1:
             return '未售'
           case 2:
@@ -257,9 +267,6 @@
           case 3:
             return '已售'
         }
-      },
-      setSelectRows(val) {
-        this.selectRows = val
       },
       handleDelete(row) {
         if (row.estateId) {
@@ -269,7 +276,6 @@
             this.fetchData()
           })
         } else {
-          this.$baseMessage('未选中任何行', 'error')
           return false
         }
       },

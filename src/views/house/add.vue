@@ -158,7 +158,6 @@
         :data="list"
         :element-loading-text="elementLoadingText"
         :height="height"
-        @selection-change="setSelectRows"
         @sort-change="tableSortChange"
       >
         <el-table-column
@@ -332,16 +331,6 @@
         this.houseInfoFormData.estateName = row.floorName
         this.houseInfoFormData.businessId = row.floorId
         this.buildingDialogVisible = false
-      },
-      tableSortChange() {
-        const imageList = []
-        this.$refs.tableSort.tableData.forEach((item, index) => {
-          imageList.push(item.img)
-        })
-        this.imageList = imageList
-      },
-      setSelectRows(val) {
-        this.selectRows = val
       },
       async getDefaultData() {
         const { data } = await getProjectList()

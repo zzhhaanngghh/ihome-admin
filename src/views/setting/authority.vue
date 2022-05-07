@@ -46,7 +46,6 @@
       :data="list"
       :height="height"
       :element-loading-text="elementLoadingText"
-      @selection-change="setSelectRows"
     >
       <el-table-column show-overflow-tooltip type="selection"></el-table-column>
       <el-table-column
@@ -154,9 +153,6 @@
           case '5':
             return '管理员'
         }
-      },
-      setSelectRows(val) {
-        this.selectRows = val
       },
       handleEdit(row) {
         console.log(row)

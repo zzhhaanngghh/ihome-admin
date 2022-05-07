@@ -85,9 +85,25 @@
         show-overflow-tooltip
         label="销售状态"
         prop="estateStatus"
-        :formatter="formatterType"
         width="100px"
-      ></el-table-column>
+      >
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.estateStatus == 1
+                ? 'success'
+                : row.estateStatus == 2
+                ? 'danger'
+                : row.estateStatus == 0
+                ? 'info'
+                : 'warning'
+            "
+          >
+            {{ getValue(row.estateStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="300px">
         <template #default="{ row }">
           <!-- <el-button
@@ -154,9 +170,8 @@
     },
     mounted() {},
     methods: {
-      formatterType(row) {
-        let type = row.estateStatus
-        switch (type) {
+      getValue(value) {
+        switch (value) {
           case 0:
             return '未开售'
           case 1:

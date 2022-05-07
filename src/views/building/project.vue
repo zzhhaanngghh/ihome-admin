@@ -331,10 +331,6 @@
           }
         })
       },
-
-      setSelectRows(val) {
-        this.selectRows = val
-      },
       handleAdd() {
         this.form.createTime = parseTime(new Date())
         this.dialogFormVisible = true

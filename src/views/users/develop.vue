@@ -3,15 +3,15 @@
     <el-divider>开发商管理</el-divider>
 
     <vab-query-form>
-      <vab-query-form-left-panel :span="12">
+      <!-- <vab-query-form-left-panel :span="12">
         <el-button icon="el-icon-plus" type="primary" @click="handleEdit">
           添加
-        </el-button>
-        <!-- <el-button icon="el-icon-delete" type="danger" @click="handleDelete">
+        </el-button> -->
+      <!-- <el-button icon="el-icon-delete" type="danger" @click="handleDelete">
           删除
         </el-button> -->
-      </vab-query-form-left-panel>
-      <vab-query-form-right-panel :span="12">
+      <!-- </vab-query-form-left-panel> -->
+      <vab-query-form-left-panel :span="12">
         <el-form
           ref="form"
           :model="queryForm"
@@ -36,7 +36,7 @@
             </el-button>
           </el-form-item>
         </el-form>
-      </vab-query-form-right-panel>
+      </vab-query-form-left-panel>
     </vab-query-form>
     <el-table
       ref="tableSort"

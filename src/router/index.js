@@ -98,7 +98,7 @@ export const asyncRoutes = [
         name: 'UsersDevelop',
         component: () => import('@/views/users/develop'),
         meta: {
-          title: '开发商',
+          title: '开发商审核',
           icon: 'laptop-code',
           permissions: ['admin'],
         },
