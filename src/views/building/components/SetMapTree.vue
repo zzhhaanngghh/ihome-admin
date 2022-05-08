@@ -102,15 +102,14 @@
       },
       async fetchBindTree() {
         let _push_form = {}
-        _push_form.parentId = '1'
+        // _push_form.parentId = '1'
         _push_form.estateId = this.item.estateId
-        const { data } = await getBindSingleData(_push_form)
+        const { data } = await getBindSingleData(1)
         if (data.status === 0) {
           if (data.body.length == 0) {
             this.checkedData = []
             return
           }
-          let temp = []
           for (let index = 0; index < data.body.length; index++) {
             const element = data.body[index]
             if (element.partName == '地产信息') {

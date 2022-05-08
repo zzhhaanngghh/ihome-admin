@@ -45,10 +45,10 @@ export function getBindData(from) {
 }
 // /realEstatePart/getAllByParentIdAndEstateId
 //查询已绑定的节点
-export function getBindSingleData(from) {
+export function getBindSingleData(parentId) {
   return request({
-    url: '/realEstatePart/getPartInfoByParentIdAndEstateId',
+    url: '/realEstatePart/getByParent',
     method: 'get',
-    params: from,
+    params: { parentId: parentId },
   })
 }

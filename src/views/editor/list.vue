@@ -186,7 +186,7 @@
       handleDelete(row) {
         if (row.infoId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { data } = await deleteNew(row.infoId)
+            const { data } = await deleteNew({ infoId: row.infoId })
             if (data.status == 0) {
               this.$baseMessage('删除成功！', 'success')
             } else {

@@ -44,10 +44,10 @@ export function getAllNews(data) {
   })
 }
 
-export function deleteNew(infoId) {
+export function deleteNew(data) {
   return request({
     url: '/realTimeInfo/deleteRealTimeInfo',
-    method: 'get',
-    params: { infoId: infoId },
+    method: 'post',
+    data,
   })
 }

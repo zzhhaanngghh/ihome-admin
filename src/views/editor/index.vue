@@ -49,6 +49,7 @@
 
 <script>
   import vabQuill from '@/plugins/vabQuill'
+  import _constant from '../../config/net.config'
   import {
     modUserAgreement,
     addUserAgreement,
@@ -163,12 +164,10 @@
             if (condition == '2' || condition == '6') {
               let pushData = {}
               if (condition == 2) {
-                pushData.agreementId =
-                  'dnyavfunwtbhhegovkxyxoudbxexnpwhvgovphhvziazblvptgcyuqsetxggoukr'
+                pushData.agreementId = _constant.privacyTreatyId
               }
               if (condition == 6) {
-                pushData.agreementId =
-                  'ihbdwxqmtpgmygmglskcqkbuhyoocpemtoxopweysxzwnlsoggxinukagsmytsrp'
+                pushData.agreementId = _constant.userTreatyId
               }
               pushData.text = this.form.content
               console.log(JSON.stringify(pushData))

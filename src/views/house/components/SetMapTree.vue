@@ -100,9 +100,9 @@
       },
       async fetchBindTree() {
         let _push_form = {}
-        _push_form.parentId = '1'
+        // _push_form.parentId = '1'
         _push_form.estateId = this.item.estateId
-        const { data } = await getBindSingleData(_push_form)
+        const { data } = await getBindSingleData(1)
         if (data.status === 0) {
           if (data.body.length == 0) {
             this.checkedData = []

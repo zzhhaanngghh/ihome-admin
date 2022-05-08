@@ -61,25 +61,25 @@
         prop="createTime"
         label="创建时间"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
+      <!-- <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
-          <!-- <el-button
+          <el-button
             type="primary"
             icon="el-icon-edit"
             @click="handleEdit(row)"
-          ></el-button> -->
-          <!-- <el-button
+          ></el-button>
+          <el-button
             type="primary"
             icon="el-icon-connection"
             @click="handleMapTree(row)"
-          ></el-button> -->
+          ></el-button>
           <el-button
             type="danger"
             icon="el-icon-delete"
             @click="handleDelete(row)"
           ></el-button>
         </template>
-      </el-table-column>
+      </el-table-column> -->
     </el-table>
     <!-- <el-pagination
       :background="background"

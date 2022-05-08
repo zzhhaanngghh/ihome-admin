@@ -427,6 +427,7 @@
         const { data } = await unbindEstate(_push_form)
         if (data.status == 0) {
           this.$baseMessage('解绑成功！', 'success')
+          this.bindBuildingFetchData()
         } else {
           this.$baseMessage(data.message, 'error')
         }
@@ -450,6 +451,7 @@
         const { data } = await unbindEstate(_push_form)
         if (data.status == 0) {
           this.$baseMessage('解绑成功！', 'success')
+          this.fetchData()
         } else {
           this.$baseMessage(data.message, 'error')
         }
