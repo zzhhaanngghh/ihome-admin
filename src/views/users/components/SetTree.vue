@@ -307,7 +307,7 @@
 </template>
 
 <script>
-  import { fetchBuildingList } from '@/api/building'
+  import { fetchBuildingList, unbindEstate } from '@/api/building'
   import { fetchHouseList } from '@/api/house'
   import { getByQuery, addUserBusinessEstate } from '@/api/user'
   export default {
@@ -419,8 +419,17 @@
           this.$baseNotify('绑定数据失败！', '失败', 'error', 'top-right')
         }
       },
-      handleUnbindBuilding(row) {
-        this.$baseMessage('功能待开发', 'warning')
+      async handleUnbindBuilding(row) {
+        let _push_form = {}
+        _push_form.userId = row.userId
+        _push_form.estateId = row.estateId
+        console.log(_push_form)
+        const { data } = await unbindEstate(_push_form)
+        if (data.status == 0) {
+          this.$baseMessage('解绑成功！', 'success')
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
       },
       async handleBindHouse(row) {
         this.byQuery.estateType = 1
@@ -434,8 +443,16 @@
           this.$baseNotify('绑定数据失败！', '失败', 'error', 'top-right')
         }
       },
-      handleUnbindHouse(row) {
-        this.$baseMessage('功能待开发', 'warning')
+      async handleUnbindHouse(row) {
+        let _push_form = {}
+        _push_form.userId = row.userId
+        _push_form.estateId = row.estateId
+        const { data } = await unbindEstate(_push_form)
+        if (data.status == 0) {
+          this.$baseMessage('解绑成功！', 'success')
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
       },
       BuildingHandleSizeChange(val) {
         this.buildingQueryForm.pageSize = val

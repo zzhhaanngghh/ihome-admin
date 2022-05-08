@@ -96,3 +96,11 @@ export function updateStatus(data) {
     data,
   })
 }
+
+export function deleteUser(data) {
+  return request({
+    url: '/user/deleteUserInfo',
+    method: 'post',
+    data,
+  })
+}

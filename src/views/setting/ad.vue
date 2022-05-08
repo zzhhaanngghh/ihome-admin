@@ -2,7 +2,7 @@
   <div class="container">
     <el-card shadow="hover" class="card">
       <el-divider content-position="left">
-        首页广告位配置（备注：小程序会显示最新的5个广告位） TODO：有待改动
+        首页广告位配置（备注：小程序会显示最新的5个广告位）
       </el-divider>
       <select-estate ref="estate" @setAd="setAd"></select-estate>
       <select-new ref="news" @setAd="setAd"></select-new>

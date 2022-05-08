@@ -135,7 +135,7 @@
   </div>
 </template>
 <script>
-  import { fetchBuildingList } from '@/api/building'
+  import { fetchBuildingList, deleteBuildingEstate } from '@/api/building'
   import ExtraInfo from './components/ExtraInfo.vue'
   import SetMapTree from './components/SetMapTree.vue'
   import AddHouseType from './components/AddHouseType.vue'
@@ -194,10 +194,14 @@
       handleDelete(row) {
         if (row.floorId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            //TODO:删除操作
-            // const { msg } = await doDelete({ ids: row.id })
-            // this.$baseMessage('删除成功！', 'success')
-            this.$baseMessage('功能待开发！', 'warning')
+            const { data } = await deleteBuildingEstate({
+              floorId: row.floorId,
+            })
+            if (data.status == 0) {
+              this.$baseMessage('删除成功！', 'success')
+            } else {
+              this.$baseMessage(data.message, 'error')
+            }
             this.fetchData()
           })
         } else {

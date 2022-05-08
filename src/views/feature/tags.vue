@@ -1,13 +1,11 @@
 <template>
   <div class="container">
     <el-card shadow="hover" class="card">
-      <el-divider content-position="left">地产户型标签</el-divider>
+      <el-divider content-position="left">户型标签</el-divider>
       <el-tag
         v-for="tag in houseTags"
         :key="tag.constantId"
-        closable
         :disable-transitions="false"
-        @close="handleClose(tag)"
       >
         {{ tag.constantValue }}
       </el-tag>
@@ -30,14 +28,12 @@
       </el-button>
     </el-card>
     <el-card shadow="hover" class="card">
-      <el-divider content-position="left">地产信息标签</el-divider>
+      <el-divider content-position="left">地产标签</el-divider>
       <el-tag
         v-for="tag in buildingTags"
         :key="tag.constantId"
         type="success"
-        closable
         :disable-transitions="false"
-        @close="handleClose1(tag)"
       >
         {{ tag.constantValue }}
       </el-tag>
@@ -60,13 +56,11 @@
       </el-button>
     </el-card>
     <el-card shadow="hover" class="card">
-      <el-divider content-position="left">招募令技能管理</el-divider>
+      <el-divider content-position="left">招募令技能</el-divider>
       <el-tag
         v-for="tag in dynamicTags2"
         :key="tag.skillId"
-        closable
         :disable-transitions="false"
-        @close="handleClose2(tag)"
       >
         {{ tag.skillName }}
       </el-tag>
@@ -84,13 +78,11 @@
       </el-button>
     </el-card>
     <el-card shadow="hover" class="card">
-      <el-divider content-position="left">户型类型管理</el-divider>
+      <el-divider content-position="left">户型管理</el-divider>
       <el-tag
         v-for="tag in houseTypes"
         :key="tag.typeId"
-        closable
         :disable-transitions="false"
-        @close="handleHouseTypeClose(tag)"
       >
         {{ tag.typeName }}
       </el-tag>
@@ -144,10 +136,6 @@
       this.fetchHouseTypeData()
     },
     methods: {
-      handleClose2(tag) {
-        this.dynamicTags2.splice(this.dynamicTags2.indexOf(tag), 1)
-      },
-
       showInput2() {
         this.inputVisible2 = true
         this.$nextTick((_) => {
@@ -212,13 +200,6 @@
           this.fetchSkillData()
         }
       },
-      handleClose(tag) {
-        this.houseTags.splice(this.houseTags.indexOf(tag), 1)
-      },
-      handleHouseTypeClose(tag) {
-        this.houseTypes.splice(this.houseTypes.indexOf(tag), 1)
-      },
-
       showHouseTagsInput() {
         this.houseTagsVisible = true
         this.$nextTick((_) => {
@@ -234,10 +215,6 @@
         this.houseTagsVisible = false
         this.inputHouseTag = ''
       },
-      handleClose1(tag) {
-        this.buildingTags.splice(this.buildingTags.indexOf(tag), 1)
-      },
-
       showBuildingTagInput() {
         this.inputBuildingTagsVisible = true
         this.$nextTick((_) => {

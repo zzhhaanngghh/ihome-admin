@@ -84,6 +84,7 @@
             @click="handleEdit(row)"
           ></el-button> -->
           <el-button
+            v-if="row.roleId != 5"
             type="danger"
             icon="el-icon-delete"
             @click="handleDelete(row)"
@@ -105,7 +106,7 @@
   </div>
 </template>
 <script>
-  import { getUserList } from '@/api/user'
+  import { getUserList, deleteUser } from '@/api/user'
   import store from '@/store'
   export default {
     name: 'List',
@@ -170,13 +171,15 @@
       handleDelete(row) {
         if (row.userId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            //TODO:删除用户
-            // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('功能待开发', 'warning')
+            const { data } = await deleteUser({ userId: row.userId })
+            if (data.status == 0) {
+              this.$baseMessage('删除成功！', 'success')
+            } else {
+              this.$baseMessage(data.message, 'error')
+            }
             this.fetchData()
           })
         } else {
-          this.$baseMessage('未选中任何行', 'error')
           return false
         }
       },

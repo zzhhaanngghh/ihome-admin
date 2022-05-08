@@ -88,3 +88,11 @@ export function uploadImage(data) {
     data,
   })
 }
+
+export function deleteHouseEstate(data) {
+  return request({
+    url: '/estateManage/deleteRealEstate',
+    method: 'post',
+    data,
+  })
+}

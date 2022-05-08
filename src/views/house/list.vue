@@ -182,7 +182,7 @@
   </div>
 </template>
 <script>
-  import { fetchHouseList, uploadImage } from '@/api/house'
+  import { fetchHouseList, uploadImage, deleteHouseEstate } from '@/api/house'
   import SetMapTree from './components/SetMapTree.vue'
   import { upload } from '@/api/upload'
 
@@ -271,8 +271,12 @@
       handleDelete(row) {
         if (row.estateId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
+            const { data } = await deleteHouseEstate({ estateId: row.estateId })
+            if (data.status == 0) {
+              this.$baseMessage('删除成功！', 'success')
+            } else {
+              this.$baseMessage(data.message, 'error')
+            }
             this.fetchData()
           })
         } else {

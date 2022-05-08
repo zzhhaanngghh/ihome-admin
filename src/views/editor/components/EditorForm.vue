@@ -182,10 +182,8 @@
             console.log(this.form)
           })
           if (valid) {
-            console.log(this.form)
             if (this.title == '新建资讯') {
-              let formatData = {}
-              formatData = this.form
+              let formatData = this.form
               formatData.browseCount = 0
               formatData.infoId = uuid(32)
               formatData.publisherId = store.getters['user/userId']
@@ -194,10 +192,12 @@
               formatData.publishDate = parseTime(time)
               const { data } = await addNews(this.form)
               console.log(data)
-              if (data.message == '成功') {
-                this.$baseMessage('成功', 'success')
+              if (data.status == 0) {
+                this.$baseMessage('新建资讯成功！', 'success')
                 this.$emit('fetch-data')
                 this.close()
+              } else {
+                this.$baseMessage(data.message, 'error')
               }
             } else {
               return false

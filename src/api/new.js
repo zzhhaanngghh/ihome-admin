@@ -43,3 +43,11 @@ export function getAllNews(data) {
     data,
   })
 }
+
+export function deleteNew(infoId) {
+  return request({
+    url: '/realTimeInfo/deleteRealTimeInfo',
+    method: 'get',
+    params: { infoId: infoId },
+  })
+}

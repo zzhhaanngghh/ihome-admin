@@ -2,12 +2,80 @@
   <div>
     <el-card>
       <div class="ly-tree-container">
-        <el-tree
-          :data="allData"
-          default-expand-all
-          :expand-on-click-node="false"
-          :render-content="render"
-        ></el-tree>
+        <el-col :span="12">
+          <el-tree
+            :data="allData"
+            default-expand-all
+            :expand-on-click-node="false"
+            :render-content="render"
+            @node-click="handleNodeClick"
+          ></el-tree>
+        </el-col>
+        <el-col :span="12">
+          <el-descriptions
+            class="margin-top"
+            title="节点信息"
+            :column="1"
+            border
+            :model="nodeInfo"
+          >
+            <el-descriptions-item>
+              <template slot="label">
+                <i class="el-icon-s-help"></i>
+                节点名称
+              </template>
+              <el-tag size="small">{{ nodeInfo.partName }}</el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item>
+              <template slot="label">
+                <i class="el-icon-s-operation"></i>
+                节点层级
+              </template>
+              <el-tag size="small" type="success">
+                {{ nodeInfo.partLevel }}
+              </el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item>
+              <template slot="label">
+                <i class="el-icon-s-flag"></i>
+                是否为叶节点
+              </template>
+              <el-tag
+                size="small"
+                :type="nodeInfo.isLeaf ? 'danger' : 'success'"
+              >
+                {{ nodeInfo.isLeaf }}
+              </el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item
+              v-if="
+                nodeInfo.partAttributeVO != null &&
+                nodeInfo.partAttributeVO.dataTypes != null
+              "
+            >
+              <template slot="label">
+                <i class="el-icon-s-cooperation"></i>
+                绑定功能
+              </template>
+              <div
+                v-for="(tag, i) in nodeInfo.partAttributeVO.dataTypes"
+                :key="i"
+              >
+                <el-col :span="8">
+                  <el-tag size="small" type="success">
+                    {{
+                      tag == 'addProgress'
+                        ? '进度'
+                        : tag == 'addQuality'
+                        ? '质量'
+                        : '安全'
+                    }}
+                  </el-tag>
+                </el-col>
+              </div>
+            </el-descriptions-item>
+          </el-descriptions>
+        </el-col>
       </div>
     </el-card>
     <el-dialog
@@ -25,7 +93,6 @@
       <el-form
         ref="houseInfoForm"
         :model="nodeFormData"
-        :rules="nodeFormRules"
         size="medium"
         label-width="120px"
         label-position="right"
@@ -116,21 +183,11 @@
           sort: 1,
           parentId: '',
         },
-        nodeFormRules: {
-          newPartName: [
-            {
-              required: true,
-              message: '请输入新节点名称',
-              trigger: 'blur',
-            },
-          ],
-          newIsLeaf: [
-            {
-              required: true,
-              message: '请选择是否为叶节点',
-              trigger: 'blur',
-            },
-          ],
+        nodeInfo: {
+          isLeaf: '',
+          partName: '',
+          partLevel: '',
+          partAttributeVO: { dataTypes: [] },
         },
       }
     },
@@ -145,6 +202,10 @@
     created() {},
 
     methods: {
+      handleNodeClick(data) {
+        this.nodeInfo = data
+        console.log(data)
+      },
       resetForm() {
         this.nodeFormData = {
           newPartName: '',
@@ -153,11 +214,17 @@
         }
       },
       addNode() {
+        if (this.nodeFormData.newPartName == '') {
+          this.$baseMessage('请输入新节点名称!', 'warning')
+          return
+        }
+        // if (condition) {
+        // }
         if (this.nodeFormData.partAttributeVO.dataTypes.length == 0) {
           console.log('未绑定功能')
           this.$baseMessage('未绑定功能!', 'warning')
           this.nodeFormData.partAttributeVO.dataTypes = []
-          // return
+          return
         } else {
           console.log(this.nodeFormData.partAttributeVO)
           // return
@@ -239,7 +306,10 @@
       },
       //添加选择项节点
       handleAddCheckPoint(data) {
+        console.log(this.centerDialogVisible)
         this.centerDialogVisible = true
+        console.log(this.centerDialogVisible)
+
         this.node.parentId = data.partId
         this.node.partId = uuid(32)
         this.node.partLevel = data.partLevel + 1
@@ -261,9 +331,10 @@
             ? this.end_drop
             : data.partLevel === 1
             ? this.root_drops
+            : data.partLevel === 0
+            ? []
             : this.usual_drop
-        //  : data.partLevel === 0
-        // ? []
+
         return (
           <div style={{ with: '100%' }}>
             {data.partLevel === 1 ? (
@@ -334,12 +405,10 @@
           let parentId = current.parentId
           let partLevel = current.partLevel
           let parent = treeMapList[parentId]
-          if (partLevel == 0 && current.partName != '故障类型') {
+          if (partLevel == 0) {
             //根元素
-            current.isLeaf = false
             array.push(current)
           } else if (parent) {
-            current.isLeaf = true
             parent.children
               ? parent.children.push(current)
               : (parent.children = [current])

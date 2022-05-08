@@ -125,8 +125,9 @@
   </div>
 </template>
 <script>
-  import { getAllNews } from '@/api/new'
+  import { getAllNews, deleteNew } from '@/api/new'
   import EditorForm from './components/EditorForm.vue'
+  import _net from '../../config/net.config'
   export default {
     name: 'List',
     components: { EditorForm },
@@ -159,15 +160,14 @@
       }
     },
     computed: {
-      height() {
-        return this.$baseTableHeight()
-      },
-    },
-    computed: {
       transfer(id) {
         return function (id) {
-          return 'https://note.zjut.club/file/download?fileId=' + id
+          console.log(_net.baseURL)
+          return _net.baseURL + '/file/download?fileId=' + id
         }
+      },
+      height() {
+        return this.$baseTableHeight()
       },
     },
     created() {
@@ -186,9 +186,12 @@
       handleDelete(row) {
         if (row.infoId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            // const { msg } = await doDelete({ ids: row.id })
-            // this.$baseMessage(msg, 'success')
-            this.$baseMessage('尚未做删除功能！', 'warning')
+            const { data } = await deleteNew(row.infoId)
+            if (data.status == 0) {
+              this.$baseMessage('删除成功！', 'success')
+            } else {
+              this.$baseMessage(data.message, 'error')
+            }
             this.fetchData()
           })
         }

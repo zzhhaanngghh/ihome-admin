@@ -89,11 +89,7 @@
         this.treeData = res.body
       },
       async addNode(node) {
-        let _node = node
-        if (_node.partLevel == 5) {
-          _node.isLeaf = true
-        }
-        const { data: res } = await addPart(_node)
+        const { data: res } = await addPart(node)
       },
     },
   }

@@ -48,3 +48,19 @@ export function getAllHouse() {
     method: 'get',
   })
 }
+//驻场人员解绑
+export function unbindEstate(data) {
+  return request({
+    url: '/userEstateMap/delete',
+    method: 'post',
+    data,
+  })
+}
+//删除地产
+export function deleteBuildingEstate(data) {
+  return request({
+    url: '/estateManage/deleteBusinessRealEstate',
+    method: 'post',
+    data,
+  })
+}
