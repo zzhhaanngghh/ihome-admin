@@ -55,12 +55,6 @@
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="用户ID"
-        prop="workerSkillName"
-        :formatter="formatterType"
-      ></el-table-column>
-      <el-table-column
-        show-overflow-tooltip
         label="时间"
         prop="freeTime"
       ></el-table-column>
@@ -74,15 +68,15 @@
         label="描述"
         prop="workerDesc"
       ></el-table-column>
-      <!-- <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
-            type="danger"
-            icon="el-icon-delete"
-            @click="handleDelete(row)"
+            type="success"
+            icon="el-icon-s-opportunity"
+            @click="showDetails(row)"
           ></el-button>
         </template>
-      </el-table-column> -->
+      </el-table-column>
     </el-table>
     <el-pagination
       :background="background"
@@ -94,22 +88,15 @@
       @size-change="handleSizeChange"
     ></el-pagination>
     <!-- <table-edit ref="edit">修改表单 </table-edit> -->
+    <want-details ref="details"></want-details>
   </div>
 </template>
 <script>
   import { getWant } from '@/api/wish'
+  import WantDetails from './components/WantDetails.vue'
   export default {
     name: 'List',
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
+    components: { WantDetails },
     data() {
       return {
         imgShow: true,
@@ -118,7 +105,6 @@
         layout: 'total, sizes, prev, pager, next, jumper',
         total: 0,
         background: true,
-        selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
           pageNum: 1,
@@ -137,6 +123,12 @@
     },
     mounted() {},
     methods: {
+      showDetails(row) {
+        if (row) {
+          this.$refs['details'].showEdit(row)
+        } else {
+        }
+      },
       formatterType(row) {
         return row.workerSkillName.toString()
       },
@@ -169,6 +161,8 @@
         this.listLoading = true
         const { data } = await getWant(this.queryForm)
         const { body } = data
+        console.log(body.data)
+
         this.list = body.data
         this.total = body.totalSize
         this.$baseNotify('数据获取完毕！', '成功', 'success', 'top-right')

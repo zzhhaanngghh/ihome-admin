@@ -38,7 +38,7 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="项目名称" prop="projectName">
             <el-select
               v-model.trim="houseInfoFormData.projectName"
@@ -54,7 +54,7 @@
               </div>
             </el-select>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="住址" prop="address">
             <el-input
@@ -217,7 +217,7 @@
         buildingDialogVisible: false,
         houseInfoFormData: {
           building: 0,
-          projectName: '',
+          // projectName: '',
           address: '',
           estateName: '',
           estateId: '',
@@ -235,13 +235,13 @@
               trigger: 'blur',
             },
           ],
-          projectName: [
-            {
-              required: true,
-              message: '请输入项目名称',
-              trigger: 'blur',
-            },
-          ],
+          // projectName: [
+          //   {
+          //     required: true,
+          //     message: '请输入项目名称',
+          //     trigger: 'blur',
+          //   },
+          // ],
           address: [
             {
               required: true,

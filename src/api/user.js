@@ -104,3 +104,11 @@ export function deleteUser(data) {
     data,
   })
 }
+
+export function deleteDeveloperInfo(data) {
+  return request({
+    url: '/developer/deleteDeveloperInfo',
+    method: 'post',
+    data,
+  })
+}

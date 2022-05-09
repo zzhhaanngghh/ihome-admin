@@ -197,13 +197,21 @@
         this.$refs['houseTypeForm'].validate(async (valid) => {
           if (valid) {
             const { data } = await addHouseType(item)
-            this.$baseMessage(data.message, 'success')
-            this.$emit('fetch-data')
-            this.Houses.push({
-              value: this.houseTypeIds[this.houseTypeForm.houseTypeId].typeName,
-              key: Date.now(),
-            })
-            this.closeHouseType()
+            if (data.status == 0) {
+              // this.Houses.push({
+              //   value:
+              //     this.houseTypeIds[this.houseTypeForm.houseTypeId].typeName,
+              //   key: Date.now(),
+              // })
+
+              this.$baseMessage('新建成功！', 'success')
+              this.getBindHouseType()
+              this.dialogHouseTypeVisible = false
+
+              // this.closeHouseType()
+            } else {
+              this.$message.error(data.message)
+            }
           } else {
             return false
           }
@@ -234,6 +242,7 @@
         if (data.status === 0) {
           if (data.body.length != 0) {
             let _array = data.body
+            this.Houses = []
             for (let index = 0; index < _array.length; index++) {
               let item = {}
               item.value = _array[index].houseTypeNme
@@ -246,6 +255,7 @@
         if (row) {
           this.title = '户型配置'
           this.show = true
+          this.Houses = []
           this.buildingVo = Object.assign({}, row)
           this.extraForm.estateId = row.floorId
           this.fetchBuildingTagData()
@@ -268,8 +278,8 @@
         }
       },
       closeHouseType() {
-        this.$refs['houseTypeForm'].resetFields()
         this.dialogHouseTypeVisible = false
+        // this.$refs['houseTypeForm'].resetFields()
         this.houseTypeForm = {
           businessRealEstateId: '',
           constructionArea: 0,

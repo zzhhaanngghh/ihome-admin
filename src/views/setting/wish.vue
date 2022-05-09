@@ -57,7 +57,6 @@
         show-overflow-tooltip
         label="愿望"
         prop="wish"
-        :formatter="formatterType"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -74,15 +73,15 @@
         label="描述"
         prop="wishDesc"
       ></el-table-column>
-      <!-- <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
-            type="danger"
-            icon="el-icon-delete"
-            @click="handleDelete(row)"
+            type="success"
+            icon="el-icon-s-opportunity"
+            @click="showDetails(row)"
           ></el-button>
         </template>
-      </el-table-column> -->
+      </el-table-column>
     </el-table>
     <el-pagination
       :background="background"
@@ -94,22 +93,15 @@
       @size-change="handleSizeChange"
     ></el-pagination>
     <!-- <table-edit ref="edit">修改表单 </table-edit> -->
+    <wish-details ref="details"></wish-details>
   </div>
 </template>
 <script>
-  import { getWant } from '@/api/wish'
+  import { getWish } from '@/api/wish'
+  import WishDetails from './components/WishDetails.vue'
   export default {
     name: 'List',
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
+    components: { WishDetails },
     data() {
       return {
         imgShow: true,
@@ -118,7 +110,6 @@
         layout: 'total, sizes, prev, pager, next, jumper',
         total: 0,
         background: true,
-        selectRows: '',
         elementLoadingText: '正在加载...',
         queryForm: {
           pageNum: 1,
@@ -137,17 +128,23 @@
     },
     mounted() {},
     methods: {
-      handleDelete(row) {
-        if (row.userId) {
-          this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            //TODO:删除用户
-            // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('功能待开发', 'warning')
-            this.fetchData()
-          })
+      // handleDelete(row) {
+      //   if (row.userId) {
+      //     this.$baseConfirm('你确定要删除当前项吗', null, async () => {
+      //       //TODO:删除用户
+      //       // const { msg } = await doDelete({ ids: row.id })
+      //       this.$baseMessage('功能待开发', 'warning')
+      //       this.fetchData()
+      //     })
+      //   } else {
+      //     this.$baseMessage('未选中任何行', 'error')
+      //     return false
+      //   }
+      // },
+      showDetails(row) {
+        if (row) {
+          this.$refs['details'].showEdit(row)
         } else {
-          this.$baseMessage('未选中任何行', 'error')
-          return false
         }
       },
       handleSizeChange(val) {
@@ -164,7 +161,7 @@
       },
       async fetchData() {
         this.listLoading = true
-        const { data } = await getWant(this.queryForm)
+        const { data } = await getWish(this.queryForm)
         const { body } = data
         this.list = body.data
         this.total = body.totalSize

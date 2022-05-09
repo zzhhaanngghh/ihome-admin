@@ -106,7 +106,7 @@
   </div>
 </template>
 <script>
-  import { getUserList, deleteUser } from '@/api/user'
+  import { getUserList, deleteUser, deleteDeveloperInfo } from '@/api/user'
   import store from '@/store'
   export default {
     name: 'List',
@@ -168,12 +168,27 @@
       // handleEdit(row) {
       //   this.$refs['edit'].showEdit(row)
       // },
+      async deleteDevelopRecord(_phone) {
+        const { data: res } = await deleteDeveloperInfo({
+          phone: _phone,
+        })
+        if (res.status == 0) {
+          this.$baseMessage('删除开发商成功！', 'success')
+        } else {
+          this.$baseMessage(res.message, 'error')
+        }
+      },
       handleDelete(row) {
         if (row.userId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
             const { data } = await deleteUser({ userId: row.userId })
             if (data.status == 0) {
-              this.$baseMessage('删除成功！', 'success')
+              if (row.roleId == 3) {
+                this.deleteDevelopRecord(row.phone)
+                //开发商删除对应审核记录
+              } else {
+                this.$baseMessage('删除成功！', 'success')
+              }
             } else {
               this.$baseMessage(data.message, 'error')
             }

@@ -356,12 +356,14 @@
       // 保存额外信息
       save() {
         if (this.extraForm.tags.length == 0) {
-          this.$baseMessage('请上传样图', 'error')
-          return 0
+          this.$baseMessage('请选择地产标签', 'error')
+          return
         } else if (this.extraForm.priceMax == 0) {
           this.$baseMessage('最高价不能为0', 'error')
+          return
         } else if (this.extraForm.priceMin == 0) {
           this.$baseMessage('最低价不能为0', 'error')
+          return
         }
         this.$refs['extraForm'].validate(async (valid) => {
           if (valid) {
