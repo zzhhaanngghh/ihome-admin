@@ -61,6 +61,9 @@ const actions = {
   },
   async login({ commit }, userInfo) {
     const { data } = await login(userInfo)
+    if (data.status !== 0) {
+      Vue.prototype.$baseMessage(data.message, 'error')
+    }
     console.log(data)
     // if (data.status === 0) {
     const { body } = data
