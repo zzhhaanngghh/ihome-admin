@@ -8,10 +8,21 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <el-input
-            v-model.trim="queryForm.queryBean.partId"
-            placeholder="进度ID"
-          />
+          <!-- <el-select
+            v-model.trim="queryForm.queryBean.progressStatus"
+            multiple
+            collapse-tags
+            :style="{ width: '100%' }"
+            placeholder="请选择审核状态"
+            clearable
+          >
+            <el-option
+              v-for="item in options"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            ></el-option>
+          </el-select> -->
         </el-form-item>
         <el-form-item>
           <el-date-picker
@@ -143,6 +154,28 @@
         background: true,
         selectRows: '',
         elementLoadingText: '正在加载...',
+        options: [
+          {
+            value: 1,
+            label: '待上传',
+          },
+          {
+            value: 11,
+            label: '已上传',
+          },
+          {
+            value: 2,
+            label: '待审核',
+          },
+          {
+            value: 3,
+            label: '已通过',
+          },
+          {
+            value: 4,
+            label: '未通过',
+          },
+        ],
         queryForm: {
           pageNum: 1,
           pageSize: 10,

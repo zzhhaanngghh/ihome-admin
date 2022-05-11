@@ -102,10 +102,20 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
-          <el-button type="primary" size="mini" @click="handlePass(row)">
+          <el-button
+            v-if="row.eventStatus == 2"
+            type="primary"
+            size="mini"
+            @click="handlePass(row)"
+          >
             通 过
           </el-button>
-          <el-button type="danger" size="mini" @click="handleRefuse(row)">
+          <el-button
+            v-if="row.eventStatus == 2"
+            type="danger"
+            size="mini"
+            @click="handleRefuse(row)"
+          >
             不通过
           </el-button>
         </template>
@@ -223,7 +233,7 @@
           temp.type = Number(this.queryForm.type)
         }
         this.listLoading = true
-        temp.rootPartId = '-1'
+        temp.rootPartId = '1'
         const { data } = await getEventList(temp)
         const { body } = data
         this.list = body

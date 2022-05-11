@@ -5,7 +5,7 @@ estimatedProcessingTime (string, optional): 预计处理时间 ,
 faultId (string, optional): 问题类别 ,
 handlerUserId (string, optional): 处理人id ,
 issueImages (string, optional): 图片信息 ,
-issueStatus (integer, optional): 0-待上传 1-未审核 2-已通过 3-未通过 ,
+issuesStatus (integer, optional): 0-待上传 1-未审核 2-已通过 3-未通过 ,
 issueTags (string, optional),
 issuesDesc (string, optional): 问题描述 ,
 issuesType (integer, optional): 1-质量问题 2-安全问题 ,
@@ -22,8 +22,8 @@ qualityId (string, optional): 质量问题id -->
       >
         <el-form-item>
           <el-input
-            v-model.trim="queryForm.queryBean.faultId"
-            placeholder="问题id"
+            v-model.trim="queryForm.queryBean.handlerUserId"
+            placeholder="处理人"
           />
         </el-form-item>
         <el-form-item>
@@ -91,23 +91,23 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column
         show-overflow-tooltip
         label="审核状态"
-        prop="issueStatus"
+        prop="issuesStatus"
         width="120"
       >
         <template #default="{ row }">
           <el-tag
             size="small"
             :type="
-              row.issueStatus == 3
+              row.issuesStatus == 3
                 ? 'success'
-                : row.issueStatus == 4
+                : row.issuesStatus == 4
                 ? 'danger'
-                : row.issueStatus == 1
+                : row.issuesStatus == 1
                 ? 'info'
                 : 'warning'
             "
           >
-            {{ getValue(row.issueStatus) }}
+            {{ getValue(row.issuesStatus) }}
           </el-tag>
         </template>
       </el-table-column>
@@ -132,7 +132,7 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
-            v-if="row.progressStatus == 2 || row.progressStatus == 11"
+            v-if="row.issuesStatus == 2 || row.issuesStatus == 11"
             type="primary"
             size="mini"
             @click="handlePass(row)"
@@ -140,7 +140,7 @@ qualityId (string, optional): 质量问题id -->
             通 过
           </el-button>
           <el-button
-            v-if="row.progressStatus == 2 || row.progressStatus == 11"
+            v-if="row.issuesStatus == 2 || row.issuesStatus == 11"
             type="danger"
             size="mini"
             @click="handleRefuse(row)"
@@ -174,17 +174,17 @@ qualityId (string, optional): 质量问题id -->
     data() {
       return {
         options: [
-          // {
-          //   value: 1,
-          //   label: '待上传',
-          // },
+          {
+            value: 1,
+            label: '待上传',
+          },
           {
             value: 11,
             label: '已上传',
           },
           {
             value: 2,
-            label: '未审核',
+            label: '待审核',
           },
           {
             value: 3,

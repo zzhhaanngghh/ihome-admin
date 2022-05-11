@@ -73,16 +73,16 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
-      {
-        path: 'suggest',
-        name: 'UsersSuggest',
-        component: () => import('@/views/users/suggest'),
-        meta: {
-          title: '用户建议',
-          icon: 'hands-helping',
-          permissions: ['admin'],
-        },
-      },
+      // {
+      //   path: 'suggest',
+      //   name: 'UsersSuggest',
+      //   component: () => import('@/views/users/suggest'),
+      //   meta: {
+      //     title: '用户建议',
+      //     icon: 'hands-helping',
+      //     permissions: ['admin'],
+      //   },
+      // },
       {
         path: 'resident',
         name: 'UsersResident',
