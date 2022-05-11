@@ -219,12 +219,12 @@
       defaultChecked: {
         immediate: true,
         handler(val, oldVal) {
-          if (
-            oldVal &&
-            val.length === oldVal.length &&
-            val.every((item) => oldVal.indexOf(item) > -1)
-          )
-            return
+          // if (
+          //   oldVal &&
+          //   val.length === oldVal.length &&
+          //   val.every((item) => oldVal.indexOf(item) > -1)
+          // )
+          //   return
           const checked = []
           const checkableDataKeys = this.getAllChecked(this.checkableData)
           val.forEach((item) => {

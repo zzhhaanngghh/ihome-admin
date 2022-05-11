@@ -62,10 +62,10 @@
         }
       },
       getCheckedNodes() {
-        console.log(this.$refs.tree.getCheckedNodes())
+        // console.log(this.$refs.tree.getCheckedNodes())
       },
       getCheckedKeys() {
-        console.log(this.$refs.tree.getCheckedKeys())
+        // console.log(this.$refs.tree.getCheckedKeys())
       },
       setCheckedNodes() {
         this.$refs.tree.setCheckedNodes()
@@ -81,7 +81,6 @@
       },
       showEdit(row) {
         if (!row) {
-          console.log('未选择对应row')
         } else {
           this.title = '绑定映射树'
           this.item.estateId = row
@@ -118,7 +117,6 @@
         } else {
           this.$baseMessage(data.message, 'error')
         }
-        console.log(_push_form)
         const { data: res } = await getBindData(_push_form)
         if (res.status === 0) {
           if (res.body.length == 0) {
@@ -133,6 +131,7 @@
           this.checkedData = temp
           this.$nextTick(() => {
             console.log('nextTick')
+            console.log(this.checkedData)
             this.$refs['tree'].addToRight()
           })
         } else {
