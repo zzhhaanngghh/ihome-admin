@@ -65,6 +65,31 @@
         </template>
         <el-tag size="small" type="success">{{ form.realEstate.num }}</el-tag>
       </el-descriptions-item>
+
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-location-outline"></i>
+          审核状态
+        </template>
+        <el-tag
+          size="small"
+          :type="
+            form.realEstateReview.reviewStatus == 1
+              ? 'info'
+              : form.realEstateReview.reviewStatus == 2
+              ? 'success'
+              : 'error'
+          "
+        >
+          {{
+            form.realEstateReview.reviewStatus == 1
+              ? '待审核'
+              : form.realEstateReview.reviewStatus == 2
+              ? '已通过'
+              : '未通过'
+          }}
+        </el-tag>
+      </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-location-outline"></i>
@@ -81,14 +106,25 @@
       :rows="2"
       placeholder="请输入备注"
       required
+      :disabled="form.realEstateReview.reviewStatus != 1"
     >
       >
     </el-input>
     <div slot="footer" class="dialog-footer">
-      <el-button type="danger" size="small" @click="confirm(true)">
+      <el-button
+        v-if="form.realEstateReview.reviewStatus == 1"
+        type="danger"
+        size="small"
+        @click="confirm(true)"
+      >
         不通过审核
       </el-button>
-      <el-button type="primary" size="small" @click="confirm(false)">
+      <el-button
+        v-if="form.realEstateReview.reviewStatus == 1"
+        type="primary"
+        size="small"
+        @click="confirm(false)"
+      >
         通过审核
       </el-button>
     </div>

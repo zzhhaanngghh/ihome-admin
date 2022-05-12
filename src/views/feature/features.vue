@@ -29,7 +29,7 @@
           },
           {
             op: 'rename',
-            value: '重命名',
+            value: '编辑',
           },
           {
             op: 'rm',
@@ -39,7 +39,7 @@
         houseDrops: [
           {
             op: 'rename',
-            value: '重命名',
+            value: '编辑',
           },
           {
             op: 'rm',
@@ -78,11 +78,8 @@
         const { data: res } = await deleteById(push)
       },
       async rename(item) {
-        let updateData = {
-          partId: item.partId,
-          partName: item.partName,
-        }
-        const { data: res } = await updatePart(updateData)
+        console.log(item)
+        const { data: res } = await updatePart(item)
       },
       async fetchTree() {
         const { data: res } = await getAllPart()

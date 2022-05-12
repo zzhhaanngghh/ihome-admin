@@ -51,12 +51,12 @@
         prop="base.renovationCondition"
         width="100px"
       ></el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="预售证"
         prop="base.preSaleCertificate"
         width="200px"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="建筑类别"

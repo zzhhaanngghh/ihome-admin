@@ -79,7 +79,7 @@
       </div>
     </el-card>
     <el-dialog
-      title="添加新节点"
+      :title="nodeTitle"
       :visible.sync="centerDialogVisible"
       width="40%"
       center
@@ -97,7 +97,7 @@
         label-width="120px"
         label-position="right"
       >
-        <el-form-item label="添加节点名称">
+        <el-form-item label="节点名称">
           <el-input v-model.trim="nodeFormData.newPartName"></el-input>
         </el-form-item>
         <el-form-item label="是否为叶节点">
@@ -106,7 +106,7 @@
               v-for="(item, index) in newIsLeafOptions"
               :key="index"
               :label="item.value"
-              :disabled="item.disabled"
+              :disabled="opType == 'edit'"
             >
               {{ item.label }}
             </el-radio>
@@ -134,7 +134,12 @@
         >
           取 消
         </el-button>
-        <el-button type="primary" @click="addNode">确 定</el-button>
+        <el-button v-if="opType == 'add'" type="primary" @click="addNode">
+          确 定
+        </el-button>
+        <el-button v-if="opType == 'edit'" type="primary" @click="editNode">
+          修 改
+        </el-button>
       </span>
     </el-dialog>
   </div>
@@ -156,6 +161,8 @@
     },
     data() {
       return {
+        opType: '',
+        nodeTitle: '',
         nodeFormData: {
           newPartName: '',
           newIsLeaf: false,
@@ -250,19 +257,34 @@
       cancel() {
         this.currentId = ''
       },
-      ok(data) {
+      editNode(data) {
+        if (this.nodeFormData.newPartName == '') {
+          this.$baseMessage('请输入节点名称!', 'warning')
+          return
+        }
+        if (this.nodeFormData.partAttributeVO.dataTypes.length == 0) {
+          this.$baseMessage('未绑定功能!', 'warning')
+          this.nodeFormData.partAttributeVO.dataTypes = []
+          return
+        } else {
+          console.log(this.nodeFormData.partAttributeVO)
+          // return
+        }
         let list = _.cloneDeep(this.data)
-        let item = list.find((l) => l.partId == data.partId)
-        item.partName = this.currenContent
-
+        // let item = list.find((l) => l.partId == data.partId)
+        // item.partName = this.currenContent
+        this.node.partName = this.nodeFormData.newPartName
+        this.node.isLeaf = this.nodeFormData.newIsLeaf
+        this.node.partAttributeVO = this.nodeFormData.partAttributeVO
         if (this.rename) {
-          this.rename(item).then(() => {
+          this.rename(this.node).then(() => {
             this.$emit('update:data', list)
             this.$message({
               type: 'success',
               message: '修改成功!',
-            }),
-              (this.currentId = '')
+            })
+            this.$baseEventBus.$emit('reload-router-view')
+            this.resetForm()
           })
         }
       },
@@ -301,19 +323,25 @@
           })
       },
       handleRename(data) {
-        this.currenContent = data.partName
-        this.currentId = data.partId
+        this.nodeTitle = '修改节点'
+        this.opType = 'edit'
+        this.nodeFormData.newIsLeaf = data.isLeaf
+        this.nodeFormData.newPartName = data.partName
+        this.nodeFormData.partAttributeVO = data.partAttributeVO
+        this.centerDialogVisible = true
+        this.node = data
+        // this.currenContent = data.partName
+        // this.currentId = data.partId
       },
       //添加选择项节点
       handleAddCheckPoint(data) {
-        console.log(this.centerDialogVisible)
-        this.centerDialogVisible = true
-        console.log(this.centerDialogVisible)
-
+        this.nodeTitle = '添加新节点'
+        this.opType = 'add'
         this.node.parentId = data.partId
         this.node.partId = uuid(32)
         this.node.partLevel = data.partLevel + 1
         this.node.sort = 1
+        this.centerDialogVisible = true
       },
       handleCommand(data, value) {
         console.log(value)
@@ -352,6 +380,7 @@
               <el-input
                 value={this.currenContent}
                 on-input={this.handleInput}
+                class="rename"
               ></el-input>
             ) : (
               data.partName
@@ -375,7 +404,10 @@
               </el-dropdown>
             ) : (
               <span style="float:'right'">
-                <el-button type="text" on-click={this.ok.bind(this, data)}>
+                <el-button
+                  type="text"
+                  on-click={this.editNode.bind(this, data)}
+                >
                   确认
                 </el-button>
                 <el-button type="text" on-click={this.cancel}>
@@ -431,8 +463,13 @@
     .el-tree-node_content {
       height: 32px;
     }
-    .el-input {
-      width: 50%;
-    }
+    // .el-input.el-input--small {
+    //   // width: 50%;
+
+    //   .el-input__inner {
+    //     width: 1000px;
+    //     z-index: 999;
+    //   }
+    // }
   }
 </style>

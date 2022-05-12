@@ -104,8 +104,18 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="180px">
         <template #default="{ row }">
-          <el-button type="text" @click="handleEdit(row)">审核</el-button>
-          <el-button type="text" @click="handleDelete(row)">删除</el-button>
+          <el-button
+            type="primary"
+            icon="el-icon-circle-check"
+            @click="handleEdit(row)"
+          ></el-button>
+          <!-- <el-button type="text" @click="handleEdit(row)">审核</el-button> -->
+          <el-button
+            type="danger"
+            icon="el-icon-delete"
+            @click="handleDelete(row)"
+          ></el-button>
+          <!-- <el-button type="text" @click="handleDelete(row)">删除</el-button> -->
         </template>
       </el-table-column>
     </el-table>

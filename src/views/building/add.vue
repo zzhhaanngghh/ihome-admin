@@ -4,7 +4,7 @@
       ref="buildingInfoForm"
       :model="formatFormData"
       size="small"
-      label-width="100px"
+      label-width="200px"
       label-position="right"
     >
       <el-card class="card-form" shadow="hover">
@@ -48,7 +48,7 @@
             </el-radio-group>
           </el-form-item>
         </el-col>
-        <el-col :span="6">
+        <!-- <el-col :span="6">
           <el-form-item label="物业类型" prop="propertyType">
             <el-input
               v-model.trim="formatFormData.base.propertyType"
@@ -57,17 +57,8 @@
               :style="{ width: '100%' }"
             ></el-input>
           </el-form-item>
-        </el-col>
-        <el-col :span="6">
-          <el-form-item label="建筑类别" prop="buildingCategory">
-            <el-input
-              v-model.trim="formatFormData.base.buildingCategory"
-              placeholder="请输入建筑类别"
-              clearable
-              :style="{ width: '100%' }"
-            ></el-input>
-          </el-form-item>
-        </el-col>
+        </el-col> -->
+
         <el-col :span="12">
           <el-form-item label="售楼地址" prop="salesAddress">
             <el-input
@@ -78,7 +69,7 @@
             ></el-input>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <!-- <el-col :span="12">
           <el-form-item label="预售证" prop="preSaleCertificate">
             <el-input
               v-model.trim="formatFormData.base.preSaleCertificate"
@@ -87,7 +78,7 @@
               :style="{ width: '100%' }"
             ></el-input>
           </el-form-item>
-        </el-col>
+        </el-col> -->
         <el-col :span="12">
           <el-form-item label="项目地址" prop="address">
             <el-input
@@ -103,6 +94,16 @@
             <el-input
               v-model.trim="formatFormData.floorName"
               placeholder="请输入地产名称"
+              clearable
+              :style="{ width: '100%' }"
+            ></el-input>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="建筑类别" prop="buildingCategory">
+            <el-input
+              v-model.trim="formatFormData.base.buildingCategory"
+              placeholder="请输入建筑类别"
               clearable
               :style="{ width: '100%' }"
             ></el-input>
@@ -172,7 +173,7 @@
       </el-card>
       <el-card class="card-form" shadow="hover">
         <el-divider>销售信息</el-divider>
-        <el-col :span="6">
+        <el-col :span="8">
           <el-form-item label="开发商" prop="developerName">
             <el-input
               v-model.trim="formatFormData.sellInfo.developerName"
@@ -183,7 +184,7 @@
             ></el-input>
           </el-form-item>
         </el-col>
-        <el-col :span="6">
+        <el-col :span="8">
           <el-form-item label="建筑面积(平方米)" prop="floorSpace">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.floorSpace"
@@ -195,7 +196,7 @@
             ></el-input-number>
           </el-form-item>
         </el-col>
-        <el-col :span="6">
+        <el-col :span="8">
           <el-form-item label="绿化率(%)" prop="greeningRate">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.greeningRate"
@@ -206,19 +207,8 @@
             ></el-input-number>
           </el-form-item>
         </el-col>
-        <el-col :span="6">
-          <el-form-item label="占地面积(平方米)" prop="constructionArea">
-            <el-input-number
-              v-model.trim="formatFormData.sellInfo.constructionArea"
-              placeholder="请输入占地面积"
-              clearable
-              :step="100"
-              :min="0"
-              :style="{ width: '100%' }"
-            ></el-input-number>
-          </el-form-item>
-        </el-col>
-        <el-col :span="6">
+
+        <el-col :span="8">
           <el-form-item label="户数" prop="houseHoldsNum">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.houseHoldsNum"
@@ -230,7 +220,7 @@
             ></el-input-number>
           </el-form-item>
         </el-col>
-        <el-col :span="6">
+        <el-col :span="8">
           <el-form-item label="产权" prop="property">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.property"
@@ -243,7 +233,19 @@
             ></el-input-number>
           </el-form-item>
         </el-col>
-        <el-col :span="6">
+        <el-col :span="8">
+          <el-form-item label="占地面积(平方米)" prop="constructionArea">
+            <el-input-number
+              v-model.trim="formatFormData.sellInfo.constructionArea"
+              placeholder="请输入占地面积"
+              clearable
+              :step="100"
+              :min="0"
+              :style="{ width: '100%' }"
+            ></el-input-number>
+          </el-form-item>
+        </el-col>
+        <!-- <el-col :span="6">
           <el-form-item label="容积数" prop="volume">
             <el-input-number
               v-model.trim="formatFormData.sellInfo.volume"
@@ -254,7 +256,7 @@
               :min="0"
             ></el-input-number>
           </el-form-item>
-        </el-col>
+        </el-col> -->
       </el-card>
       <el-form-item class="btn">
         <el-button type="primary" @click="createBuildingInfo()">
@@ -280,10 +282,10 @@
           base: {
             openingQuotation: '',
             renovationCondition: '',
-            propertyType: '',
+            // propertyType: '',
             buildingCategory: '',
             salesAddress: '',
-            preSaleCertificate: '',
+            // preSaleCertificate: '',
             address: '',
           },
           estateStatus: 0,
@@ -301,7 +303,7 @@
             constructionArea: 0,
             houseHoldsNum: 0,
             property: 0,
-            volume: 0,
+            // volume: 0,
           },
         },
         estateStatusOptions: [
