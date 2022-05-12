@@ -116,7 +116,7 @@
           <el-button type="primary" @click="handleHouseType(row)">
             户型
           </el-button>
-          <el-button type="danger" @click="handleDelete(row)">删除</el-button>
+          <!-- <el-button type="danger" @click="handleDelete(row)">删除</el-button> -->
         </template>
       </el-table-column>
     </el-table>

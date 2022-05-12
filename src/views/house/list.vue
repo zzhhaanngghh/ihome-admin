@@ -125,11 +125,11 @@
             icon="el-icon-connection"
             @click="handleMapTree(row)"
           ></el-button>
-          <el-button
+          <!-- <el-button
             type="danger"
             icon="el-icon-delete"
             @click="handleDelete(row)"
-          ></el-button>
+          ></el-button> -->
         </template>
       </el-table-column>
     </el-table>
