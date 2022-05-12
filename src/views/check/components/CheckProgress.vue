@@ -130,7 +130,7 @@
 </template>
 
 <script>
-  import { modQualityIssue } from '@/api/checked'
+  import { updateProgress } from '@/api/checked'
   import _net from '../../../config/net.config'
 
   import _ from 'lodash'
@@ -182,8 +182,8 @@
       async confirm(value) {
         let _form = {}
         _form.progressStatus = value ? 3 : 4
-        _form.qualityId = this.form.qualityId
-        const { data } = await modQualityIssue(_form)
+        _form.progressId = this.form.progressId
+        const { data } = await updateProgress(_form)
         if (data.status === 0) {
           this.dialogFormVisible = false
           // this.setStatus.progressStatus = 2
