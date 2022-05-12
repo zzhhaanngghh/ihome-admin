@@ -132,6 +132,11 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
+            type="primary"
+            icon="el-icon-circle-check"
+            @click="handleEdit(row)"
+          ></el-button>
+          <!-- <el-button
             v-if="row.issuesStatus == 2 || row.issuesStatus == 11"
             type="primary"
             size="mini"
@@ -146,7 +151,7 @@ qualityId (string, optional): 质量问题id -->
             @click="handleRefuse(row)"
           >
             不通过
-          </el-button>
+          </el-button> -->
         </template>
       </el-table-column>
     </el-table>
@@ -159,6 +164,7 @@ qualityId (string, optional): 质量问题id -->
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination>
+    <check-question ref="check" @fetch-data="fetchData"></check-question>
   </div>
 </template>
 <script>
@@ -169,8 +175,10 @@ qualityId (string, optional): 质量问题id -->
     modQualityIssue,
   } from '@/api/checked'
   import _ from 'lodash'
+  import CheckQuestion from './components/CheckQuestion.vue'
   export default {
     name: 'Progress',
+    components: { CheckQuestion },
     data() {
       return {
         options: [
@@ -234,6 +242,13 @@ qualityId (string, optional): 质量问题id -->
             return '已通过'
           case 4:
             return '未通过'
+        }
+      },
+      handleEdit(row) {
+        if (row) {
+          this.$refs['check'].showEdit(row)
+        } else {
+          this.$refs['check'].showEdit()
         }
       },
       async handlePass(row) {

@@ -285,9 +285,9 @@ export const asyncRoutes = [
         },
       },
       {
-        path: 'house_node',
-        name: 'HouseNode',
-        component: () => import('@/views/check/house'),
+        path: 'note',
+        name: 'Note',
+        component: () => import('@/views/check/note'),
         meta: {
           title: '事记节点审核',
           icon: 'sticky-note',

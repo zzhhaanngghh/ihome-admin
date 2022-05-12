@@ -103,6 +103,11 @@
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
+            type="primary"
+            icon="el-icon-circle-check"
+            @click="handleEdit(row)"
+          ></el-button>
+          <!-- <el-button
             v-if="row.eventStatus == 2"
             type="primary"
             size="mini"
@@ -117,7 +122,7 @@
             @click="handleRefuse(row)"
           >
             不通过
-          </el-button>
+          </el-button> -->
         </template>
       </el-table-column>
     </el-table>
@@ -130,13 +135,16 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination> -->
+    <check-note ref="check" @fetch-data="fetchData"></check-note>
   </div>
 </template>
 <script>
   import { getEventList, modSingleItem } from '@/api/houseNode'
   import _ from 'lodash'
+  import CheckNote from './components/CheckNote.vue'
   export default {
-    name: 'Progress',
+    name: 'Note',
+    components: { CheckNote },
     data() {
       return {
         options: [
@@ -185,6 +193,13 @@
     },
     mounted() {},
     methods: {
+      handleEdit(row) {
+        if (row) {
+          this.$refs['check'].showEdit(row)
+        } else {
+          this.$refs['check'].showEdit()
+        }
+      },
       getValue(value) {
         switch (value) {
           case 1:

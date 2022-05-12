@@ -111,6 +111,11 @@
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
+            type="primary"
+            icon="el-icon-circle-check"
+            @click="handleEdit(row)"
+          ></el-button>
+          <!-- <el-button
             v-if="row.progressStatus == 2 || row.progressStatus == 11"
             type="primary"
             size="mini"
@@ -125,7 +130,7 @@
             @click="handleRefuse(row)"
           >
             不通过
-          </el-button>
+          </el-button> -->
         </template>
       </el-table-column>
     </el-table>
@@ -138,13 +143,16 @@
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
     ></el-pagination>
+    <check-progress ref="check" @fetch-data="fetchData"></check-progress>
   </div>
 </template>
 <script>
   import { getProgressList, updateProgress } from '@/api/checked'
   import _ from 'lodash'
+  import CheckProgress from './components/CheckProgress.vue'
   export default {
     name: 'Progress',
+    components: { CheckProgress },
     data() {
       return {
         list: [],
@@ -158,10 +166,6 @@
           {
             value: 1,
             label: '待上传',
-          },
-          {
-            value: 11,
-            label: '已上传',
           },
           {
             value: 2,
@@ -200,13 +204,18 @@
     },
     mounted() {},
     methods: {
+      handleEdit(row) {
+        if (row) {
+          this.$refs['check'].showEdit(row)
+        } else {
+          this.$refs['check'].showEdit()
+        }
+      },
       // progressStatus (integer, optional): 审核状态 1 -未审核 2-通过审核 3-审核失败 ,
       getValue(value) {
         switch (value) {
           case 1:
             return '未上传'
-          case 11:
-            return '待审核'
           case 2:
             return '待审核'
           case 3:
