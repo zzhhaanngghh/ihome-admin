@@ -18,14 +18,14 @@
           <i class="el-icon-pie-chart"></i>
           分部工程
         </template>
-        <el-tag size="small">{{ form.attributes }}</el-tag>
+        <el-tag size="small">{{ form.attributes.subproject }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-files"></i>
           子分部工程
         </template>
-        <el-tag size="small">{{ form.attributes }}</el-tag>
+        <el-tag size="small">{{ form.attributes.SubdivisionProject }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
@@ -33,7 +33,7 @@
           分项工程
         </template>
         <el-tag size="small">
-          {{ form.attributes }}
+          {{ form.attributes.partName }}
         </el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
