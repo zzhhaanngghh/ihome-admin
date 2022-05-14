@@ -12,12 +12,14 @@
           <el-input
             v-model.trim="queryForm.queryBean.userName"
             placeholder="提交人"
+            clearable
           />
         </el-form-item>
         <el-form-item>
           <el-select
             v-model="queryForm.queryBean.reviewStatus"
             placeholder="审核状态"
+            clearable
           >
             <el-option label="已通过" :value="2"></el-option>
             <el-option label="未通过" :value="3"></el-option>
@@ -43,16 +45,16 @@
       :element-loading-text="elementLoadingText"
       :height="height"
     >
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         prop="realEstate.projectName"
         label="项目名称"
         width="100"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         prop="realEstate.estateName"
-        label="地产名称"
+        label="项目名称"
         width="100"
       ></el-table-column>
 

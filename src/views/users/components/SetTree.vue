@@ -9,7 +9,7 @@
       <el-card shadow="hover" class="card">
         <vab-query-form>
           <el-button icon="el-icon-plus" type="primary" @click="showHandleBind">
-            绑定地产
+            绑定项目
           </el-button>
         </vab-query-form>
         <el-table
@@ -21,7 +21,7 @@
           <el-table-column
             show-overflow-tooltip
             prop="businessRealEstateVO.floorName"
-            label="楼盘名称"
+            label="项目名称"
             width="100px"
           ></el-table-column>
           <el-table-column
@@ -69,7 +69,7 @@
           <el-table-column
             show-overflow-tooltip
             prop="realEstateVO.estateName"
-            label="地产名称"
+            label="项目名称"
             width="100"
           ></el-table-column>
 
@@ -118,9 +118,9 @@
         ></el-pagination> -->
       </el-card>
     </div>
-    <!-- 地产对话框 -->
+    <!-- 项目对话框 -->
     <el-dialog
-      title="选择绑定的地产"
+      title="选择绑定的项目"
       :visible.sync="buildingDialogFormVisible"
       append-to-body
       @close="buildingClose"
@@ -134,7 +134,8 @@
           <el-form-item>
             <el-input
               v-model.trim="buildingQueryForm.queryBean.floorName"
-              placeholder="楼盘名称"
+              placeholder="项目名称"
+              clearable
             />
           </el-form-item>
           <el-form-item>
@@ -158,7 +159,7 @@
         <el-table-column
           show-overflow-tooltip
           prop="floorName"
-          label="楼盘名称"
+          label="项目名称"
           width="100px"
         ></el-table-column>
         <el-table-column
@@ -209,18 +210,21 @@
             <el-input
               v-model.trim="houseQueryForm.queryBean.estateType"
               placeholder="房源类型"
+              clearable
             />
           </el-form-item>
           <el-form-item>
             <el-input
               v-model.trim="houseQueryForm.queryBean.building"
               placeholder="楼栋号"
+              clearable
             />
           </el-form-item>
           <el-form-item>
             <el-input
               v-model.trim="houseQueryForm.queryBean.estateName"
-              placeholder="房源名称"
+              placeholder="项目名称"
+              clearable
             />
           </el-form-item>
           <el-form-item>
@@ -243,14 +247,8 @@
       >
         <el-table-column
           show-overflow-tooltip
-          prop="projectName"
-          label="项目名称"
-          width="100"
-        ></el-table-column>
-        <el-table-column
-          show-overflow-tooltip
           prop="estateName"
-          label="名称"
+          label="项目名称"
           width="100"
         ></el-table-column>
 
@@ -324,7 +322,7 @@
           pageSize: 10,
           queryBean: {},
         },
-        //已绑定的地产列表
+        //已绑定的项目列表
         bindBuildingLoading: false,
         bindBuildingList: [],
         bindBuildingQueryForm: {
@@ -334,7 +332,7 @@
         },
         bindBuildingTotal: 0,
 
-        //地产对话框
+        //项目对话框
         buildingList: [],
         buildingListLoading: false,
         layout: 'total, sizes, prev, pager, next, jumper',
@@ -376,7 +374,7 @@
     methods: {
       init() {
         this.fetchBuildingData()
-        // 已绑定地产
+        // 已绑定项目
         this.bindBuildingFetchData()
         this.fetchHouseData()
         // 已绑定房源
@@ -386,7 +384,7 @@
         if (!row) {
           console.log('未选择对应row')
         } else {
-          this.title = '配置地产或房源'
+          this.title = '配置项目或房源'
           this.estate = Object.assign({}, row)
           this.dialogFormVisible = true
           this.init()
@@ -533,7 +531,7 @@
           'top-right'
         )
       },
-      // 获取单页地产列表
+      // 获取单页项目列表
       async fetchBuildingData() {
         this.buildingListLoading = true
         const { data } = await fetchBuildingList(this.buildingQueryForm)
@@ -543,7 +541,7 @@
           this.buildingTotal = totalSize
           this.buildingList = data
           this.$baseNotify(
-            '单页地产数据获取完毕！',
+            '单页项目数据获取完毕！',
             '成功',
             'success',
             'top-right'
@@ -552,7 +550,7 @@
         }
         this.buildingListLoading = false
       },
-      // 获取已绑定地产列表
+      // 获取已绑定项目列表
       async bindBuildingFetchData() {
         // this.bindBuildingLoading = true
         this.byQuery.roleId = this.estate.roleId

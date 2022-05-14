@@ -10,7 +10,7 @@
         <el-form-item>
           <el-input
             v-model.trim="queryBean.floorName"
-            placeholder="楼盘名称"
+            placeholder="项目名称"
             clearable
           />
         </el-form-item>
@@ -36,7 +36,7 @@
       <el-table-column
         show-overflow-tooltip
         prop="floorName"
-        label="楼盘名称"
+        label="项目名称"
         width="100px"
       ></el-table-column>
       <el-table-column

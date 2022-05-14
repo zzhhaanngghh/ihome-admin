@@ -32,7 +32,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="地产状态" prop="estateStatus">
+          <el-form-item label="项目状态" prop="estateStatus">
             <el-radio-group
               v-model.trim="formatFormData.estateStatus"
               size="medium"
@@ -90,10 +90,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="地产名称" prop="floorName">
+          <el-form-item label="项目名称" prop="floorName">
             <el-input
               v-model.trim="formatFormData.floorName"
-              placeholder="请输入地产名称"
+              placeholder="请输入项目名称"
               clearable
               :style="{ width: '100%' }"
             ></el-input>

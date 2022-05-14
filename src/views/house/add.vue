@@ -11,10 +11,10 @@
       <el-card class="card-form" shadow="hover">
         <el-divider>基本信息</el-divider>
         <el-col :span="12">
-          <el-form-item label="地产名称" prop="estateName">
+          <el-form-item label="项目名称" prop="estateName">
             <el-input
               v-model.trim="houseInfoFormData.estateName"
-              placeholder="请输入地产名称"
+              placeholder="请输入项目名称"
               clearable
               :style="{ width: '100%' }"
               @focus="showBuildingDialog"
@@ -122,7 +122,7 @@
       </el-form-item>
     </el-form>
     <el-dialog
-      title="请选择地产"
+      title="请选择项目"
       :visible.sync="buildingDialogVisible"
       width="30%"
     >
@@ -163,14 +163,14 @@
         <el-table-column
           show-overflow-tooltip
           prop="floorName"
-          label="楼盘名称"
+          label="项目名称"
         ></el-table-column>
-        <el-table-column
+        <!-- <el-table-column
           show-overflow-tooltip
           label="项目名称"
           prop="base.projectName"
-        ></el-table-column>
-        <el-table-column show-overflow-tooltip label="选择">
+        ></el-table-column> -->
+        <el-table-column show-overflow-tooltip label="绑定">
           <template #default="{ row }">
             <el-button
               type="primary"
@@ -231,7 +231,7 @@
           estateName: [
             {
               required: true,
-              message: '请输入地产名称',
+              message: '请输入项目名称',
               trigger: 'blur',
             },
           ],

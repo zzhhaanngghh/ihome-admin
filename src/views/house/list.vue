@@ -12,18 +12,21 @@
           <el-input
             v-model.trim="queryForm.queryBean.estateType"
             placeholder="房源类型"
+            clearable
           />
         </el-form-item>
         <el-form-item>
           <el-input
             v-model.trim="queryForm.queryBean.building"
             placeholder="楼栋号"
+            clearable
           />
         </el-form-item>
         <el-form-item>
           <el-input
             v-model.trim="queryForm.queryBean.estateName"
-            placeholder="地产名称"
+            placeholder="项目名称"
+            clearable
           />
         </el-form-item>
         <el-form-item>
@@ -45,22 +48,22 @@
       :element-loading-text="elementLoadingText"
       :height="height"
     >
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         prop="estateId"
         label="房源ID"
-        width="100"
-      ></el-table-column>
-      <el-table-column
+        width="300"
+      ></el-table-column> -->
+      <!-- <el-table-column
         show-overflow-tooltip
         prop="projectName"
         label="项目名称"
         width="100"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         prop="estateName"
-        label="地产名称"
+        label="项目名称"
         width="100"
       ></el-table-column>
 
@@ -95,7 +98,12 @@
         prop="address"
         label="地址"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip prop="saleStatus" label="销售状态">
+      <el-table-column
+        show-overflow-tooltip
+        prop="saleStatus"
+        label="销售状态"
+        width="100"
+      >
         <template #default="{ row }">
           <el-tag
             size="small"

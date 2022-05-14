@@ -110,7 +110,7 @@ export const asyncRoutes = [
     component: Layout,
     redirect: 'noRedirect',
     meta: {
-      title: '楼盘管理',
+      title: '项目管理',
       icon: 'building',
       permissions: ['admin'],
     },
@@ -120,7 +120,7 @@ export const asyncRoutes = [
         name: 'BuildingList',
         component: () => import('@/views/building/list'),
         meta: {
-          title: '楼盘列表',
+          title: '项目列表',
           icon: 'list',
           permissions: ['admin'],
         },
@@ -130,21 +130,21 @@ export const asyncRoutes = [
         name: 'BuildingAdd',
         component: () => import('@/views/building/add'),
         meta: {
-          title: '添加楼盘',
+          title: '添加项目',
           icon: 'plus-square',
           permissions: ['admin'],
         },
       },
-      {
-        path: 'project',
-        name: 'BuildingProject',
-        component: () => import('@/views/building/project'),
-        meta: {
-          title: '项目管理',
-          icon: 'project-diagram',
-          permissions: ['admin'],
-        },
-      },
+      // {
+      //   path: 'project',
+      //   name: 'BuildingProject',
+      //   component: () => import('@/views/building/project'),
+      //   meta: {
+      //     title: '项目管理',
+      //     icon: 'project-diagram',
+      //     permissions: ['admin'],
+      //   },
+      // },
     ],
   },
   {
