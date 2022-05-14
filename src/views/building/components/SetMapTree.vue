@@ -132,10 +132,10 @@
             temp.push(element)
           }
           this.checkedData = temp
-          this.$nextTick(() => {
-            console.log('nextTick')
-            this.$refs['tree'].addToRight()
-          })
+          // this.$nextTick(() => {
+          //   console.log('nextTick')
+          //   this.$refs['tree'].addToRight()
+          // })
         } else {
           this.$baseMessage(res.message, 'error')
         }
