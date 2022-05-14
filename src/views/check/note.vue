@@ -100,7 +100,7 @@
         prop="endTime"
         width="160"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="审核" width="200">
         <template #default="{ row }">
           <el-button
             type="primary"

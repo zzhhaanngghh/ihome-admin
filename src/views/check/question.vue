@@ -21,6 +21,22 @@ qualityId (string, optional): 质量问题id -->
         @submit.native.prevent
       >
         <el-form-item>
+          <el-select
+            v-model.trim="queryForm.queryBean.rootPartId"
+            collapse-tags
+            :style="{ width: '100%' }"
+            placeholder="请选择类别"
+            clearable
+          >
+            <el-option
+              v-for="item in estateOptions"
+              :key="item.partId"
+              :label="item.partName"
+              :value="item.partId"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item>
           <el-input
             v-model.trim="queryForm.queryBean.handlerUserId"
             placeholder="处理人"
@@ -129,7 +145,7 @@ qualityId (string, optional): 质量问题id -->
         prop="handlerUserId"
         width="100"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="审核" width="200">
         <template #default="{ row }">
           <el-button
             type="primary"
@@ -170,7 +186,7 @@ qualityId (string, optional): 质量问题id -->
 <script>
   import {
     getProgressList,
-    updateProgress,
+    getConstantId,
     getQualityPage,
     modQualityIssue,
   } from '@/api/checked'
@@ -181,6 +197,7 @@ qualityId (string, optional): 质量问题id -->
     components: { CheckQuestion },
     data() {
       return {
+        estateOptions: [],
         options: [
           {
             value: 1,
@@ -230,6 +247,13 @@ qualityId (string, optional): 质量问题id -->
     },
     mounted() {},
     methods: {
+      async init() {
+        const { data } = await getConstantId()
+        if (data.status == 0) {
+          this.estateOptions = data.body
+        } else {
+        }
+      },
       getValue(value) {
         switch (value) {
           case 1:

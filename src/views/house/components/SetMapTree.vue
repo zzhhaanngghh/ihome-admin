@@ -1,10 +1,5 @@
 <template>
-  <el-dialog
-    :title="title"
-    :visible.sync="dialogFormVisible"
-    width="1000"
-    @close="close"
-  >
+  <el-dialog :title="title" :visible.sync="dialogFormVisible" @close="close">
     <div class="transfer">
       <i-tree-transfer
         ref="tree"
@@ -129,11 +124,11 @@
             temp.push(element)
           }
           this.checkedData = temp
-          this.$nextTick(() => {
-            console.log('nextTick')
-            console.log(this.checkedData)
-            this.$refs['tree'].addToRight()
-          })
+          // this.$nextTick(() => {
+          //   console.log('nextTick')
+          //   console.log(this.checkedData)
+          //   this.$refs['tree'].addToRight()
+          // })
         } else {
           this.$baseMessage(res.message, 'error')
         }

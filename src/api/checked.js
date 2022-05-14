@@ -32,3 +32,10 @@ export function modQualityIssue(data) {
     data,
   })
 }
+//获取常量
+export function getConstantId() {
+  return request({
+    url: '/realEstatePart/getRootPartList',
+    method: 'get',
+  })
+}

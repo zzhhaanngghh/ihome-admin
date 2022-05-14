@@ -8,21 +8,20 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <!-- <el-select
-            v-model.trim="queryForm.queryBean.progressStatus"
-            multiple
+          <el-select
+            v-model.trim="queryForm.queryBean.rootPartId"
             collapse-tags
             :style="{ width: '100%' }"
-            placeholder="请选择审核状态"
+            placeholder="请选择类别"
             clearable
           >
             <el-option
-              v-for="item in options"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
+              v-for="item in estateOptions"
+              :key="item.partId"
+              :label="item.partName"
+              :value="item.partId"
             ></el-option>
-          </el-select> -->
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-date-picker
@@ -108,7 +107,7 @@
         label="创建时间"
         prop="createTime"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="审核" width="200">
         <template #default="{ row }">
           <el-button
             type="primary"
@@ -147,7 +146,7 @@
   </div>
 </template>
 <script>
-  import { getProgressList, updateProgress } from '@/api/checked'
+  import { getProgressList, updateProgress, getConstantId } from '@/api/checked'
   import _ from 'lodash'
   import CheckProgress from './components/CheckProgress.vue'
   export default {
@@ -162,24 +161,7 @@
         background: true,
         selectRows: '',
         elementLoadingText: '正在加载...',
-        options: [
-          {
-            value: 1,
-            label: '待上传',
-          },
-          {
-            value: 2,
-            label: '待审核',
-          },
-          {
-            value: 3,
-            label: '已通过',
-          },
-          {
-            value: 4,
-            label: '未通过',
-          },
-        ],
+        estateOptions: [],
         queryForm: {
           pageNum: 1,
           pageSize: 10,
@@ -200,10 +182,18 @@
       },
     },
     created() {
+      this.init()
       this.fetchData()
     },
     mounted() {},
     methods: {
+      async init() {
+        const { data } = await getConstantId()
+        if (data.status == 0) {
+          this.estateOptions = data.body
+        } else {
+        }
+      },
       handleEdit(row) {
         if (row) {
           this.$refs['check'].showEdit(row)

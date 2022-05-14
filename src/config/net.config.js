@@ -10,7 +10,7 @@ const network = {
   //消息框消失时间
   messageDuration: 3000,
   //最长请求时间
-  requestTimeout: 5000,
+  requestTimeout: 10000,
   //操作正常code，支持String、Array、int多种类型
   successCode: [
     200, 0, 20004, 50001, 500, 60001, 40002, 10003, 10000, 10001, 10002,
