@@ -324,7 +324,7 @@
       }
     },
     created() {
-      this.getDefaultData()
+      // this.getDefaultData()
     },
     mounted() {},
     methods: {
@@ -337,15 +337,15 @@
         this.formatFormData.sellInfo.developerName = row.userName
         this.formatFormData.sellInfo.developerId = row.userId
       },
-      async getDefaultData() {
-        const { data } = await getProjectList()
-        let temp = []
-        for (let i = 0; i < data.body.length; i++) {
-          temp.push(data.body[i].projectName)
-        }
-        this.optionProject = temp
-        console.log(this.optionProject)
-      },
+      // async getDefaultData() {
+      //   const { data } = await getProjectList()
+      //   let temp = []
+      //   for (let i = 0; i < data.body.length; i++) {
+      //     temp.push(data.body[i].projectName)
+      //   }
+      //   this.optionProject = temp
+      //   console.log(this.optionProject)
+      // },
       checkRule() {
         let rule = 0
         _.forIn(this.formatFormData.sellInfo, function (value, key) {

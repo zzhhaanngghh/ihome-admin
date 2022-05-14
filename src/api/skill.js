@@ -9,9 +9,10 @@ export function addSkill(data) {
   })
 }
 //获取所有技能
-export function getAllSkill() {
+export function getAllSkill(id) {
   return request({
     url: '/workerSkill/getAllSkill',
-    method: 'post',
+    method: 'get',
+    params: { type: id },
   })
 }

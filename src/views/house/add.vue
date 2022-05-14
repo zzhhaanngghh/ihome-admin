@@ -333,8 +333,8 @@
         this.buildingDialogVisible = false
       },
       async getDefaultData() {
-        const { data } = await getProjectList()
-        this.optionProject = data.body
+        // const { data } = await getProjectList()
+        // this.optionProject = data.body
         const { data: res } = await getHouseType()
         this.optionHouseType = res.body
       },
