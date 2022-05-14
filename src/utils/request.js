@@ -86,7 +86,10 @@ instance.interceptors.response.use(
       : [...[successCode]]
     // 是否操作正常
     if (codeVerificationArray.includes(status)) {
-      // if (message == '成功') {
+      console.log(message)
+      if (message == '没有权限') {
+        handleCode(20005, message)
+      }
       // console.log(response)
       return response
     } else {

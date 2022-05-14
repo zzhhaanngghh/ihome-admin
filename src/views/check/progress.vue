@@ -68,12 +68,12 @@
         label="进度ID"
         width="100"
       ></el-table-column>
-      <!-- <el-table-column
+      <el-table-column
         show-overflow-tooltip
-        label="地产或房产ID"
-        prop="estateId"
-        width="120"
-      ></el-table-column> -->
+        label="归属"
+        prop="estateName"
+        width="100"
+      ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         label="进度值"

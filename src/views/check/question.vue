@@ -95,9 +95,9 @@ qualityId (string, optional): 质量问题id -->
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="问题id"
-        prop="faultId"
-        width="300"
+        label="归属"
+        prop="estateName"
+        width="100"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -243,6 +243,7 @@ qualityId (string, optional): 质量问题id -->
       },
     },
     created() {
+      this.init()
       this.fetchData()
     },
     mounted() {},
