@@ -15,7 +15,7 @@
 </template>
 <script>
   import ProblemTree from './components/ProblemTree.vue'
-  import { getAllPart, add, deleteById } from '@/api/problem'
+  import { getAllPart, add, deleteById, updatePart } from '@/api/problem'
   export default {
     name: 'Problem',
     components: { ProblemTree },

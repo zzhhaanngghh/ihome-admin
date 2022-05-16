@@ -1,9 +1,7 @@
 <template>
   <div class="container">
     <el-card shadow="hover" class="card">
-      <el-divider content-position="left">
-        首页广告位配置（备注：小程序会显示最新的5个广告位）
-      </el-divider>
+      <el-divider content-position="left">首页广告位配置</el-divider>
       <select-estate ref="estate" @setAd="setAd"></select-estate>
       <select-new ref="news" @setAd="setAd"></select-new>
       <el-form
@@ -15,15 +13,14 @@
         <el-col :span="15" :offset="4">
           <el-form-item
             v-for="(domain, index) in dynamicValidateForm.domains"
-            :key="domain.key"
+            :key="index"
             :label="'广告位' + index"
-            :prop="'domains.' + index + '.id'"
-            :rules="{
+          >
+            <!-- :rules="{
               required: true,
               message: '广告不能为空！',
               trigger: 'blur',
-            }"
-          >
+            }" -->
             <el-row :gutter="10">
               <el-col :span="18">
                 <el-input
@@ -54,11 +51,11 @@
                   </div>
                 </el-input>
               </el-col>
-              <el-col :span="4">
+              <!-- <el-col :span="4">
                 <el-button @click.prevent="removeDomain(domain)">
                   删除
                 </el-button>
-              </el-col>
+              </el-col> -->
             </el-row>
           </el-form-item>
         </el-col>
@@ -68,13 +65,13 @@
               type="primary"
               @click="submitForm('dynamicValidateForm')"
             >
-              提交
+              提交/修改
             </el-button>
 
-            <el-button @click="addAD">新增广告</el-button>
-            <el-button @click="resetForm('dynamicValidateForm')">
+            <!-- <el-button @click="addAD">新增广告</el-button> -->
+            <!-- <el-button @click="resetForm('dynamicValidateForm')">
               重置
-            </el-button>
+            </el-button> -->
           </el-form-item>
         </el-col>
       </el-form>
@@ -82,7 +79,7 @@
   </div>
 </template>
 <script>
-  import { addConstant } from '@/api/tag'
+  import { addConstant, getByType, modConstant } from '@/api/tag'
   import { uuid } from '@/utils/index'
   import _ from 'lodash'
   import SelectEstate from './components/SelectEstate.vue'
@@ -94,22 +91,29 @@
     data() {
       return {
         dynamicValidateForm: {
-          domains: [
-            {
-              id: '',
-              key: Date.now(),
-            },
-          ],
+          domains: [],
         },
       }
     },
-    created() {},
+    created() {
+      this.fetchAdData()
+    },
     mounted() {},
     methods: {
-      // showBuildingDialog() {
-      //   this.fetchData()
-      //   this.buildingDialogVisible = true
-      // },
+      async fetchAdData() {
+        let pushData = {}
+        pushData.type = 3
+        const { data } = await getByType(pushData)
+        // this.houseTags = data.body
+        let array = data.body
+        let temp = []
+        for (let index = 0; index < 5; index++) {
+          const element = JSON.parse(array[index].constantValue)
+          element.constantId = array[index].constantId
+          temp.push(element)
+        }
+        this.dynamicValidateForm.domains = temp
+      },
       setAd(childData) {
         let temp = childData
         for (let i = 0; i < this.dynamicValidateForm.domains.length; i++) {
@@ -138,10 +142,10 @@
             let list = _.cloneDeep(this.dynamicValidateForm.domains)
             for (let index = 0; index < list.length; index++) {
               let item = {}
-              item.constantId = uuid(32)
+              item.constantId = list[index].constantId
               item.constantType = 3
               item.constantValue = JSON.stringify(list[index])
-              await addConstant(item)
+              await modConstant(item)
             }
           } else {
             console.log('error submit!!')

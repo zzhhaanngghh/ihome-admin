@@ -36,3 +36,11 @@ export function deleteById(data) {
     data,
   })
 }
+//更新节点
+export function updatePart(data) {
+  return request({
+    url: '/faultCategory/update',
+    method: 'post',
+    data,
+  })
+}
