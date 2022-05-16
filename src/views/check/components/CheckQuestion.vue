@@ -18,7 +18,14 @@
           <i class="el-icon-pie-chart"></i>
           问题名称
         </template>
-        <el-tag size="small">{{ form.faultName }}</el-tag>
+        <el-tag size="small">{{ transferData(form.faultNames) }}</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item v-if="form.issuesType == 2">
+        <template slot="label">
+          <i class="el-icon-pie-chart"></i>
+          问题标签
+        </template>
+        <el-tag size="small">{{ form.issueTags }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
@@ -27,15 +34,7 @@
         </template>
         <el-tag size="small">{{ form.issueLocation }}</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item>
-        <template slot="label">
-          <i class="el-icon-c-scale-to-original"></i>
-          问题类别
-        </template>
-        <el-tag size="small">
-          {{ form.issuesType == 1 ? '质量问题' : '安全问题' }}
-        </el-tag>
-      </el-descriptions-item>
+
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-user"></i>
@@ -184,6 +183,13 @@
       },
     },
     methods: {
+      transferData(value) {
+        if (typeof value != undefined) {
+          let _string = value.toString()
+          let _result = _string.replaceAll(',', '-')
+          return _result
+        }
+      },
       getValue(value) {
         switch (value) {
           case 1:

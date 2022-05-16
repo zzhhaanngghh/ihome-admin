@@ -16,11 +16,13 @@
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-pie-chart"></i>
-          分部工程
+          基本信息
         </template>
-        <el-tag size="small">{{ form.attributes.subproject }}</el-tag>
+        <el-tag size="small">
+          {{ transferData(form.partNames) }}
+        </el-tag>
       </el-descriptions-item>
-      <el-descriptions-item>
+      <!-- <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-files"></i>
           子分部工程
@@ -35,7 +37,7 @@
         <el-tag size="small">
           {{ form.attributes.partName }}
         </el-tag>
-      </el-descriptions-item>
+      </el-descriptions-item> -->
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-user"></i>
@@ -155,6 +157,13 @@
       },
     },
     methods: {
+      transferData(value) {
+        if (typeof value != undefined) {
+          let _string = value.toString()
+          let _result = _string.replaceAll(',', '-')
+          return _result
+        }
+      },
       getValue(value) {
         switch (value) {
           case 1:
