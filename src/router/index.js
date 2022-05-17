@@ -217,7 +217,7 @@ export const asyncRoutes = [
       {
         path: 'tags',
         name: 'Tags',
-        component: () => import('@/views/feature/tags'),
+        component: () => import('@/views/feature/tag'),
         meta: {
           title: '标签管理',
           icon: 'tags',

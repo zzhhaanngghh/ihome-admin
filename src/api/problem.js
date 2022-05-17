@@ -39,7 +39,7 @@ export function deleteById(data) {
 //更新节点
 export function updatePart(data) {
   return request({
-    url: '/faultCategory/update',
+    url: '/faultCategory/mod',
     method: 'post',
     data,
   })

@@ -35,6 +35,12 @@
     >
       <el-table-column
         show-overflow-tooltip
+        label="开发商"
+        prop="propertyName"
+        width="100px"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
         prop="floorName"
         label="项目名称"
         width="100px"
@@ -51,12 +57,6 @@
         prop="base.renovationCondition"
         width="100px"
       ></el-table-column>
-      <!-- <el-table-column
-        show-overflow-tooltip
-        label="预售证"
-        prop="base.preSaleCertificate"
-        width="200px"
-      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="建筑类别"

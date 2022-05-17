@@ -16,6 +16,15 @@
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-pie-chart"></i>
+          基本信息
+        </template>
+        <el-tag size="small">
+          {{ form.estateName + '-' + transferData(form.partNames) }}
+        </el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
+          <i class="el-icon-pie-chart"></i>
           问题名称
         </template>
         <el-tag size="small">{{ transferData(form.faultNames) }}</el-tag>
@@ -83,9 +92,21 @@
         </template>
         <el-tag
           size="small"
-          :type="form.issuesStatus == 3 ? 'success' : 'warning'"
+          :type="
+            form.issueImages2 == null
+              ? 'info'
+              : form.issuesStatus == 3
+              ? 'success'
+              : 'warning'
+          "
         >
-          {{ form.issuesStatus == 3 ? '已整改' : '待整改' }}
+          {{
+            form.issueImages2 == null
+              ? '未选择'
+              : form.issuesStatus == 3
+              ? '已整改'
+              : '待整改'
+          }}
         </el-tag>
       </el-descriptions-item>
     </el-descriptions>
@@ -103,9 +124,9 @@
           现场情况
         </template>
         <div v-if="form.issueImages != null">
-          <el-row :gutter="50">
+          <el-row :gutter="20">
             <div v-for="(img, i) in form.issueImages.split(',')" :key="i">
-              <el-col :span="6">
+              <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
                   :src="transfer(img)"
@@ -122,9 +143,9 @@
           现场情况复查
         </template>
         <div v-if="form.issueImages2 != null">
-          <el-row :gutter="50">
+          <el-row :gutter="20">
             <div v-for="(img, i) in form.issueImages2.split(',')" :key="i">
-              <el-col :span="6">
+              <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
                   :src="transfer(img)"

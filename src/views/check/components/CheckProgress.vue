@@ -19,25 +19,9 @@
           基本信息
         </template>
         <el-tag size="small">
-          {{ transferData(form.partNames) }}
+          {{ form.estateName + '-' + transferData(form.partNames) }}
         </el-tag>
       </el-descriptions-item>
-      <!-- <el-descriptions-item>
-        <template slot="label">
-          <i class="el-icon-files"></i>
-          子分部工程
-        </template>
-        <el-tag size="small">{{ form.attributes.SubdivisionProject }}</el-tag>
-      </el-descriptions-item>
-      <el-descriptions-item>
-        <template slot="label">
-          <i class="el-icon-c-scale-to-original"></i>
-          分项工程
-        </template>
-        <el-tag size="small">
-          {{ form.attributes.partName }}
-        </el-tag>
-      </el-descriptions-item> -->
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-user"></i>
