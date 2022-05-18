@@ -22,6 +22,15 @@
           {{ form.estateName + '-' + transferData(form.partNames) }}
         </el-tag>
       </el-descriptions-item>
+      <el-descriptions-item v-if="form.type == '房屋信息'">
+        <template slot="label">
+          <i class="el-icon-pie-chart"></i>
+          房间信息
+        </template>
+        <el-tag size="small">
+          {{ form.estateLocation }}
+        </el-tag>
+      </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-user"></i>
@@ -143,7 +152,8 @@
     methods: {
       transferData(value) {
         if (typeof value != undefined) {
-          let _string = value.toString()
+          let xx = value.slice(2, value.length)
+          let _string = xx.toString().toString()
           let _result = _string.replaceAll(',', '-')
           return _result
         }

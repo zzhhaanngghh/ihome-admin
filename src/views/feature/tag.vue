@@ -70,7 +70,11 @@
         prop="skillName"
       ></el-table-column>
 
-      <el-table-column show-overflow-tooltip label="编辑">
+      <el-table-column
+        v-if="queryBean.type != 1 && queryBean.type != '房间户型'"
+        show-overflow-tooltip
+        label="编辑"
+      >
         <template #default="{ row }">
           <el-button
             type="primary"
@@ -332,16 +336,16 @@
         }
       },
       async modSkillData(para) {
-        // let item = {}
-        // item.skillName = this.value
-        // item.type = this.skillType
-        // item.skillId = para.skillId
-        // const { data } = await addSkill(item)
-        // if (data.status == 0) {
-        //   this.dialogFormVisible = false
-        //   this.$baseNotify('更新成功', '成功', 'success', 'top-right')
-        //   this.fetchSkillData()
-        // }
+        let item = {}
+        item.skillName = this.value
+        item.type = this.skillType
+        item.skillId = para.skillId
+        const { data } = await addSkill(item)
+        if (data.status == 0) {
+          this.dialogFormVisible = false
+          this.$baseNotify('更新成功', '成功', 'success', 'top-right')
+          this.fetchSkillData()
+        }
       },
       async fetchSkillData() {
         this.listLoading = true

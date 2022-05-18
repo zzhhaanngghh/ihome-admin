@@ -13,14 +13,38 @@
       border
       :model="form"
     >
-      <el-descriptions-item v-if="form.estateLocation == null">
+      <el-descriptions-item v-if="form.type == 1">
+        <template slot="label">
+          <i class="el-icon-pie-chart"></i>
+          基本信息
+        </template>
+        <el-tag size="small">
+          {{ form.estateName + '-' + transferData(form.partNames) }}
+        </el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item v-if="form.type == 2">
+        <template slot="label">
+          <i class="el-icon-pie-chart"></i>
+          基本信息
+        </template>
+        <el-tag size="small">
+          {{
+            form.estateName +
+            '-' +
+            transferData(form.partNames) +
+            '-' +
+            form.partName
+          }}
+        </el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item v-if="form.estateLocation == 1">
         <template slot="label">
           <i class="el-icon-location-outline"></i>
           目标位置
         </template>
         <el-tag size="small">{{ form.partName }}</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item v-if="form.estateLocation != null">
+      <el-descriptions-item v-if="form.type == 2">
         <template slot="label">
           <i class="el-icon-location-outline"></i>
           目标位置
@@ -153,6 +177,14 @@
       },
     },
     methods: {
+      transferData(value) {
+        if (typeof value != undefined) {
+          let xx = value.slice(1, value.length)
+          let _string = xx.toString()
+          let _result = _string.replaceAll(',', '-')
+          return _result
+        }
+      },
       getValue(value) {
         switch (value) {
           case 1:
