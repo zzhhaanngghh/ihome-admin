@@ -59,14 +59,14 @@
       // let temp = {
       //   imageId: null,
       //   isLeaf: false,
-      //   parentId: null,
-      //   parentIds: null,
-      //   partId: '006',
+      //   parentId: '-1',
+      //   parentIds: '',
+      //   partId: '1',
       //   partLevel: 0,
-      //   partName: '房屋节点',
-      //   sort: 0,
+      //   partName: '根节点',
+      //   sort: 1,
       // }
-      // this.deleteNode(temp)
+      // this.addNode(temp)
     },
     mounted() {
       this.fetchTree()

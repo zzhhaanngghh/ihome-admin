@@ -54,19 +54,19 @@
         label="房源ID"
         width="300"
       ></el-table-column> -->
-      <!-- <el-table-column
+
+      <el-table-column
+        show-overflow-tooltip
+        prop="estateName"
+        label="地产名称"
+        width="100"
+      ></el-table-column>
+      <el-table-column
         show-overflow-tooltip
         prop="projectName"
         label="项目名称"
         width="100"
-      ></el-table-column> -->
-      <el-table-column
-        show-overflow-tooltip
-        prop="estateName"
-        label="项目名称"
-        width="100"
       ></el-table-column>
-
       <el-table-column
         show-overflow-tooltip
         label="房屋类型"

@@ -45,19 +45,18 @@
       :element-loading-text="elementLoadingText"
       :height="height"
     >
-      <!-- <el-table-column
+      <el-table-column
+        show-overflow-tooltip
+        prop="realEstate.estateName"
+        label="地产名称"
+        width="100"
+      ></el-table-column>
+      <el-table-column
         show-overflow-tooltip
         prop="realEstate.projectName"
         label="项目名称"
         width="100"
-      ></el-table-column> -->
-      <el-table-column
-        show-overflow-tooltip
-        prop="realEstate.estateName"
-        label="项目名称"
-        width="100"
       ></el-table-column>
-
       <el-table-column
         show-overflow-tooltip
         label="房屋类型"
@@ -112,11 +111,11 @@
             @click="handleEdit(row)"
           ></el-button>
           <!-- <el-button type="text" @click="handleEdit(row)">审核</el-button> -->
-          <el-button
+          <!-- <el-button
             type="danger"
             icon="el-icon-delete"
             @click="handleDelete(row)"
-          ></el-button>
+          ></el-button> -->
           <!-- <el-button type="text" @click="handleDelete(row)">删除</el-button> -->
         </template>
       </el-table-column>
