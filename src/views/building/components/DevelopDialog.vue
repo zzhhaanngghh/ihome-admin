@@ -59,7 +59,7 @@
         <el-table-column
           show-overflow-tooltip
           label="地产名称"
-          prop="userId"
+          prop="attributes.developerInfo.businessEstateName"
         ></el-table-column>
         <el-table-column show-overflow-tooltip label="操作" width="200">
           <template #default="{ row }">

@@ -112,7 +112,7 @@
           }
           for (let index = 0; index < data.body.length; index++) {
             const element = data.body[index]
-            if (element.partName == '地产信息') {
+            if (element.partName == '公芯建造') {
               _push_form.parentId = element.partId
             }
           }
@@ -154,7 +154,7 @@
           current.key = current.partId
           current.label = current.partName
           let parent = treeMapList[parentId]
-          if (partLevel == 1 && current.partName == '地产信息') {
+          if (partLevel == 1 && current.partName == '公芯建造') {
             //根元素
             array.push(current)
           } else if (parent) {
