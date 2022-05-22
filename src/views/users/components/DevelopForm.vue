@@ -24,11 +24,7 @@
         ></el-input>
       </el-form-item> -->
       <el-form-item label="密码" prop="password">
-        <el-input
-          v-model.trim="form.password"
-          autocomplete="off"
-          :disabled="show"
-        ></el-input>
+        <el-input v-model.trim="form.password" autocomplete="off"></el-input>
       </el-form-item>
     </el-form>
     <div slot="footer" class="dialog-footer">
