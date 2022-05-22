@@ -19,7 +19,7 @@
           基本信息
         </template>
         <el-tag size="small">
-          {{ form.estateName + '-' + transferData(form.partNames) }}
+          {{ form.projectName + '-' + transferData(form.partNames) }}
         </el-tag>
       </el-descriptions-item>
       <el-descriptions-item v-if="form.type == 2">
@@ -29,7 +29,7 @@
         </template>
         <el-tag size="small">
           {{
-            form.estateName +
+            form.projectName +
             '-' +
             transferData(form.partNames) +
             '-' +
@@ -51,7 +51,7 @@
         </template>
         <el-tag size="small">{{ form.estateLocation }}</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item>
+      <!-- <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-c-scale-to-original"></i>
           类别
@@ -59,7 +59,7 @@
         <el-tag size="small">
           {{ form.type == 1 ? '项目大事记' : '房屋节点' }}
         </el-tag>
-      </el-descriptions-item>
+      </el-descriptions-item> -->
       <!-- <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-office-building"></i>
@@ -118,7 +118,7 @@
         <div v-if="form.imgs != null">
           <el-row :gutter="50">
             <div v-for="(img, i) in form.imgs.split(',')" :key="i">
-              <el-col :span="6">
+              <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
                   :src="transfer(img)"

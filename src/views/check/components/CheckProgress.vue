@@ -19,7 +19,7 @@
           基本信息
         </template>
         <el-tag size="small">
-          {{ form.estateName + '-' + transferData(form.partNames) }}
+          {{ form.projectName + '-' + transferData(form.partNames) }}
         </el-tag>
       </el-descriptions-item>
       <el-descriptions-item v-if="form.type == '房屋信息'">
@@ -142,7 +142,6 @@
     computed: {
       transfer(id) {
         return function (id) {
-          console.log(_net.baseURL)
           // let base = 'https://note.zjut.club'
           let base = _net.baseURL
           return base + '/file/download?fileId=' + id

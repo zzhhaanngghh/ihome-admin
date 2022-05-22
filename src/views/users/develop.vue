@@ -85,30 +85,24 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="操作" width="300">
         <template #default="{ row }">
+          <el-button type="primary" @click="handleEdit(row)">审核</el-button>
           <el-button
+            v-if="row.status == 2"
             type="primary"
-            icon="el-icon-circle-check"
-            @click="handleEdit(row)"
-          ></el-button>
-          <el-button
-            type="primary"
-            icon="el-icon-set-up"
             @click="handleSet(row)"
-          ></el-button>
-          <!-- <el-button
-            type="danger"
-            icon="el-icon-delete"
-            @click="handleDelete(row)"
-          ></el-button> -->
-          <!-- <el-button type="text" >删除</el-button> -->
+          >
+            设置地产
+          </el-button>
+          <el-button type="info" @click="handleDetails(row)">查看</el-button>
         </template>
       </el-table-column>
     </el-table>
     <develop-form ref="edit" @fetch-data="fetchData"></develop-form>
     <set-company ref="set" @fetch-data="fetchData"></set-company>
     <check-developer ref="check" @fetch-data="fetchData"></check-developer>
+    <show-company ref="show" @fetch-data="fetchData"></show-company>
     <!-- <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -125,9 +119,10 @@
   import SetCompany from './components/SetCompany.vue'
   import DevelopForm from './components/DevelopForm.vue'
   import CheckDeveloper from './components/CheckDeveloper.vue'
+  import ShowCompany from './components/ShowCompany.vue'
   export default {
     name: 'List',
-    components: { SetCompany, DevelopForm, CheckDeveloper },
+    components: { SetCompany, DevelopForm, CheckDeveloper, ShowCompany },
     data() {
       return {
         imgShow: true,
@@ -176,8 +171,6 @@
       handleSet(row) {
         if (row.id) {
           this.$refs['set'].showEdit(row)
-        } else {
-          this.$refs['set'].showEdit()
         }
       },
       handleDelete(row) {
@@ -192,10 +185,11 @@
           return false
         }
       },
-      // handleSizeChange(val) {
-      //   this.queryForm.pageSize = val
-      //   this.fetchData()
-      // },
+      handleDetails(row) {
+        if (row.userId) {
+          this.$refs['show'].showEdit(row)
+        }
+      },
       // handleCurrentChange(val) {
       //   this.queryForm.pageNum = val
       //   this.fetchData()

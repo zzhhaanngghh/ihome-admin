@@ -71,7 +71,7 @@
       <el-table-column
         show-overflow-tooltip
         label="归属"
-        prop="estateName"
+        prop="projectName"
         width="100"
       ></el-table-column>
       <el-table-column

@@ -19,7 +19,7 @@
           基本信息
         </template>
         <el-tag size="small">
-          {{ form.estateName + '-' + transferData(form.partNames) }}
+          {{ form.projectName + '-' + transferData(form.partNames) }}
         </el-tag>
       </el-descriptions-item>
       <el-descriptions-item v-if="form.estateLocation != null">
@@ -166,7 +166,7 @@
         </div>
       </el-descriptions-item>
     </el-descriptions>
-    <div slot="footer" class="dialog-footer">
+    <div v-if="form.issueImages2 != null" slot="footer" class="dialog-footer">
       <el-button
         v-if="form.issuesStatus == 11 || form.issuesStatus == 2"
         type="danger"
@@ -205,7 +205,6 @@
     computed: {
       transfer(id) {
         return function (id) {
-          console.log(_net.baseURL)
           // let base = 'https://note.zjut.club'
           let base = _net.baseURL
           return base + '/file/download?fileId=' + id

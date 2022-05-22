@@ -96,7 +96,7 @@ qualityId (string, optional): 质量问题id -->
       <el-table-column
         show-overflow-tooltip
         label="归属"
-        prop="estateName"
+        prop="projectName"
         width="100"
       ></el-table-column>
       <el-table-column
@@ -124,6 +124,33 @@ qualityId (string, optional): 质量问题id -->
             "
           >
             {{ getValue(row.issuesStatus) }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="整改状态"
+        prop="issuesStatus"
+        width="120"
+      >
+        <template #default="{ row }">
+          <el-tag
+            size="small"
+            :type="
+              row.issueImages2 == null
+                ? 'info'
+                : row.issuesStatus == 3
+                ? 'success'
+                : 'warning'
+            "
+          >
+            {{
+              row.issueImages2 == null
+                ? '未选择'
+                : row.issuesStatus == 3
+                ? '已整改'
+                : '待整改'
+            }}
           </el-tag>
         </template>
       </el-table-column>

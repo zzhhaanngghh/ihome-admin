@@ -112,3 +112,11 @@ export function deleteDeveloperInfo(data) {
     data,
   })
 }
+// /developer/getDeveloperCompanyInfo
+export function showDeveloperInfo(id) {
+  return request({
+    url: '/developer/getDeveloperCompanyInfo',
+    method: 'get',
+    params: { userId: id },
+  })
+}
