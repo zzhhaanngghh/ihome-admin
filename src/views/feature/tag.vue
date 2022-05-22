@@ -328,7 +328,7 @@
         let item = {}
         item.skillName = this.value
         item.type = this.skillType
-        const { data } = await addConstant(item)
+        const { data } = await addSkill(item)
         if (data.status == 0) {
           this.dialogFormVisible = false
           this.$baseNotify('创建成功', '成功', 'success', 'top-right')

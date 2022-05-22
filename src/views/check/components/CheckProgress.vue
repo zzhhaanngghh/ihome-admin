@@ -91,7 +91,7 @@
         <div v-if="form.images != null">
           <el-row :gutter="50">
             <div v-for="(img, i) in form.images.split(',')" :key="i">
-              <el-col :span="6">
+              <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
                   :src="transfer(img)"
