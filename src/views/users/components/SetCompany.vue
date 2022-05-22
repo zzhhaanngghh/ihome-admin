@@ -5,7 +5,7 @@
     width="500px"
     @close="close"
   >
-    <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+    <el-form ref="form" :model="form" label-width="80px">
       <el-form-item label="公司介绍">
         <el-upload
           ref="imageUrl"
@@ -35,7 +35,7 @@
           action="imageUrl"
           :before-upload="imageUrlBeforeUpload"
           name="file"
-          :http-request="uploadImage2"
+          :http-request="uploadImage1"
         >
           <el-button size="small" type="primary" icon="el-icon-upload">
             点击上传
@@ -57,7 +57,7 @@
           action="imageUrl"
           :before-upload="imageUrlBeforeUpload"
           name="file"
-          :http-request="uploadImage3"
+          :http-request="uploadImage2"
         >
           <el-button size="small" type="primary" icon="el-icon-upload">
             点击上传
@@ -144,7 +144,9 @@
           estateDes: '',
           companyDes: '',
         }
-        if (row) {
+        if (row.id) {
+          console.log(row)
+
           this.row = row
           this.show = true
           this.form.userId = row.userId
@@ -163,6 +165,9 @@
           estateDes: '',
           companyDes: '',
         }
+        this.pixList1 = []
+        this.pixList2 = []
+        this.pixList3 = []
         this.dialogFormVisible = false
       },
       async getInfo() {
@@ -191,7 +196,8 @@
               return
             }
             let _push_form = {}
-            _push_form.userId = row.userId
+            _push_form.companyName = this.row.businessEstateName
+            _push_form.userId = this.row.id
             _push_form.companyDes = JSON.stringify(this.form)
             const { data } = await setCompanyInfo(_push_form)
             if (data.status == 0) {

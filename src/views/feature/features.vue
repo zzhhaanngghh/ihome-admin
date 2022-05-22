@@ -57,16 +57,11 @@
     computed: {},
     created() {
       // let temp = {
-      //   imageId: null,
-      //   isLeaf: false,
-      //   parentId: '-1',
-      //   parentIds: '',
-      //   partId: '1',
-      //   partLevel: 0,
-      //   partName: '根节点',
-      //   sort: 1,
+      //   partId:
+      //     'khiltbqxywhghqnkvibwspgnxuangsawkqcgwzdvwmhaaiwvawzcpawntmgyshvi',
+      //   partName: '房屋芯造',
       // }
-      // this.addNode(temp)
+      // this.rename(temp)
     },
     mounted() {
       this.fetchTree()

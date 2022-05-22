@@ -95,7 +95,13 @@
           >
             设置地产
           </el-button>
-          <el-button type="info" @click="handleDetails(row)">查看</el-button>
+          <el-button
+            v-if="row.status == 2"
+            type="info"
+            @click="handleDetails(row)"
+          >
+            查看
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -186,7 +192,8 @@
         }
       },
       handleDetails(row) {
-        if (row.userId) {
+        console.log(row)
+        if (row.id) {
           this.$refs['show'].showEdit(row)
         }
       },

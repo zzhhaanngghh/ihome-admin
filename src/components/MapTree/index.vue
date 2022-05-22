@@ -4,6 +4,7 @@
       <div class="ly-tree-container">
         <el-col :span="14">
           <el-tree
+            default-expand-all
             :data="allData"
             :expand-on-click-node="false"
             :render-content="render"

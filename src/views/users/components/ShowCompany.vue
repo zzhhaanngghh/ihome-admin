@@ -20,7 +20,7 @@
         </template>
         <div v-if="form.imgs != null">
           <el-row :gutter="50">
-            <div v-for="(img, i) in form.imgs.split(',')" :key="i">
+            <div v-for="(img, i) in form.imgs" :key="i">
               <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
@@ -37,7 +37,7 @@
           <i class="el-icon-chat-line-square"></i>
           介绍描述
         </template>
-        <el-tag size="small">{{ form.companyDes }}</el-tag>
+        <el-input v-model="form.companyDes" type="textarea"></el-input>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
@@ -46,7 +46,7 @@
         </template>
         <div v-if="form.imgs != null">
           <el-row :gutter="50">
-            <div v-for="(img, i) in form.imgs1.split(',')" :key="i">
+            <div v-for="(img, i) in form.imgs1" :key="i">
               <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
@@ -63,7 +63,7 @@
           <i class="el-icon-chat-line-square"></i>
           楼盘描述
         </template>
-        <el-tag size="small">{{ form.estateDes }}</el-tag>
+        <el-input v-model="form.estateDes" type="textarea"></el-input>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
@@ -72,7 +72,7 @@
         </template>
         <div v-if="form.imgs != null">
           <el-row :gutter="50">
-            <div v-for="(img, i) in form.imgs2.split(',')" :key="i">
+            <div v-for="(img, i) in form.imgs2" :key="i">
               <el-col :span="8">
                 <el-image
                   style="width: 100px; height: 100px"
@@ -89,7 +89,9 @@
           <i class="el-icon-chat-line-square"></i>
           动态描述
         </template>
-        <el-tag size="small">{{ form.newsDes }}</el-tag>
+        <el-input v-model="form.newsDes" type="textarea"></el-input>
+
+        <!-- <el-tag size="small"></el-tag> -->
       </el-descriptions-item>
     </el-descriptions>
   </el-dialog>
@@ -129,11 +131,12 @@
         }
       },
       async showEdit(row) {
-        const { data } = await showDeveloperInfo(row.userId)
+        const { data } = await showDeveloperInfo(row.id)
         if (data.status == 0) {
-          this.form = JSON.parse(row)
           this.dialogFormVisible = true
-          this.form = JSON.parse(data.body.companyDes)
+          let result = data.body
+          this.form = JSON.parse(result.companyDes)
+          console.log(this.form)
         } else {
           this.$baseMessage(data.message, 'error')
         }
