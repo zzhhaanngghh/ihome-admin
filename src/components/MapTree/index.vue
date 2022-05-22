@@ -2,16 +2,15 @@
   <div>
     <el-card>
       <div class="ly-tree-container">
-        <el-col :span="12">
+        <el-col :span="14">
           <el-tree
             :data="allData"
-            default-expand-all
             :expand-on-click-node="false"
             :render-content="render"
             @node-click="handleNodeClick"
           ></el-tree>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="10">
           <el-descriptions
             class="margin-top"
             title="节点信息"
@@ -456,7 +455,7 @@
 
 <style lang="scss" scoped>
   .el-tree {
-    width: 50%;
+    width: 100%;
     .el-dropdown {
       float: right;
     }

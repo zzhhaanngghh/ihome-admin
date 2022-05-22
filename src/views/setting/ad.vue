@@ -140,12 +140,23 @@
           console.log(this.dynamicValidateForm)
           if (valid) {
             let list = _.cloneDeep(this.dynamicValidateForm.domains)
+            let _flag = true
             for (let index = 0; index < list.length; index++) {
               let item = {}
               item.constantId = list[index].constantId
               item.constantType = 3
               item.constantValue = JSON.stringify(list[index])
-              await modConstant(item)
+              const { data } = await modConstant(item)
+              if (data.status == 0) {
+              } else {
+                _flag = false
+                break
+              }
+            }
+            if (_flag) {
+              this.$baseNotify('广告修改成功！', '成功', 'success', 'top-right')
+            } else {
+              this.$baseNotify('广告修改失败！', '失败', 'error', 'top-right')
             }
           } else {
             console.log('error submit!!')

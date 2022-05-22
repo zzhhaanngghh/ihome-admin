@@ -68,7 +68,7 @@
         >
           <el-table-column
             show-overflow-tooltip
-            prop="realEstateVO.estateName"
+            prop="realEstateVO.projectName"
             label="项目名称"
             width="100"
           ></el-table-column>

@@ -63,12 +63,12 @@
         prop="base.buildingCategory"
         width="100px"
       ></el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="物业类型"
         prop="base.propertyType"
         width="100px"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="售楼地址"

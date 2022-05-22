@@ -58,7 +58,7 @@
         ></el-table-column>
         <el-table-column
           show-overflow-tooltip
-          label="用户ID"
+          label="地产名称"
           prop="userId"
         ></el-table-column>
         <el-table-column show-overflow-tooltip label="操作" width="200">

@@ -215,7 +215,12 @@
     methods: {
       transferData(value) {
         if (typeof value != undefined) {
-          let xx = value.slice(2, value.length)
+          let xx = []
+          if (value.length > 2) {
+            xx = value.slice(2, value.length)
+          } else {
+            xx = value
+          }
           let _string = xx.toString()
           let _result = _string.replaceAll(',', '-')
           return _result
