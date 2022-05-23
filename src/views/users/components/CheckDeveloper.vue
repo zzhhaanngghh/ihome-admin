@@ -3,7 +3,7 @@
     :title="title"
     :visible.sync="dialogFormVisible"
     width="800px"
-    @close="close"
+    @close="() => (dialogFormVisible = false)"
   >
     <el-descriptions
       ref="form"

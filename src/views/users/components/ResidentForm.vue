@@ -10,11 +10,7 @@
         <el-input v-model.trim="form.userName" autocomplete="off"></el-input>
       </el-form-item>
       <el-form-item label="手机号码" prop="phone">
-        <el-input
-          v-model.trim="form.phone"
-          autocomplete="off"
-          :disabled="show"
-        ></el-input>
+        <el-input v-model.trim="form.phone" autocomplete="off"></el-input>
       </el-form-item>
       <!-- <el-form-item label="微信ID" prop="wxId">
         <el-input
