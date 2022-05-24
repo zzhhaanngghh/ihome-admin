@@ -222,7 +222,7 @@
           </el-form-item>
           <el-form-item>
             <el-input
-              v-model.trim="houseQueryForm.queryBean.estateName"
+              v-model.trim="houseQueryForm.queryBean.projectName"
               placeholder="项目名称"
               clearable
             />
@@ -247,7 +247,7 @@
       >
         <el-table-column
           show-overflow-tooltip
-          prop="estateName"
+          prop="projectName"
           label="项目名称"
           width="100"
         ></el-table-column>

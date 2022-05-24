@@ -77,7 +77,7 @@
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-location-outline"></i>
-          审核状态
+          状态
         </template>
         <el-tag
           size="small"
@@ -86,15 +86,15 @@
               ? 'success'
               : form.issuesStatus == 4
               ? 'danger'
-              : form.issuesStatus == 1
-              ? 'info'
-              : 'warning'
+              : form.issuesStatus == 2
+              ? 'warning'
+              : 'info'
           "
         >
           {{ getValue(form.issuesStatus) }}
         </el-tag>
       </el-descriptions-item>
-      <el-descriptions-item>
+      <!-- <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-location-outline"></i>
           整改状态
@@ -117,7 +117,7 @@
               : '待整改'
           }}
         </el-tag>
-      </el-descriptions-item>
+      </el-descriptions-item> -->
     </el-descriptions>
     <el-descriptions class="margin-top" :column="1" border :model="form">
       <el-descriptions-item>
@@ -168,7 +168,7 @@
     </el-descriptions>
     <div v-if="form.issueImages2 != null" slot="footer" class="dialog-footer">
       <el-button
-        v-if="form.issuesStatus == 11 || form.issuesStatus == 2"
+        v-if="form.issuesStatus == 2"
         type="danger"
         size="small"
         @click="confirm(false)"
@@ -176,7 +176,7 @@
         不通过审核
       </el-button>
       <el-button
-        v-if="form.issuesStatus == 11 || form.issuesStatus == 2"
+        v-if="form.issuesStatus == 2"
         type="primary"
         size="small"
         @click="confirm(true)"
@@ -230,7 +230,7 @@
           case 1:
             return '待上传'
           case 11:
-            return '待审核'
+            return '已上传'
           case 2:
             return '待审核'
           case 3:

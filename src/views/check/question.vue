@@ -106,7 +106,7 @@ qualityId (string, optional): 质量问题id -->
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="审核状态"
+        label="状态"
         prop="issuesStatus"
         width="120"
       >
@@ -118,39 +118,12 @@ qualityId (string, optional): 质量问题id -->
                 ? 'success'
                 : row.issuesStatus == 4
                 ? 'danger'
-                : row.issuesStatus == 1
-                ? 'info'
-                : 'warning'
+                : row.issuesStatus == 2
+                ? 'warning'
+                : 'info'
             "
           >
             {{ getValue(row.issuesStatus) }}
-          </el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column
-        show-overflow-tooltip
-        label="整改状态"
-        prop="issuesStatus"
-        width="120"
-      >
-        <template #default="{ row }">
-          <el-tag
-            size="small"
-            :type="
-              row.issueImages2 == null
-                ? 'info'
-                : row.issuesStatus == 3
-                ? 'success'
-                : 'warning'
-            "
-          >
-            {{
-              row.issueImages2 == null
-                ? '未选择'
-                : row.issuesStatus == 3
-                ? '已整改'
-                : '待整改'
-            }}
           </el-tag>
         </template>
       </el-table-column>
@@ -259,7 +232,7 @@ qualityId (string, optional): 质量问题id -->
           pageSize: 10,
           queryBean: {
             issuesType: '质量问题',
-            statusList: [4, 2, 3, 11],
+            statusList: [4, 2, 3],
           },
         },
       }
@@ -287,7 +260,7 @@ qualityId (string, optional): 质量问题id -->
           case 1:
             return '待上传'
           case 11:
-            return '待审核'
+            return '已上传'
           case 2:
             return '待审核'
           case 3:
