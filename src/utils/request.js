@@ -29,7 +29,7 @@ const handleCode = (code, msg) => {
       Vue.prototype.$baseMessage(msg || `后端接口${code}异常`, 'error')
       store.dispatch('user/resetAccessToken').catch(() => {})
       if (loginInterception) {
-        // location.reload()
+        location.reload()
       }
       break
     case noPermissionCode:

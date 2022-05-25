@@ -83,6 +83,19 @@
         </template>
         <el-tag size="small">{{ form.issuesDesc }}</el-tag>
       </el-descriptions-item>
+      <el-descriptions-item
+        v-if="form.attributes.video != null && form.attributes.video != ''"
+      >
+        <template slot="label">
+          <i class="el-icon-chat-line-square"></i>
+          现场视频
+        </template>
+        <video
+          :src="transfer(form.attributes.video)"
+          controls
+          style="width: 100%; height: 300px"
+        ></video>
+      </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-picture-outline"></i>
