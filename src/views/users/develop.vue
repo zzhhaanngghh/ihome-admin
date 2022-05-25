@@ -88,27 +88,11 @@
       <el-table-column show-overflow-tooltip label="操作" width="300">
         <template #default="{ row }">
           <el-button type="primary" @click="handleEdit(row)">审核</el-button>
-          <el-button
-            v-if="row.status == 2"
-            type="primary"
-            @click="handleSet(row)"
-          >
-            设置地产
-          </el-button>
-          <el-button
-            v-if="row.status == 2"
-            type="info"
-            @click="handleDetails(row)"
-          >
-            查看
-          </el-button>
         </template>
       </el-table-column>
     </el-table>
     <develop-form ref="edit" @fetch-data="fetchData"></develop-form>
-    <set-company ref="set" @fetch-data="fetchData"></set-company>
     <check-developer ref="check" @fetch-data="fetchData"></check-developer>
-    <show-company ref="show" @fetch-data="fetchData"></show-company>
     <!-- <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -122,13 +106,12 @@
 </template>
 <script>
   import { getDevelopList } from '@/api/user'
-  import SetCompany from './components/SetCompany.vue'
+
   import DevelopForm from './components/DevelopForm.vue'
   import CheckDeveloper from './components/CheckDeveloper.vue'
-  import ShowCompany from './components/ShowCompany.vue'
   export default {
     name: 'List',
-    components: { SetCompany, DevelopForm, CheckDeveloper, ShowCompany },
+    components: { DevelopForm, CheckDeveloper },
     data() {
       return {
         imgShow: true,
@@ -174,11 +157,6 @@
           this.$refs['check'].showEdit()
         }
       },
-      handleSet(row) {
-        if (row.id) {
-          this.$refs['set'].showEdit(row)
-        }
-      },
       handleDelete(row) {
         if (row.userId) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
@@ -191,12 +169,7 @@
           return false
         }
       },
-      handleDetails(row) {
-        console.log(row)
-        if (row.id) {
-          this.$refs['show'].showEdit(row)
-        }
-      },
+
       // handleCurrentChange(val) {
       //   this.queryForm.pageNum = val
       //   this.fetchData()

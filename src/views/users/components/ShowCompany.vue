@@ -37,7 +37,7 @@
           <i class="el-icon-chat-line-square"></i>
           介绍描述
         </template>
-        <el-input v-model="form.companyDes" type="textarea"></el-input>
+        <el-input v-model="form.companyInfo" type="textarea"></el-input>
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
@@ -131,7 +131,7 @@
         }
       },
       async showEdit(row) {
-        const { data } = await showDeveloperInfo(row.id)
+        const { data } = await showDeveloperInfo(row.userId)
         if (data.status == 0) {
           this.dialogFormVisible = true
           let result = data.body

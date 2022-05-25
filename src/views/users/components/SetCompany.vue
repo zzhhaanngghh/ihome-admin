@@ -22,7 +22,7 @@
       </el-form-item>
       <el-form-item label="介绍描述">
         <el-input
-          v-model.trim="form.companyDes"
+          v-model.trim="form.companyInfo"
           type="textarea"
           autocomplete="off"
           placeholder="请输入介绍描述"
@@ -93,7 +93,7 @@
           imgs2: [],
           newsDes: '',
           estateDes: '',
-          companyDes: '',
+          companyInfo: '',
         },
         dialogFormVisible: false,
         show: false,
@@ -142,11 +142,10 @@
           imgs2: [],
           newsDes: '',
           estateDes: '',
-          companyDes: '',
+          companyInfo: '',
         }
-        if (row.id) {
+        if (row.userId) {
           console.log(row)
-
           this.row = row
           this.show = true
           this.form.userId = row.userId
@@ -155,15 +154,13 @@
         this.dialogFormVisible = true
       },
       close() {
-        this.$refs['form'].resetFields()
-        this.form = this.$options.data().form
         this.form = {
           imgs: [],
           imgs1: [],
           imgs2: [],
           newsDes: '',
           estateDes: '',
-          companyDes: '',
+          companyInfo: '',
         }
         this.pixList1 = []
         this.pixList2 = []
@@ -180,7 +177,7 @@
             if (this.form.imgs.length == 0) {
               this.$baseMessage('请上传公司图片', 'warning')
               return
-            } else if (this.form.companyDes == '') {
+            } else if (this.form.companyInfo == '') {
               this.$baseMessage('请填写公司描述', 'warning')
               return
             } else if (this.form.imgs1.length == 0) {
@@ -197,7 +194,7 @@
             }
             let _push_form = {}
             _push_form.companyName = this.row.businessEstateName
-            _push_form.userId = this.row.id
+            _push_form.userId = this.row.userId
             _push_form.companyDes = JSON.stringify(this.form)
             const { data } = await setCompanyInfo(_push_form)
             if (data.status == 0) {

@@ -77,6 +77,13 @@
             placeholder="请输入项目描述"
           ></el-input>
         </el-form-item>
+        <el-form-item label="咨询方式" prop="estatesTags">
+          <el-input
+            v-model.trim="extraForm.attributes.phone"
+            type="number"
+            placeholder="请输入咨询方式"
+          ></el-input>
+        </el-form-item>
       </el-form>
     </el-card>
     <div slot="footer" class="dialog-footer">
@@ -104,7 +111,7 @@
           priceMax: 0,
           priceMin: 0,
           tags: [],
-          attributes: { desc: '' },
+          attributes: { desc: '', phone: '' },
         },
         buildingVo: [],
         rules: {
@@ -165,7 +172,7 @@
           priceMax: 0,
           priceMin: 0,
           tags: [],
-          attributes: { desc: '' },
+          attributes: { desc: '', phone: '' },
         }
       },
       // 保存额外信息
@@ -178,6 +185,9 @@
           return
         } else if (this.extraForm.priceMin == 0) {
           this.$baseMessage('最低价不能为0', 'error')
+          return
+        } else if (this.extraForm.attributes.phone == '') {
+          this.$baseMessage('咨询方式不能为空', 'error')
           return
         }
         this.$refs['extraForm'].validate(async (valid) => {

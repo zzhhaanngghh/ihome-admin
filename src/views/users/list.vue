@@ -76,7 +76,7 @@
         prop="roleId"
         :formatter="formatterType"
       ></el-table-column>
-      <el-table-column show-overflow-tooltip label="操作" width="200">
+      <el-table-column show-overflow-tooltip label="操作" width="300">
         <template #default="{ row }">
           <!-- <el-button
             type="primary"
@@ -86,10 +86,25 @@
           <el-button
             v-if="row.roleId != 5"
             type="danger"
-            icon="el-icon-delete"
             @click="handleDelete(row)"
-          ></el-button>
+          >
+            删除
+          </el-button>
           <!-- <el-button type="text" >删除</el-button> -->
+          <el-button
+            v-if="row.roleId == 3"
+            type="primary"
+            @click="handleSet(row)"
+          >
+            设置地产
+          </el-button>
+          <el-button
+            v-if="row.roleId == 3"
+            type="info"
+            @click="handleDetails(row)"
+          >
+            查看
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -103,23 +118,19 @@
       @size-change="handleSizeChange"
     ></el-pagination>
     <!-- <table-edit ref="edit">修改表单 </table-edit> -->
+    <set-company ref="set" @fetch-data="fetchData"></set-company>
+    <show-company ref="show" @fetch-data="fetchData"></show-company>
   </div>
 </template>
 <script>
   import { getUserList, deleteUser, deleteDeveloperInfo } from '@/api/user'
   import store from '@/store'
+  import SetCompany from './components/SetCompany.vue'
+  import ShowCompany from './components/ShowCompany.vue'
+
   export default {
     name: 'List',
-    filters: {
-      statusFilter(status) {
-        const statusMap = {
-          published: 'success',
-          draft: 'gray',
-          deleted: 'danger',
-        }
-        return statusMap[status]
-      },
-    },
+    components: { SetCompany, ShowCompany },
     data() {
       return {
         imgShow: true,
@@ -147,6 +158,11 @@
     },
     mounted() {},
     methods: {
+      handleSet(row) {
+        if (row.userId) {
+          this.$refs['set'].showEdit(row)
+        }
+      },
       formatterType(row) {
         let type = row.roleId
         switch (type) {
@@ -160,6 +176,12 @@
             return '驻场人员'
           case '5':
             return '管理员'
+        }
+      },
+      handleDetails(row) {
+        console.log(row)
+        if (row.userId) {
+          this.$refs['show'].showEdit(row)
         }
       },
       // handleAdd() {
