@@ -19,17 +19,18 @@
             disabled
           ></el-input>
         </el-form-item>
-        <el-form-item label="样图" prop="imgs">
+        <el-form-item label="样图">
           <el-upload
             ref="imageUrl"
             :file-list="imageUrlfileList"
             action="imageUrl"
             list-type="picture-card"
             :before-upload="imageUrlBeforeUpload"
+            :on-remove="removeFile"
             name="file"
             :http-request="uploadImage"
             multiple
-            limit="6"
+            :limit="6"
           >
             <i class="el-icon-plus"></i>
             <!-- <el-button size="small" type="primary" icon="el-icon-upload">
@@ -60,27 +61,28 @@
         <el-form-item label="地产标签" prop="tags">
           <el-select
             v-model="extraForm.tags"
-            multiple
             collapse-tags
+            multiple
             placeholder="请选择"
             size="medium"
+            clearable
           >
             <el-option
               v-for="item in buildingTags"
               :key="item.constantId"
               :label="item.constantValue"
-              :value="item.constantId"
+              :value="item.constantId + ''"
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="项目描述" prop="estatesTags">
+        <el-form-item label="项目描述">
           <el-input
             v-model.trim="extraForm.attributes.desc"
             type="textarea"
             placeholder="请输入项目描述"
           ></el-input>
         </el-form-item>
-        <el-form-item label="咨询方式" prop="estatesTags">
+        <el-form-item label="咨询方式">
           <el-input
             v-model.trim="extraForm.attributes.phone"
             type="number"
@@ -97,16 +99,16 @@
 </template>
 
 <script>
-  import { setExtraInfo } from '@/api/building'
+  import { setExtraInfo, getExtraInfo, updateExtraInfo } from '@/api/building'
   import { getByType, getHouseType } from '@/api/tag'
   import { upload } from '@/api/upload'
+  import _net from '../../../config/net.config'
   import _ from 'lodash'
   export default {
     name: 'ExtraInfo',
     data() {
       return {
         buildingTags: [],
-        buildingTagsValue: [],
         imageUrlfileList: [],
         extraForm: {
           estateId: '',
@@ -130,13 +132,11 @@
           tags: [
             { required: true, trigger: 'blur', message: '请选择地产标签' },
           ],
-          imgs: [
-            { required: true, trigger: 'blur', message: '请上传户型图片' },
-          ],
         },
         title: '',
         dialogFormVisible: false,
         show: false,
+        isEdit: false,
       }
     },
     methods: {
@@ -147,18 +147,68 @@
         }
         return isRightSize
       },
+      removeFile(file, fileList) {
+        console.log(file)
+        console.log(fileList)
+        let _temp = this.imageUrlfileList.filter(function (item) {
+          return item.id != file.id
+        })
+        this.imageUrlfileList = _temp
+      },
       async uploadImage(param) {
+        console.log(param)
         const formData = new FormData()
         formData.append('fileType', 1)
         formData.append('file', param.file)
         console.log(formData)
         const { data } = await upload(formData)
-        this.extraForm.imgs.push(data.body.fileId)
+        if (data.status == 0) {
+          // let base = 'https://note.zjut.club'
+          let base = _net.baseURL
+          const element = base + '/file/download?fileId=' + data.body.fileId
+          this.imageUrlfileList.push({ url: element, id: data.body.fileId })
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+        // this.extraForm.imgs.push(data.body.fileId)
+        // if (data.status == 0) {
+        //   this.push
+        // } else {
+        // }
+        console.log(this.imageUrlfileList)
       },
 
-      showEdit(row) {
-        if (row) {
+      async showEdit(row) {
+        if (row.floorId) {
           this.title = '配置额外信息'
+          const { data } = await getExtraInfo(row.floorId)
+          if (data.status == 0) {
+            console.log(data.body)
+            if (data.body != null) {
+              this.isEdit = true
+              let clone = _.cloneDeep(data.body)
+              let _imagIds = clone.imgs == null ? [] : clone.imgs.split(',')
+              let _file = []
+              // let base = 'https://note.zjut.club'
+              let base = _net.baseURL
+              for (let index = 0; index < _imagIds.length; index++) {
+                const element =
+                  base + '/file/download?fileId=' + _imagIds[index]
+                _file.push({ url: element, id: _imagIds[index] })
+              }
+              console.log(_file)
+              this.imageUrlfileList = _file
+              clone.tags = clone.tags.split(',')
+              this.extraForm = clone
+            } else {
+              this.isEdit = false
+              this.imageUrlfileList = []
+              this.resize()
+            }
+          } else {
+            this.$baseMessage(data.message, 'error')
+          }
+
           this.show = true
           this.buildingVo = Object.assign({}, row)
           this.extraForm.estateId = row.floorId
@@ -166,9 +216,7 @@
         }
         this.dialogFormVisible = true
       },
-      close() {
-        console.log('准备关闭')
-        this.dialogFormVisible = false
+      resize() {
         this.extraForm = {
           estateId: '',
           imgs: [],
@@ -178,32 +226,60 @@
           attributes: { desc: '', phone: '' },
         }
       },
+      close() {
+        console.log('准备关闭')
+        this.dialogFormVisible = false
+        this.resize()
+      },
       // 保存额外信息
       save() {
-        if (this.extraForm.tags.length == 0) {
-          this.$baseMessage('请选择地产标签', 'error')
-          return
-        } else if (this.extraForm.priceMax == 0) {
-          this.$baseMessage('最高价不能为0', 'error')
-          return
-        } else if (this.extraForm.priceMin == 0) {
-          this.$baseMessage('最低价不能为0', 'error')
-          return
-        } else if (this.extraForm.attributes.phone == '') {
-          this.$baseMessage('咨询方式不能为空', 'error')
-          return
-        }
         this.$refs['extraForm'].validate(async (valid) => {
           if (valid) {
             let item = _.cloneDeep(this.extraForm)
+            if (this.extraForm.tags.length == 0) {
+              this.$baseMessage('请选择地产标签', 'error')
+              return
+            } else if (this.extraForm.priceMax == 0) {
+              this.$baseMessage('最高价不能为0', 'error')
+              return
+            } else if (this.extraForm.priceMin == 0) {
+              this.$baseMessage('最低价不能为0', 'error')
+              return
+            } else if (this.extraForm.attributes.phone == '') {
+              this.$baseMessage('咨询方式不能为空', 'error')
+              return
+            } else if (this.imageUrlfileList.length == 0) {
+              this.$baseMessage('上传的图片不能为空', 'error')
+              return
+            }
+            let temp = []
+            for (let index = 0; index < this.imageUrlfileList.length; index++) {
+              const element = this.imageUrlfileList[index].id
+              temp.push(element)
+            }
             item.tags = this.extraForm.tags.toString()
-            item.imgs = this.extraForm.imgs.toString()
+            item.imgs = temp.toString()
             item.priceMax = Number(item.priceMax)
             item.priceMin = Number(item.priceMin)
-            const { data } = await setExtraInfo(item)
-            this.$baseMessage(data.message, 'success')
-            this.$emit('fetch-data')
-            this.close()
+            if (this.isEdit) {
+              const { data } = await updateExtraInfo(item)
+              if (data.status == 0) {
+                this.$baseMessage('更新成功!', 'success')
+                this.$emit('fetch-data')
+                this.close()
+              } else {
+                this.$baseMessage(data.message, 'success')
+              }
+            } else {
+              const { data } = await setExtraInfo(item)
+              if (data.status == 0) {
+                this.$baseMessage('设置成功！', 'success')
+                this.$emit('fetch-data')
+                this.close()
+              } else {
+                this.$baseMessage(data.message, 'success')
+              }
+            }
           }
         })
       },

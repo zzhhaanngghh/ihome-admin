@@ -32,7 +32,22 @@ export function setExtraInfo(data) {
     data,
   })
 }
-
+// 配置地产额外信息
+export function updateExtraInfo(data) {
+  return request({
+    url: '/estateManage/updateBusinessRealEstateExtraInfo',
+    method: 'post',
+    data,
+  })
+}
+// 配置地产额外信息
+export function getExtraInfo(id) {
+  return request({
+    url: '/estateManage/getBusinessRealEstateExtraInfo',
+    method: 'get',
+    params: { estateId: id },
+  })
+}
 // 配置公建芯房树列表
 export function setMapTree(data) {
   return request({

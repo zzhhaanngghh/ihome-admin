@@ -6,12 +6,7 @@
     @close="close"
   >
     <el-card shadow="hover">
-      <el-form
-        ref="extraForm"
-        :model="extraForm"
-        :rules="rules"
-        label-width="100px"
-      >
+      <el-form ref="extraForm" :model="extraForm" label-width="100px">
         <!-- 添加户型 -->
         <el-button type="primary" @click="addHouse">新增户型</el-button>
         <el-form-item
