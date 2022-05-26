@@ -163,7 +163,7 @@
         console.log(formData)
         const { data } = await upload(formData)
         if (data.status == 0) {
-          // let base = 'https://note.zjut.club'
+          // let base = 'https://app.aixinfang.vip'
           let base = _net.baseURL
           const element = base + '/file/download?fileId=' + data.body.fileId
           this.imageUrlfileList.push({ url: element, id: data.body.fileId })
@@ -189,7 +189,7 @@
               let clone = _.cloneDeep(data.body)
               let _imagIds = clone.imgs == null ? [] : clone.imgs.split(',')
               let _file = []
-              // let base = 'https://note.zjut.club'
+              // let base = 'https://app.aixinfang.vip'
               let base = _net.baseURL
               for (let index = 0; index < _imagIds.length; index++) {
                 const element =

@@ -205,7 +205,7 @@
     computed: {
       transfer(id) {
         return function (id) {
-          // let base = 'https://note.zjut.club'
+          // let base = 'https://app.aixinfang.vip'
           let base = _net.baseURL
           return base + '/file/download?fileId=' + id
         }
