@@ -2,7 +2,7 @@
   <el-dialog
     :title="title"
     :visible.sync="dialogFormVisible"
-    width="600px"
+    width="700px"
     @close="close"
   >
     <el-card shadow="hover">
@@ -24,14 +24,17 @@
             ref="imageUrl"
             :file-list="imageUrlfileList"
             action="imageUrl"
+            list-type="picture-card"
             :before-upload="imageUrlBeforeUpload"
             name="file"
             :http-request="uploadImage"
             multiple
+            limit="6"
           >
-            <el-button size="small" type="primary" icon="el-icon-upload">
+            <i class="el-icon-plus"></i>
+            <!-- <el-button size="small" type="primary" icon="el-icon-upload">
               点击上传
-            </el-button>
+            </el-button> -->
           </el-upload>
         </el-form-item>
         <el-row>

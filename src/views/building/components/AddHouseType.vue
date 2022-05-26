@@ -102,7 +102,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="图片" prop="imgId">
+        <el-form-item label="图片（一张）" prop="imgId">
           <el-upload
             ref="imageUrl"
             :file-list="imageUrlfileList"
@@ -110,10 +110,10 @@
             :before-upload="imageUrlBeforeUpload"
             name="file"
             :http-request="uploadImage"
+            list-type="picture-card"
+            limit="1"
           >
-            <el-button size="small" type="primary" icon="el-icon-upload">
-              点击上传
-            </el-button>
+            <i class="el-icon-plus"></i>
           </el-upload>
         </el-form-item>
       </el-form>
