@@ -13,7 +13,7 @@
           <el-option label="产品愿景" value="5"></el-option>
         </el-select>
       </el-form-item>
-      <el-form-item v-show="showImg" label="图片" prop="imageUrl">
+      <!-- <el-form-item v-show="showImg" label="图片" prop="imageUrl">
         <el-upload
           ref="imageUrl"
           :file-list="imageUrlfileList"
@@ -26,13 +26,27 @@
             点击上传
           </el-button>
         </el-upload>
-      </el-form-item>
+      </el-form-item> -->
+      <!-- 图片上传组件辅助-->
+      <el-upload
+        class="avatar-uploader"
+        :action="serverUrl"
+        name="img"
+        :show-file-list="false"
+        :http-request="uploadImage"
+      ></el-upload>
+
       <el-form-item label="内容" prop="content" class="vab-quill-content">
-        <vab-quill
-          v-model="form.content"
-          :min-height="400"
-          :options="options"
-        ></vab-quill>
+        <el-row v-loading="quillUpdateImg">
+          <vab-quill
+            ref="myQuillEditor"
+            v-model="form.content"
+            :min-height="400"
+            :options="options"
+            @change="onEditorChange($event)"
+            @ready="onEditorReady($event)"
+          ></vab-quill>
+        </el-row>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="handleSee">预览效果</el-button>
@@ -57,36 +71,59 @@
     addRealTimeInfo,
   } from '@/api/info'
   import { upload } from '@/api/upload'
+
+  // 工具栏配置
+  const toolbarOptions = [
+    ['bold', 'italic', 'underline', 'strike'], // toggled buttons
+    ['blockquote', 'code-block'],
+
+    [{ header: 1 }, { header: 2 }], // custom button values
+    [{ list: 'ordered' }, { list: 'bullet' }],
+    [{ script: 'sub' }, { script: 'super' }], // superscript/subscript
+    [{ indent: '-1' }, { indent: '+1' }], // outdent/indent
+    [{ direction: 'rtl' }], // text direction
+
+    [{ size: ['small', false, 'large', 'huge'] }], // custom dropdown
+    [{ header: [1, 2, 3, 4, 5, 6, false] }],
+
+    [{ color: [] }, { background: [] }], // dropdown with defaults from theme
+    [{ font: [] }],
+    [{ align: [] }],
+    ['image'],
+    ['clean'], // remove formatting button
+  ]
+
   export default {
     name: 'Editor',
     components: { vabQuill },
     data() {
       return {
+        quillUpdateImg: false, // 根据图片上传状态来确定是否显示loading动画，刚开始是false,不显示
+        serverUrl: _constant.baseURL + '/file/upload', // 这里写你要上传的图片服务器地址
+        dataType: { fileType: 1 },
+        headers: { authCode: sessionStorage.getItem('authCode') },
         showImg: false,
         options: {
           theme: 'snow',
           bounds: document.body,
           debug: 'warn',
           modules: {
-            toolbar: [
-              ['bold', 'italic', 'underline', 'strike'],
-              [{ header: [1, 2, 3, 4, 5, 6, false] }],
-              [{ size: ['small', false, 'large', 'huge'] }],
-              [{ color: [] }, { background: [] }],
-              ['blockquote', 'code-block'],
-              [{ list: 'ordered' }, { list: 'bullet' }],
-              [{ script: 'sub' }, { script: 'super' }],
-              [{ indent: '-1' }, { indent: '+1' }],
-              [{ align: [] }],
-              [{ direction: 'rtl' }],
-              [{ font: [] }],
-              ['clean'],
-              ['link', 'image'],
-            ],
+            toolbar: {
+              container: toolbarOptions, // 工具栏
+              handlers: {
+                image: function (value) {
+                  if (value) {
+                    document.querySelector('.avatar-uploader input').click()
+                  } else {
+                    this.quill.format('image', false)
+                  }
+                },
+              },
+            },
           },
-          placeholder: '内容...',
-          readOnly: false,
         },
+        imageUrl: '',
+        image: '',
         borderColor: '#dcdfe6',
         dialogTableVisible: false,
         imageUrlfileList: [],
@@ -128,21 +165,78 @@
       },
     },
     methods: {
-      imageUrlBeforeUpload(file) {
-        let isRightSize = file.size / 1024 / 1024 < 2
-        if (!isRightSize) {
-          this.$message.error('文件大小超过 2MB')
-        }
-        return isRightSize
-      },
+      // // 上传组件获得的图片地址反渲染近富文本中
+      // handleSuccess(res) {
+      //   // 获取富文本组件实例
+      //   let quill = this.$refs.QuillEditor.Quill
+      //   // 如果上传成功
+      //   if (res) {
+      //     // 获取光标所在位置
+      //     let length = quill.getSelection().index
+      //     // 插入图片，res为服务器返回的图片链接地址
+      //     quill.insertEmbed(length, 'image', res)
+      //     // 调整光标到最后
+      //     quill.setSelection(length + 1)
+      //   } else {
+      //     // 提示信息，需引入Message
+      //     Message.error('图片插入失败')
+      //   }
+      // },
+      // handleAvatarSuccess(res, file) {
+      //   this.image = res.url
+      //   this.handleSuccess(res.url)
+      //   this.imageUrl = URL.createObjectURL(file.raw)
+      // },
+      // beforeAvatarUpload(file) {
+      //   const isJPG = file.type === 'image/jpeg'
+      //   const isLt2M = file.size / 1024 / 1024 < 2
+
+      //   if (!isJPG) {
+      //     this.$message.error('上传头像图片只能是 JPG 格式!')
+      //   }
+      //   if (!isLt2M) {
+      //     this.$message.error('上传头像图片大小不能超过 2MB!')
+      //   }
+      //   return isJPG && isLt2M
+      // },
+      // imageUrlBeforeUpload(file) {
+      //   let isRightSize = file.size / 1024 / 1024 < 2
+      //   if (!isRightSize) {
+      //     this.$message.error('文件大小超过 2MB')
+      //   }
+      //   return isRightSize
+      // },
       async uploadImage(param) {
         const formData = new FormData()
         // formData.fileType = 1
         formData.append('fileType', 1)
         formData.append('file', param.file)
         console.log(formData)
+        this.quillUpdateImg = true
         const { data } = await upload(formData)
-        this.form.imageUrl = data.body.fileId
+        // let base = 'https://note.zjut.club'
+        let base = _constant.baseURL
+        let imageUrl = base + '/file/download?fileId=' + data.body.fileId
+
+        if (data.status == 0) {
+          console.log(this.$refs.myQuillEditor)
+          let quill = this.$refs.myQuillEditor.Quill
+          console.log(quill)
+          // 如果上传成功
+          // 获取光标所在位置
+          let length = quill.getSelection().index
+          // 插入图片  res.info为服务器返回的图片地址
+          quill.insertEmbed(length, 'image', imageUrl)
+          // 调整光标到最后
+          quill.setSelection(length + 1)
+
+          // loading动画消失
+          this.quillUpdateImg = false
+        } else {
+          this.quillUpdateImg = false
+
+          this.$message.error('图片插入失败')
+        }
       },
       handleSee() {
         this.$refs['form'].validate((valid) => {
@@ -206,11 +300,6 @@
               this.borderColor = '#F56C6C'
             }
           })
-          // if (valid) {
-          //   this.$baseMessage('submit!', 'success')
-          // } else {
-          //   return false
-          // }
         })
       },
     },
@@ -245,5 +334,8 @@
         }
       }
     }
+  }
+  .avatar-uploader {
+    display: none;
   }
 </style>
