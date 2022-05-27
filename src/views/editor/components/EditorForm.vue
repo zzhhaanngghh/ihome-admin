@@ -68,7 +68,7 @@
   import { addNews, getNewsDetail } from '@/api/new'
   import { uuid, parseTime } from '@/utils/index'
   import store from '@/store'
-  import _net from '../../config/net.config'
+  import _net from '../../../config/net.config'
 
   // 工具栏配置
   const toolbarOptions = [
@@ -158,8 +158,8 @@
         this.quillUpdateImg = true
         const { data } = await upload(formData)
         // let base = 'https://app.aixinfang.vip'
-        let base = 'https://note.zjut.club'
-        // let base = _net.baseURL
+        // let base = 'https://note.zjut.club'
+        let base = _net.baseURL
         let _imageUrl = base + '/file/download?fileId=' + data.body.fileId
 
         if (data.status == 0) {
@@ -236,8 +236,8 @@
         console.log(formData)
         const { data } = await upload(formData)
         if (data.status == 0) {
-          let base = 'https://note.zjut.club'
-          // let base = _net.baseURL
+          // let base = 'https://note.zjut.club'
+          let base = _net.baseURL
           const element = base + '/file/download?fileId=' + data.body.fileId
           this.fileList.push({ url: element, id: data.body.fileId })
         } else {

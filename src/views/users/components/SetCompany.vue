@@ -6,6 +6,13 @@
     @close="close"
   >
     <el-form ref="form" :model="form" label-width="80px">
+      <el-form-item label="公司名称">
+        <el-input
+          v-model.trim="companyName"
+          autocomplete="off"
+          placeholder="请输入公司名称"
+        ></el-input>
+      </el-form-item>
       <el-form-item label="公司介绍">
         <el-upload
           ref="imageUrl"
@@ -93,6 +100,8 @@
     name: 'SetCompany',
     data() {
       return {
+        companyName: '',
+        companyId: '',
         form: {
           imgs: [],
           imgs1: [],
@@ -183,18 +192,15 @@
           this.$baseMessage(data.message, 'error')
         }
       },
-      showImage(pix) {
-        let pixString = pix
+      showImage(pixString) {
         if (typeof pixString == undefined || pixString == null) {
-          return []
+          return null
         }
+        // let base = 'https://note.zjut.club'
+        let base = _net.baseURL
         let _file = []
-        let base = 'https://note.zjut.club'
-        // let base = _net.baseURL
-        for (let index = 0; index < pixString.length; index++) {
-          const element = base + '/file/download?fileId=' + pixString[index]
-          _file.push({ url: element, id: pixString[index] })
-        }
+        const element = base + '/file/download?fileId=' + pixString
+        _file.push({ url: element, id: pixString })
         return _file
       },
       getImage(pixString) {
@@ -219,6 +225,8 @@
               let result = data.body
               //获取现有的数据
               this.form = JSON.parse(result.companyDes)
+              this.companyName = result.companyName
+              this.companyId = result.companyId
               this.pixList1 = this.showImage(this.form.imgs)
               this.pixList2 = this.showImage(this.form.imgs1)
               this.pixList3 = this.showImage(this.form.imgs2)
@@ -234,6 +242,7 @@
         this.dialogFormVisible = true
       },
       resize() {
+        this.companyName = ''
         this.form = {
           imgs: [],
           imgs1: [],
@@ -253,7 +262,10 @@
       save() {
         this.$refs['form'].validate(async (valid) => {
           if (valid) {
-            if (this.pixList1.length == 0) {
+            if (this.companyName == '') {
+              this.$baseMessage('请填写公司名称', 'warning')
+              return
+            } else if (this.pixList1.length == 0) {
               this.$baseMessage('请上传公司图片', 'warning')
               return
             } else if (this.form.companyInfo == '') {
@@ -275,27 +287,19 @@
             this.form.imgs = this.getImage(this.pixList1)
             this.form.imgs1 = this.getImage(this.pixList2)
             this.form.imgs2 = this.getImage(this.pixList3)
-            _push_form.companyName = this.row.businessEstateName
+            _push_form.companyName = this.companyName
             _push_form.userId = this.row.userId
-            _push_form.companyDes = JSON.stringify(this.form)
             if (this.isEdit) {
-              const { data } = await setCompanyInfo(_push_form)
-              if (data.status == 0) {
-                this.$baseMessage('设置地产信息成功！', 'success')
-                this.$emit('fetch-data')
-                this.close()
-              } else {
-                this.$baseMessage(data.message, 'error')
-              }
+              _push_form.companyId = this.companyId
+            }
+            _push_form.companyDes = JSON.stringify(this.form)
+            const { data } = await setCompanyInfo(_push_form)
+            if (data.status == 0) {
+              this.$baseMessage('设置地产信息成功！', 'success')
+              this.$emit('fetch-data')
+              this.close()
             } else {
-              const { data } = await setCompanyInfo(_push_form)
-              if (data.status == 0) {
-                this.$baseMessage('设置地产信息成功！', 'success')
-                this.$emit('fetch-data')
-                this.close()
-              } else {
-                this.$baseMessage(data.message, 'error')
-              }
+              this.$baseMessage(data.message, 'error')
             }
           } else {
             return false

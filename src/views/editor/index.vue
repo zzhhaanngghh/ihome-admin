@@ -100,8 +100,8 @@
               break
           }
           console.log(pix)
-          let base = 'https://note.zjut.club'
-          // let base = _net.baseURL
+          // let base = 'https://note.zjut.club'
+          let base = _net.baseURL
           let element = base + '/file/download?fileId=' + pix.pixId
           this.fileList = [{ url: element, id: pix.pixId }]
           this.form.content = pix.text
@@ -125,8 +125,8 @@
         console.log(formData)
         const { data } = await upload(formData)
         if (data.status == 0) {
-          let base = 'https://note.zjut.club'
-          // let base = _net.baseURL
+          // let base = 'https://note.zjut.club'
+          let base = _net.baseURL
           const element = base + '/file/download?fileId=' + data.body.fileId
           this.fileList.push({ url: element, id: data.body.fileId })
         } else {
