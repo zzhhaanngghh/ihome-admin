@@ -360,7 +360,7 @@
             : data.partLevel === 1
             ? this.root_drops
             : data.partLevel === 0
-            ? this.usual_drop
+            ? []
             : this.usual_drop
 
         return (
