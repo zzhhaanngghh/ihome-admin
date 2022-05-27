@@ -35,13 +35,13 @@
     >
       <el-table-column
         show-overflow-tooltip
-        prop="businessEstateId"
-        label="楼盘ID"
+        prop="projectName"
+        label="项目名称"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
         prop="estateType"
-        label="类型"
+        label="户型"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
