@@ -8,20 +8,19 @@
         <el-form-item label="子标题" prop="subTitle">
           <el-input v-model.trim="form.subTitle" maxlength="20"></el-input>
         </el-form-item>
-        <el-form-item label="图片" prop="imageUrl">
+        <el-form-item label="预览图">
           <el-upload
-            ref="imageUrl"
-            :file-list="imageUrlfileList"
+            :file-list="fileList"
             action="imageUrl"
+            list-type="picture-card"
             :before-upload="imageUrlBeforeUpload"
+            :on-remove="removeFile"
             name="file"
             :http-request="uploadImage"
+            multiple
+            :limit="1"
           >
-            <!-- <img v-if="form.imageUrl" :src="form.imageUrl" class="pix" />
-          <i v-else class="el-icon-plus"></i> -->
-            <el-button size="small" type="primary" icon="el-icon-upload">
-              点击上传
-            </el-button>
+            <i class="el-icon-plus"></i>
           </el-upload>
           <!-- <el-input v-model="form.imageUrl" maxlength="20"></el-input> -->
         </el-form-item>
@@ -69,6 +68,8 @@
   import { addNews, getNewsDetail } from '@/api/new'
   import { uuid, parseTime } from '@/utils/index'
   import store from '@/store'
+  import _net from '../../config/net.config'
+
   // 工具栏配置
   const toolbarOptions = [
     ['bold', 'italic', 'underline', 'strike'], // toggled buttons
@@ -120,7 +121,7 @@
         },
         borderColor: '#dcdfe6',
         dialogTableVisible: false,
-        imageUrlfileList: [],
+        fileList: [],
         form: {
           browseCount: 0, //浏览量
           context: '',
@@ -136,9 +137,6 @@
           title: [{ required: true, trigger: 'blur', message: '请输入标题' }],
           subTitle: [
             { required: true, trigger: 'blur', message: '请输入子标题' },
-          ],
-          imageUrl: [
-            { required: true, trigger: 'blur', message: '请上传预览图' },
           ],
           context: [{ required: true, trigger: 'blur', message: '请输入正文' }],
         },
@@ -157,12 +155,12 @@
         // formData.fileType = 1
         formData.append('fileType', 1)
         formData.append('file', param.file)
-        console.log(formData)
         this.quillUpdateImg = true
         const { data } = await upload(formData)
         // let base = 'https://app.aixinfang.vip'
-        let base = _constant.baseURL
-        let imageUrl = base + '/file/download?fileId=' + data.body.fileId
+        let base = 'https://note.zjut.club'
+        // let base = _net.baseURL
+        let _imageUrl = base + '/file/download?fileId=' + data.body.fileId
 
         if (data.status == 0) {
           console.log(this.$refs.myQuillEditor)
@@ -172,10 +170,10 @@
           // 获取光标所在位置
           let length = quill.getSelection().index
           // 插入图片  res.info为服务器返回的图片地址
-          quill.insertEmbed(length, 'image', imageUrl)
+          quill.insertEmbed(length, 'image', _imageUrl)
           // 调整光标到最后
           quill.setSelection(length + 1)
-
+          console.log(quill)
           // loading动画消失
           this.quillUpdateImg = false
         } else {
@@ -184,7 +182,22 @@
           this.$message.error('图片插入失败')
         }
       },
+      resize() {
+        this.form = {
+          browseCount: 0, //浏览量
+          context: '',
+          imageUrl: '',
+          infoId: '', //随机id
+          publishDate: '',
+          publisherId: '', //上传者id
+          publisherName: '',
+          subTitle: '',
+          title: '',
+        }
+        this.fileList = []
+      },
       showEdit(row) {
+        this.resize()
         if (!row) {
           this.title = '新建资讯'
           this.show = false
@@ -197,8 +210,7 @@
         this.dialogFormVisible = true
       },
       close() {
-        this.$refs['form'].resetFields()
-        this.form = this.$options.data().form
+        this.resize()
         this.dialogFormVisible = false
       },
       imageUrlBeforeUpload(file) {
@@ -208,13 +220,30 @@
         }
         return isRightSize
       },
+      removeFile(file, fileList) {
+        console.log(file)
+        console.log(fileList)
+        let _temp = this.fileList.filter(function (item) {
+          return item.id != file.id
+        })
+        this.fileList = _temp
+      },
       async uploadImage(param) {
+        console.log(param)
         const formData = new FormData()
         formData.append('fileType', 1)
         formData.append('file', param.file)
         console.log(formData)
         const { data } = await upload(formData)
-        this.form.imageUrl = data.body.fileId
+        if (data.status == 0) {
+          let base = 'https://note.zjut.club'
+          // let base = _net.baseURL
+          const element = base + '/file/download?fileId=' + data.body.fileId
+          this.fileList.push({ url: element, id: data.body.fileId })
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+        console.log(this.fileList)
       },
       handleSee() {
         this.$refs['form'].validate((valid) => {
@@ -226,18 +255,6 @@
           }
         })
       },
-      async add() {
-        const formatData = {}
-        formatData = this.form
-        formatData.browseCount = 0
-        formatData.infoId = uuid(32)
-        formatData.publisherId = store.getters['user/userId']
-        formatData.publisherName = store.getters['user/username']
-        let time = new Date()
-        formatData.publishDate = parseTime(time)
-        const { data } = await addNews(this.form)
-        console.log(data)
-      },
       handleSave() {
         this.$refs['form'].validate(async (valid) => {
           this.$refs.form.validateField('context', (errorMsg) => {
@@ -245,7 +262,12 @@
           })
           if (valid) {
             if (this.title == '新建资讯') {
+              if (this.fileList.length == 0) {
+                this.$baseMessage('上传的预览图片不能为空', 'error')
+                return
+              }
               let formatData = this.form
+              formatData.imageUrl = this.fileList[0].id
               formatData.browseCount = 0
               formatData.infoId = uuid(32)
               formatData.publisherId = store.getters['user/userId']
