@@ -96,14 +96,7 @@
             type="primary"
             @click="handleSet(row)"
           >
-            设置地产
-          </el-button>
-          <el-button
-            v-if="row.roleId == 3"
-            type="info"
-            @click="handleDetails(row)"
-          >
-            查看
+            地产信息
           </el-button>
         </template>
       </el-table-column>
@@ -119,18 +112,16 @@
     ></el-pagination>
     <!-- <table-edit ref="edit">修改表单 </table-edit> -->
     <set-company ref="set" @fetch-data="fetchData"></set-company>
-    <show-company ref="show" @fetch-data="fetchData"></show-company>
   </div>
 </template>
 <script>
   import { getUserList, deleteUser, deleteDeveloperInfo } from '@/api/user'
   import store from '@/store'
   import SetCompany from './components/SetCompany.vue'
-  import ShowCompany from './components/ShowCompany.vue'
 
   export default {
     name: 'List',
-    components: { SetCompany, ShowCompany },
+    components: { SetCompany },
     data() {
       return {
         imgShow: true,
@@ -176,12 +167,6 @@
             return '驻场人员'
           case '5':
             return '管理员'
-        }
-      },
-      handleDetails(row) {
-        console.log(row)
-        if (row.userId) {
-          this.$refs['show'].showEdit(row)
         }
       },
       // handleAdd() {

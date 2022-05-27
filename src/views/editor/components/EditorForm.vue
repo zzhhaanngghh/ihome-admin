@@ -25,11 +25,21 @@
           </el-upload>
           <!-- <el-input v-model="form.imageUrl" maxlength="20"></el-input> -->
         </el-form-item>
+        <el-upload
+          class="avatar-uploader"
+          action="serverUrl"
+          name="img"
+          :show-file-list="false"
+          :http-request="uploadImageVab"
+        ></el-upload>
         <el-form-item label="内容" prop="context" class="vab-quill-content">
           <vab-quill
+            ref="myQuillEditor"
             v-model="form.context"
             :min-height="400"
             :options="options"
+            @change="onEditorChange($event)"
+            @ready="onEditorReady($event)"
           ></vab-quill>
         </el-form-item>
       </el-form>
@@ -59,31 +69,51 @@
   import { addNews, getNewsDetail } from '@/api/new'
   import { uuid, parseTime } from '@/utils/index'
   import store from '@/store'
+  // 工具栏配置
+  const toolbarOptions = [
+    ['bold', 'italic', 'underline', 'strike'], // toggled buttons
+    ['blockquote', 'code-block'],
+
+    [{ header: 1 }, { header: 2 }], // custom button values
+    [{ list: 'ordered' }, { list: 'bullet' }],
+    [{ script: 'sub' }, { script: 'super' }], // superscript/subscript
+    [{ indent: '-1' }, { indent: '+1' }], // outdent/indent
+    [{ direction: 'rtl' }], // text direction
+
+    [{ size: ['small', false, 'large', 'huge'] }], // custom dropdown
+    [{ header: [1, 2, 3, 4, 5, 6, false] }],
+
+    [{ color: [] }, { background: [] }], // dropdown with defaults from theme
+    [{ font: [] }],
+    [{ align: [] }],
+    ['image'],
+    ['clean'], // remove formatting button
+  ]
+
   export default {
     name: 'EditorForm',
     components: { vabQuill },
     data() {
       return {
+        quillUpdateImg: false, // 根据图片上传状态来确定是否显示loading动画，刚开始是false,不显示
+
         options: {
           theme: 'snow',
           bounds: document.body,
           debug: 'warn',
           modules: {
-            toolbar: [
-              ['bold', 'italic', 'underline', 'strike'],
-              [{ header: [1, 2, 3, 4, 5, 6, false] }],
-              [{ size: ['small', false, 'large', 'huge'] }],
-              [{ color: [] }, { background: [] }],
-              ['blockquote', 'code-block'],
-              [{ list: 'ordered' }, { list: 'bullet' }],
-              [{ script: 'sub' }, { script: 'super' }],
-              [{ indent: '-1' }, { indent: '+1' }],
-              [{ align: [] }],
-              [{ direction: 'rtl' }],
-              [{ font: [] }],
-              ['clean'],
-              ['link', 'image'],
-            ],
+            toolbar: {
+              container: toolbarOptions, // 工具栏
+              handlers: {
+                image: function (value) {
+                  if (value) {
+                    document.querySelector('.avatar-uploader input').click()
+                  } else {
+                    this.quill.format('image', false)
+                  }
+                },
+              },
+            },
           },
           placeholder: '内容...',
           readOnly: false,
@@ -122,6 +152,38 @@
     },
 
     methods: {
+      async uploadImageVab(param) {
+        const formData = new FormData()
+        // formData.fileType = 1
+        formData.append('fileType', 1)
+        formData.append('file', param.file)
+        console.log(formData)
+        this.quillUpdateImg = true
+        const { data } = await upload(formData)
+        // let base = 'https://app.aixinfang.vip'
+        let base = _constant.baseURL
+        let imageUrl = base + '/file/download?fileId=' + data.body.fileId
+
+        if (data.status == 0) {
+          console.log(this.$refs.myQuillEditor)
+          let quill = this.$refs.myQuillEditor.Quill
+          console.log(quill)
+          // 如果上传成功
+          // 获取光标所在位置
+          let length = quill.getSelection().index
+          // 插入图片  res.info为服务器返回的图片地址
+          quill.insertEmbed(length, 'image', imageUrl)
+          // 调整光标到最后
+          quill.setSelection(length + 1)
+
+          // loading动画消失
+          this.quillUpdateImg = false
+        } else {
+          this.quillUpdateImg = false
+
+          this.$message.error('图片插入失败')
+        }
+      },
       showEdit(row) {
         if (!row) {
           this.title = '新建资讯'
@@ -210,3 +272,8 @@
     },
   }
 </script>
+<style lang="scss" scoped>
+  .avatar-uploader {
+    display: none;
+  }
+</style>

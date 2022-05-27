@@ -246,6 +246,15 @@ export const asyncRoutes = [
         },
       },
       {
+        path: 'state',
+        name: 'State',
+        component: () => import('@/views/editor/state'),
+        meta: {
+          title: '权限协议',
+          icon: 'exclamation',
+        },
+      },
+      {
         path: 'list',
         name: 'EditorList',
         component: () => import('@/views/editor/list'),
