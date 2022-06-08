@@ -18,6 +18,7 @@
             :column="1"
             border
             :model="nodeInfo"
+            style="position: fixed; width: 35%"
           >
             <el-descriptions-item>
               <template slot="label">
@@ -33,6 +34,15 @@
               </template>
               <el-tag size="small" type="success">
                 {{ nodeInfo.partLevel }}
+              </el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item>
+              <template slot="label">
+                <i class="el-icon-s-operation"></i>
+                排序层级
+              </template>
+              <el-tag size="small" type="success">
+                {{ nodeInfo.sort }}
               </el-tag>
             </el-descriptions-item>
             <el-descriptions-item>
@@ -100,6 +110,12 @@
         <el-form-item label="节点名称">
           <el-input v-model.trim="nodeFormData.newPartName"></el-input>
         </el-form-item>
+        <el-form-item label="排序层级">
+          <el-input-number
+            v-model.trim="nodeFormData.sort"
+            :min="0"
+          ></el-input-number>
+        </el-form-item>
         <el-form-item label="是否为叶节点">
           <el-radio-group v-model.trim="nodeFormData.newIsLeaf" size="medium">
             <el-radio
@@ -166,6 +182,7 @@
         nodeFormData: {
           newPartName: '',
           newIsLeaf: false,
+          sort: 0,
           partAttributeVO: { dataTypes: [] },
         },
         newIsLeafOptions: [
@@ -217,6 +234,7 @@
         this.nodeFormData = {
           newPartName: '',
           newIsLeaf: false,
+          sort: 0,
           partAttributeVO: { dataTypes: [] },
         }
       },
@@ -239,6 +257,7 @@
         let list = _.cloneDeep(this.data)
         this.node.partName = this.nodeFormData.newPartName
         this.node.isLeaf = this.nodeFormData.newIsLeaf
+        this.node.sort = this.nodeFormData.sort
         this.node.partAttributeVO = this.nodeFormData.partAttributeVO
         //调用add API
         if (this.add_node) {
@@ -275,6 +294,7 @@
         // item.partName = this.currenContent
         this.node.partName = this.nodeFormData.newPartName
         this.node.isLeaf = this.nodeFormData.newIsLeaf
+        this.node.sort = this.nodeFormData.sort
         this.node.partAttributeVO = this.nodeFormData.partAttributeVO
         if (this.rename) {
           this.rename(this.node).then(() => {
@@ -328,6 +348,7 @@
         this.nodeFormData.newIsLeaf = data.isLeaf
         this.nodeFormData.newPartName = data.partName
         this.nodeFormData.partAttributeVO = data.partAttributeVO
+        this.nodeFormData.sort = data.sort
         this.centerDialogVisible = true
         this.node = data
         // this.currenContent = data.partName

@@ -121,7 +121,8 @@
       </el-table-column>
     </el-table>
     <extra-info ref="set" @fetch-data="fetchData"></extra-info>
-    <add-house-type ref="house" @fetch-data="fetchData"></add-house-type>
+    <!-- <add-house-type ref="house" @fetch-data="fetchData"></add-house-type> -->
+    <house-type-manage ref="house" @fetch-data="fetchData"></house-type-manage>
     <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
     <el-pagination
       :background="background"
@@ -139,9 +140,10 @@
   import ExtraInfo from './components/ExtraInfo.vue'
   import SetMapTree from './components/SetMapTree.vue'
   import AddHouseType from './components/AddHouseType.vue'
+  import HouseTypeManage from './components/HouseTypeManage.vue'
   export default {
     name: 'BuildingList',
-    components: { ExtraInfo, SetMapTree, AddHouseType },
+    components: { ExtraInfo, SetMapTree, HouseTypeManage },
     data() {
       return {
         list: [],

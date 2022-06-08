@@ -79,9 +79,9 @@
       <el-descriptions-item>
         <template slot="label">
           <i class="el-icon-chat-line-square"></i>
-          问题描述
+          备注
         </template>
-        <el-tag size="small">{{ form.issuesDesc }}</el-tag>
+        <el-tag size="small">{{ form.attributes.tips }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item
         v-if="form.attributes.video != null && form.attributes.video != ''"
