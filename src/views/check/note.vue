@@ -8,7 +8,11 @@
         @submit.native.prevent
       >
         <el-form-item>
-          <el-select v-model="queryForm.type" placeholder="类别筛选">
+          <el-select
+            v-model="queryForm.type"
+            placeholder="类别筛选"
+            @change="changeSelect"
+          >
             <el-option label="项目大事记" value="1"></el-option>
             <el-option label="房屋节点" value="2"></el-option>
           </el-select>
@@ -49,17 +53,22 @@
       :element-loading-text="elementLoadingText"
       :height="height"
     >
-      <el-table-column show-overflow-tooltip label="目标位置" width="200">
+      <el-table-column
+        v-if="queryForm.type == 2"
+        show-overflow-tooltip
+        label="目标位置"
+        width="200"
+      >
         <template #default="{ row }">
           {{ row.estateLocation ? row.estateLocation : row.partName }}
         </template>
       </el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="ID"
         prop="eventId"
         width="150"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="问题描述"
@@ -193,6 +202,10 @@
     },
     mounted() {},
     methods: {
+      changeSelect(value) {
+        console.log(value)
+        this.fetchData()
+      },
       handleEdit(row) {
         if (row) {
           this.$refs['check'].showEdit(row)
