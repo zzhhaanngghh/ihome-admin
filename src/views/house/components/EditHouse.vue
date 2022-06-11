@@ -325,6 +325,7 @@
           temp.num = row.num
           temp.unit = row.unit
           temp.saleStatus = row.saleStatus
+          temp.businessId = row.businessId
           this.houseInfoFormData = temp
         } else {
         }

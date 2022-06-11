@@ -351,6 +351,9 @@
           const { data } = await fetchSingleBuilding(row.floorId)
           if (data.status == 0) {
             this.formatFormData = data.body
+            delete this.formatFormData.base.preSaleCertificate
+            delete this.formatFormData.base.propertyType
+            delete this.formatFormData.sellInfo.volume
           } else {
             this.$baseMessage(data.message, 'error')
           }
@@ -361,13 +364,13 @@
       checkRule() {
         let rule = 0
         _.forIn(this.formatFormData.sellInfo, function (value, key) {
-          if (value == 0 || value == '') rule = 3
+          if (_.isNil(value) || value == 0 || value == '') rule = 3
         })
         _.forIn(this.formatFormData.planing, function (value, key) {
-          if (value == 0 || value == '') rule = 2
+          if (_.isNil(value) || value == 0 || value == '') rule = 2
         })
         _.forIn(this.formatFormData.base, function (value, key) {
-          if (value == 0 || value == '') rule = 1
+          if (_.isNil(value) || value == 0 || value == '') rule = 1
         })
         switch (rule) {
           case 1:
