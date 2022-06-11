@@ -132,6 +132,11 @@
         <template #default="{ row }">
           <el-button
             type="primary"
+            icon="el-icon-edit"
+            @click="handleEdit(row)"
+          ></el-button>
+          <el-button
+            type="primary"
             icon="el-icon-upload"
             @click="handleUpload(row)"
           ></el-button>
@@ -158,6 +163,7 @@
       @size-change="handleSizeChange"
     ></el-pagination>
     <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
+    <edit-house ref="edit" @fetch-data="fetchData"></edit-house>
     <el-dialog
       title="上传平面图"
       :visible.sync="uploadVisible"
@@ -200,10 +206,11 @@
   import { fetchHouseList, uploadImage, deleteHouseEstate } from '@/api/house'
   import SetMapTree from './components/SetMapTree.vue'
   import { upload } from '@/api/upload'
+  import EditHouse from './components/EditHouse.vue'
 
   export default {
     name: 'HouseList',
-    components: { SetMapTree },
+    components: { SetMapTree, EditHouse },
     data() {
       return {
         imageUrlfileList: [],
@@ -305,6 +312,9 @@
       handleCurrentChange(val) {
         this.queryForm.pageNum = val
         this.fetchData()
+      },
+      handleEdit(row) {
+        this.$refs['edit'].showEdit(row)
       },
       //自定义maptree
       handleMapTree(row) {

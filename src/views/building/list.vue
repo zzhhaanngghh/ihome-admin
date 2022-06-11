@@ -106,11 +106,7 @@
       </el-table-column>
       <el-table-column show-overflow-tooltip label="操作" width="300px">
         <template #default="{ row }">
-          <!-- <el-button
-            type="primary"
-            icon="el-icon-edit"
-            @click="handleEdit(row)"
-          ></el-button> -->
+          <el-button type="primary" @click="handleEdit(row)">编辑</el-button>
           <el-button type="primary" @click="handleMapTree(row)">绑定</el-button>
           <el-button type="primary" @click="handleSet(row)">额外信息</el-button>
           <el-button type="primary" @click="handleHouseType(row)">
@@ -124,6 +120,7 @@
     <!-- <add-house-type ref="house" @fetch-data="fetchData"></add-house-type> -->
     <house-type-manage ref="house" @fetch-data="fetchData"></house-type-manage>
     <set-map-tree ref="tree" @fetch-data="fetchData"></set-map-tree>
+    <edit-building ref="edit" @fetch-data="fetchData"></edit-building>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"
@@ -141,9 +138,10 @@
   import SetMapTree from './components/SetMapTree.vue'
   import AddHouseType from './components/AddHouseType.vue'
   import HouseTypeManage from './components/HouseTypeManage.vue'
+  import EditBuilding from './components/EditBuilding.vue'
   export default {
     name: 'BuildingList',
-    components: { ExtraInfo, SetMapTree, HouseTypeManage },
+    components: { ExtraInfo, SetMapTree, HouseTypeManage, EditBuilding },
     data() {
       return {
         list: [],
@@ -186,7 +184,9 @@
       handleMapTree(row) {
         this.$refs['tree'].showEdit(row.floorId)
       },
-      handleEdit(row) {},
+      handleEdit(row) {
+        this.$refs['edit'].showEdit(row)
+      },
       handleSet(row) {
         this.$refs['set'].showEdit(row)
       },

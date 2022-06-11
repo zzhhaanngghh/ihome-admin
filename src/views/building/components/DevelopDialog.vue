@@ -3,6 +3,7 @@
     title="开发商列表"
     :visible.sync="dialogFormVisible"
     width="1000px"
+    append-to-body
     @close="() => (dialogFormVisible = false)"
   >
     <el-card shadow="hover">

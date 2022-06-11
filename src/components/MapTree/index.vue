@@ -343,11 +343,15 @@
           })
       },
       handleRename(data) {
+        // console.log(data)
         this.nodeTitle = '修改节点'
         this.opType = 'edit'
         this.nodeFormData.newIsLeaf = data.isLeaf
         this.nodeFormData.newPartName = data.partName
-        this.nodeFormData.partAttributeVO = data.partAttributeVO
+        if (data.partAttributeVO == null) {
+        } else {
+          this.nodeFormData.partAttributeVO = data.partAttributeVO
+        }
         this.nodeFormData.sort = data.sort
         this.centerDialogVisible = true
         this.node = data

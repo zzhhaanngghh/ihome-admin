@@ -96,3 +96,10 @@ export function deleteHouseEstate(data) {
     data,
   })
 }
+export function updateHouse(data) {
+  return request({
+    url: '/estateManage/updateRealEstate',
+    method: 'data',
+    data,
+  })
+}

@@ -9,17 +9,26 @@ export function fetchBuildingList(data) {
   })
 }
 // 查询单个地产信息
-export function fetchSingleBuilding(floorId) {
+export function fetchSingleBuilding(id) {
   return request({
     url: '/estateManage/getBusinessRealEstateInfo',
     method: 'get',
-    params: { floorId },
+    params: { floorId: id },
   })
 }
 // 新增地产信息
 export function createBuilding(data) {
   return request({
     url: '/estateManage/createBusinessRealEstateInfo',
+    method: 'post',
+    data,
+  })
+}
+// /estateManage/updateBusinessRealEstateInfo
+// 新增地产信息
+export function updateBuilding(data) {
+  return request({
+    url: '/estateManage/updateBusinessRealEstateInfo',
     method: 'post',
     data,
   })
