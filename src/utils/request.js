@@ -88,17 +88,20 @@ instance.interceptors.response.use(
     if (codeVerificationArray.includes(status)) {
       console.log(message)
       if (message == '没有权限') {
-        handleCode(20005, message)
+        handleCode(10002, message)
       }
       // console.log(response)
       return response
     } else {
-      // return response
-      handleCode(20005, message)
-      return Promise.reject(
-        '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
-          'Error'
-      )
+      if (status === 20005) {
+        handleCode(20005, message)
+        return Promise.reject(
+          '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
+            'Error'
+        )
+      } else {
+        return response
+      }
     }
   },
   (error) => {

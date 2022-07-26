@@ -21,7 +21,7 @@
             <el-input
               v-model.trim="form.phone"
               v-focus
-              placeholder="请输入用户名"
+              placeholder="请输入手机号"
               tabindex="1"
               type="text"
             />
@@ -82,7 +82,7 @@
     data() {
       const validateusername = (rule, value, callback) => {
         if ('' == value) {
-          callback(new Error('用户名不能为空'))
+          callback(new Error('手机号不能为空'))
         } else {
           callback()
         }
