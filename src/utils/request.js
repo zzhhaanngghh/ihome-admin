@@ -100,6 +100,7 @@ instance.interceptors.response.use(
             'Error'
         )
       } else {
+        handleCode(20005, message)
         return response
       }
     }

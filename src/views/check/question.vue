@@ -83,6 +83,7 @@ qualityId (string, optional): 质量问题id -->
     <el-table
       ref="tableSort"
       v-loading="listLoading"
+      style="width: 100%"
       :data="list"
       :element-loading-text="elementLoadingText"
       :height="height"

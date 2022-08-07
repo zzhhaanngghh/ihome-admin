@@ -228,13 +228,13 @@
           attributeMap: {},
         },
         houseInfoFormRules: {
-          estateName: [
-            {
-              required: true,
-              message: '请输入项目名称',
-              trigger: 'blur',
-            },
-          ],
+          // estateName: [
+          //   {
+          //     required: true,
+          //     message: '请输入项目名称',
+          //     trigger: 'blur',
+          //   },
+          // ],
           // projectName: [
           //   {
           //     required: true,
@@ -341,6 +341,13 @@
       createHouse() {
         this.$refs['houseInfoForm'].validate((valid) => {
           if (valid) {
+            if (this.houseInfoFormData.estateName == '') {
+              this.$message({
+                type: 'error',
+                message: '未选择项目!',
+              })
+              return
+            }
             this.houseInfoFormData.unit = Number(this.houseInfoFormData.unit)
             this.houseInfoFormData.num = Number(this.houseInfoFormData.num)
             this.houseInfoFormData.building = Number(

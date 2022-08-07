@@ -50,6 +50,7 @@
       ref="tableSort"
       v-loading="listLoading"
       :data="list"
+      style="width: 100%"
       :element-loading-text="elementLoadingText"
       :height="height"
     >
