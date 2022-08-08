@@ -19,7 +19,13 @@
           基本信息
         </template>
         <el-tag size="small">
-          {{ form.projectName + '-' + transferData(form.partNames) }}
+          {{
+            form.projectName +
+            '-' +
+            transferData(form.partNames) +
+            '-' +
+            form.partName
+          }}
         </el-tag>
       </el-descriptions-item>
       <el-descriptions-item v-if="form.type == 2">

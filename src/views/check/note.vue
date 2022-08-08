@@ -72,6 +72,12 @@
       ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
+        label="归属"
+        prop="projectName"
+        width="120"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
         label="问题描述"
         prop="feedBack"
       ></el-table-column>
