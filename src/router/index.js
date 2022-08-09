@@ -341,15 +341,15 @@ export const asyncRoutes = [
       //     icon: 'shield-alt',
       //   },
       // },
-      // {
-      //   path: 'client',
-      //   name: 'Client',
-      //   component: () => import('@/views/setting/client'),
-      //   meta: {
-      //     title: '客服',
-      //     icon: 'microphone',
-      //   },
-      // },
+      {
+        path: 'logs',
+        name: 'Logs',
+        component: () => import('@/views/setting/log'),
+        meta: {
+          title: '日志管理',
+          icon: 'sticky-note',
+        },
+      },
       {
         path: 'want',
         name: 'Want',
