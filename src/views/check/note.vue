@@ -55,6 +55,18 @@
       :height="height"
     >
       <el-table-column
+        show-overflow-tooltip
+        label="地产名称"
+        prop="estateName"
+        width="120"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="项目名称"
+        prop="projectName"
+        width="120"
+      ></el-table-column>
+      <el-table-column
         v-if="queryForm.type == 2"
         show-overflow-tooltip
         label="目标位置"
@@ -70,12 +82,7 @@
         prop="eventId"
         width="150"
       ></el-table-column> -->
-      <el-table-column
-        show-overflow-tooltip
-        label="归属"
-        prop="projectName"
-        width="120"
-      ></el-table-column>
+
       <el-table-column
         show-overflow-tooltip
         label="问题描述"

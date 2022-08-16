@@ -96,7 +96,13 @@ qualityId (string, optional): 质量问题id -->
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
-        label="归属"
+        label="地产名称"
+        prop="propertyName"
+        width="100"
+      ></el-table-column>
+      <el-table-column
+        show-overflow-tooltip
+        label="项目名称"
         prop="projectName"
         width="100"
       ></el-table-column>

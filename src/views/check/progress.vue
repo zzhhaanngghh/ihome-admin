@@ -65,9 +65,9 @@
     >
       <el-table-column
         show-overflow-tooltip
-        prop="partId"
-        label="进度ID"
-        width="100"
+        prop="propertyName"
+        label="地产名称"
+        width="120"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip
@@ -85,6 +85,7 @@
         show-overflow-tooltip
         label="审核状态"
         prop="progressStatus"
+        width="120"
       >
         <template #default="{ row }">
           <el-tag
