@@ -55,6 +55,14 @@
       :height="height"
     >
       <el-table-column
+        v-if="queryForm.type == 1 || queryForm.type == '项目大事记'"
+        show-overflow-tooltip
+        label="地产名称"
+        prop="propertyName"
+        width="120"
+      ></el-table-column>
+      <el-table-column
+        v-if="queryForm.type == 2"
         show-overflow-tooltip
         label="地产名称"
         prop="estateName"

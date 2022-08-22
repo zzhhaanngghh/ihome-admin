@@ -65,7 +65,7 @@
 <script>
   import vabQuill from '@/plugins/vabQuill'
   import { upload } from '@/api/upload'
-  import { addNews, getNewsDetail } from '@/api/new'
+  import { addNews, getNewDetail, editNews } from '@/api/new'
   import { uuid, parseTime } from '@/utils/index'
   import store from '@/store'
   import _net from '../../../config/net.config'
@@ -204,8 +204,15 @@
         } else {
           this.title = '修改资讯'
           this.show = true
-          console.log(row)
-          this.form = Object.assign({}, row)
+          // console.log(row)
+          // let base = 'https://note.zjut.club'
+          let base = _net.baseURL
+          const element = base + '/file/download?fileId=' + row.imageUrl
+          this.fileList.push({
+            url: element,
+            id: row.imageUrl,
+          })
+          this.fetchNewData(row.infoId)
         }
         this.dialogFormVisible = true
       },
@@ -255,27 +262,33 @@
           }
         })
       },
+      //获取单项详情
+      async fetchNewData(infoId) {
+        const { data } = await getNewDetail(infoId)
+        const { body } = data
+        this.form = Object.assign({}, body)
+      },
+
       handleSave() {
         this.$refs['form'].validate(async (valid) => {
           this.$refs.form.validateField('context', (errorMsg) => {
             console.log(this.form)
           })
           if (valid) {
+            if (this.fileList.length == 0) {
+              this.$baseMessage('上传的预览图片不能为空', 'error')
+              return
+            }
+            let formatData = this.form
+            formatData.imageUrl = this.fileList[0].id
+            formatData.publisherId = store.getters['user/userId']
+            formatData.publisherName = store.getters['user/username']
+            let time = new Date()
+            formatData.publishDate = parseTime(time)
             if (this.title == '新建资讯') {
-              if (this.fileList.length == 0) {
-                this.$baseMessage('上传的预览图片不能为空', 'error')
-                return
-              }
-              let formatData = this.form
-              formatData.imageUrl = this.fileList[0].id
-              formatData.browseCount = 0
               formatData.infoId = uuid(32)
-              formatData.publisherId = store.getters['user/userId']
-              formatData.publisherName = store.getters['user/username']
-              let time = new Date()
-              formatData.publishDate = parseTime(time)
+              formatData.browseCount = 0
               const { data } = await addNews(this.form)
-              console.log(data)
               if (data.status == 0) {
                 this.$baseMessage('新建资讯成功！', 'success')
                 this.$emit('fetch-data')
@@ -284,7 +297,14 @@
                 this.$baseMessage(data.message, 'error')
               }
             } else {
-              return false
+              const { data } = await editNews(this.form)
+              if (data.status == 0) {
+                this.$baseMessage('修改资讯成功！', 'success')
+                this.$emit('fetch-data')
+                this.close()
+              } else {
+                this.$baseMessage(data.message, 'error')
+              }
             }
           } else {
             return false

@@ -1,13 +1,5 @@
 import request from '@/utils/request'
 // 动态资讯接口
-// 获取资讯信息详情
-export function getNewsDetail() {
-  return request({
-    url: '/realTimeInfo/realTimeInfo',
-    method: 'get',
-  })
-}
-
 // 新建资讯
 // browseCount (integer, optional): 浏览量 ,
 // context (string, optional): 内容 ,
@@ -21,6 +13,13 @@ export function getNewsDetail() {
 export function addNews(data) {
   return request({
     url: '/realTimeInfo/addRealTimeInfo',
+    method: 'post',
+    data,
+  })
+}
+export function editNews(data) {
+  return request({
+    url: '/realTimeInfo/updateRealTimeInfo',
     method: 'post',
     data,
   })
@@ -49,5 +48,13 @@ export function deleteNew(data) {
     url: '/realTimeInfo/deleteRealTimeInfo',
     method: 'post',
     data,
+  })
+}
+//获取单个资讯详情
+export function getNewDetail(infoId) {
+  return request({
+    url: '/realTimeInfo/realTimeInfo',
+    method: 'get',
+    params: { infoId },
   })
 }
