@@ -56,6 +56,21 @@ export function addHouseType(data) {
     data,
   })
 }
+export function updateHouseType(data) {
+  return request({
+    url: '/houseTypeInfo/update',
+    method: 'post',
+    data,
+  })
+}
+// 删除户型
+export function deleteHouseType(data) {
+  return request({
+    url: '/houseTypeInfo/deleteBusinessRealEstateHouseType',
+    method: 'post',
+    data,
+  })
+}
 // 获取所有户型类型
 export function getAllType() {
   return request({

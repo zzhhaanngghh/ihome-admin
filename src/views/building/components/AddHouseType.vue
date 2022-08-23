@@ -19,11 +19,11 @@
             <el-col :span="18">
               <el-input v-model="house.value" disabled></el-input>
             </el-col>
-            <!-- <el-col :span="4">
+            <el-col :span="4">
               <el-button @click.prevent="removeHouseType(house)">
                 删除
               </el-button>
-            </el-col> -->
+            </el-col>
           </el-row>
         </el-form-item>
       </el-form>
@@ -123,7 +123,7 @@
 <script>
   import { setExtraInfo } from '@/api/building'
   import { getByType, getHouseType } from '@/api/tag'
-  import { addHouseType, getAllHouseType } from '@/api/house'
+  import { addHouseType, getAllHouseType, deleteHouseType } from '@/api/house'
   import { upload } from '@/api/upload'
   import _ from 'lodash'
   export default {
@@ -327,12 +327,28 @@
         this.houseTypeIds = data.body
         this.$baseNotify('房源ID获取完毕！', '成功', 'success', 'top-right')
       },
-      removeHouseType(item) {
-        //todo;删除户型
-        var index = this.Houses.indexOf(item)
-        if (index !== -1) {
-          this.Houses.splice(index, 1)
+      async removeHouseType(item) {
+        console.log(item)
+        //todo;删除户型 deleteHouseType
+        // const { data } = await deleteHouseType(item)
+        if (data.status == 0) {
+          // this.Houses.push({
+          //   value:
+          //     this.houseTypeIds[this.houseTypeForm.houseTypeId].typeName,
+          //   key: Date.now(),
+          // })
+
+          this.$baseMessage('删除成功！', 'success')
+          this.getBindHouseType()
+          // this.dialogHouseTypeVisible = false
+          // this.closeHouseType()
+        } else {
+          this.$message.error(data.message)
         }
+        // let index = this.Houses.indexOf(item)
+        // if (index !== -1) {
+        //   this.Houses.splice(index, 1)
+        // }
       },
       addHouse() {
         this.dialogHouseTypeVisible = true

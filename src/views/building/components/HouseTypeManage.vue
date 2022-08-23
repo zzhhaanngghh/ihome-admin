@@ -2,7 +2,7 @@
   <el-dialog
     :title="title"
     :visible.sync="dialogFormVisible"
-    width="600px"
+    width="800px"
     @close="close"
   >
     <el-card shadow="hover">
@@ -11,7 +11,13 @@
           <el-button
             icon="el-icon-plus"
             type="primary"
-            @click="() => (dialogHouseTypeVisible = true)"
+            @click="
+              () => (
+                (houseTypeTitle = '新建户型'),
+                (isEdit = false),
+                (dialogHouseTypeVisible = true)
+              )
+            "
           >
             新建户型
           </el-button>
@@ -51,14 +57,21 @@
           prop="price"
           width="150px"
         ></el-table-column>
-        <!-- <el-table-column show-overflow-tooltip label="操作" width="300px"> -->
-        <!-- <template #default="{ row }"></template> -->
-        <!-- </el-table-column> -->
+        <el-table-column show-overflow-tooltip label="操作" width="200px">
+          <template #default="{ row }">
+            <el-button type="primary" @click="editHouseType(row)">
+              编辑
+            </el-button>
+            <el-button type="danger" @click="removeHouseType(row)">
+              删除
+            </el-button>
+          </template>
+        </el-table-column>
       </el-table>
     </el-card>
     <el-dialog
       append-to-body
-      title="新增户型"
+      :title="houseTypeTitle"
       :visible.sync="dialogHouseTypeVisible"
       width="700px"
       @close="closeHouseType"
@@ -103,6 +116,7 @@
               <el-select
                 v-model="houseTypeForm.estatesTags"
                 multiple
+                collapse-tags
                 placeholder="请选择"
                 size="medium"
               >
@@ -151,13 +165,21 @@
 <script>
   import { setExtraInfo } from '@/api/building'
   import { getByType, getHouseType } from '@/api/tag'
-  import { addHouseType, getAllHouseType } from '@/api/house'
+  import {
+    addHouseType,
+    getAllHouseType,
+    deleteHouseType,
+    updateHouseType,
+  } from '@/api/house'
+  import _net from '../../../config/net.config'
   import { upload } from '@/api/upload'
   import _ from 'lodash'
   export default {
     name: 'AddHouseType',
     data() {
       return {
+        isEdit: false,
+        houseTypeTitle: '新建户型',
         buildingTags: [],
         houseTags: [],
         houseTypeIds: [],
@@ -191,6 +213,7 @@
           businessRealEstateId: '',
           constructionArea: 0,
           estatesTags: '',
+          estatesTagIds: '',
           houseTypeId: '',
           imgId: '',
           price: 0,
@@ -230,7 +253,9 @@
         }
         this.$refs['houseTypeForm'].validate(async (valid) => {
           if (valid) {
-            const { data } = await addHouseType(item)
+            const { data } = this.isEdit
+              ? await updateHouseType(item)
+              : await addHouseType(item)
             if (data.status == 0) {
               // this.Houses.push({
               //   value:
@@ -238,7 +263,7 @@
               //   key: Date.now(),
               // })
 
-              this.$baseMessage('新建成功！', 'success')
+              this.$baseMessage('操作成功！', 'success')
               this.getBindHouseType()
               this.dialogHouseTypeVisible = false
 
@@ -307,11 +332,13 @@
       },
       closeHouseType() {
         this.dialogHouseTypeVisible = false
+        this.imageUrlfileList = []
         // this.$refs['houseTypeForm'].resetFields()
         this.houseTypeForm = {
           businessRealEstateId: '',
           constructionArea: 0,
           estatesTags: '',
+          estatesTagIds: '',
           houseTypeId: '',
           imgId: '',
           price: 0,
@@ -360,12 +387,34 @@
         this.houseTypeIds = data.body
         this.$baseNotify('房源ID获取完毕！', '成功', 'success', 'top-right')
       },
-      removeHouseType(item) {
-        //todo;删除户型
-        var index = this.Houses.indexOf(item)
-        if (index !== -1) {
-          this.Houses.splice(index, 1)
-        }
+      async editHouseType(item) {
+        this.isEdit = true
+        this.houseTypeTitle = '编辑户型'
+        console.log(item)
+        let temp = item
+        let base = _net.baseURL
+        const element = base + '/file/download?fileId=' + item.imgId
+        this.imageUrlfileList.push({
+          url: element,
+          id: item.imgId,
+        })
+        temp.estatesTags = item.estatesTagIds.split(',')
+        this.houseTypeForm = item
+        this.dialogHouseTypeVisible = true
+      },
+      async removeHouseType(item) {
+        this.$baseConfirm('你确定要删除当前项吗', null, async () => {
+          let _pushForm = {}
+          _pushForm.businessRealEstateId = item.businessRealEstateId
+          _pushForm.houseTypeId = item.houseTypeId
+          const { data } = await deleteHouseType(_pushForm)
+          if (data.status == 0) {
+            this.$baseMessage('删除成功！', 'success')
+            this.getBindHouseType()
+          } else {
+            this.$message.error(data.message)
+          }
+        })
       },
       addHouse() {
         this.dialogHouseTypeVisible = true
