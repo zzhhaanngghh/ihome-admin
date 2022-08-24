@@ -332,15 +332,15 @@ export const asyncRoutes = [
           icon: 'tv',
         },
       },
-      // {
-      //   path: 'authority',
-      //   name: 'Authority',
-      //   component: () => import('@/views/setting/authority'),
-      //   meta: {
-      //     title: '权限配置',
-      //     icon: 'shield-alt',
-      //   },
-      // },
+      {
+        path: 'app',
+        name: 'App',
+        component: () => import('@/views/setting/appPkg'),
+        meta: {
+          title: 'APP上传',
+          icon: 'cloud-upload-alt',
+        },
+      },
       {
         path: 'logs',
         name: 'Logs',

@@ -65,11 +65,11 @@
         prop="phone"
         width="120"
       ></el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="用户ID"
         prop="userId"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column
         show-overflow-tooltip
         label="用户类型"

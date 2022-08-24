@@ -62,13 +62,12 @@
         show-overflow-tooltip
         label="手机号码"
         prop="phone"
-        width="120"
       ></el-table-column>
-      <el-table-column
+      <!-- <el-table-column
         show-overflow-tooltip
         label="用户ID"
         prop="userId"
-      ></el-table-column>
+      ></el-table-column> -->
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button
