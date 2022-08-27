@@ -74,7 +74,7 @@
       :title="houseTypeTitle"
       :visible.sync="dialogHouseTypeVisible"
       width="700px"
-      @close="closeHouseType"
+      @closed="closeHouseType"
     >
       <el-form
         ref="houseTypeForm"
@@ -253,21 +253,17 @@
         }
         this.$refs['houseTypeForm'].validate(async (valid) => {
           if (valid) {
+            if (!this.isEdit) {
+              item.estatesTagIds = item.estatesTags
+            }
             const { data } = this.isEdit
               ? await updateHouseType(item)
               : await addHouseType(item)
             if (data.status == 0) {
-              // this.Houses.push({
-              //   value:
-              //     this.houseTypeIds[this.houseTypeForm.houseTypeId].typeName,
-              //   key: Date.now(),
-              // })
-
               this.$baseMessage('操作成功！', 'success')
               this.getBindHouseType()
               this.dialogHouseTypeVisible = false
-
-              // this.closeHouseType()
+              this.closeHouseType()
             } else {
               this.$message.error(data.message)
             }
@@ -309,7 +305,7 @@
           this.title = '户型配置'
           this.show = true
           this.Houses = []
-          this.buildingVo = Object.assign({}, row)
+          this.buildingVo = _.cloneDeep(row)
           this.extraForm.estateId = row.floorId
           this.fetchBuildingTagData()
           this.fetchHouseTagData()
@@ -345,29 +341,29 @@
         }
       },
       // 保存额外信息
-      save() {
-        if (this.extraForm.tags.length == 0) {
-          this.$baseMessage('请上传样图', 'error')
-          return 0
-        } else if (this.extraForm.priceMax == 0) {
-          this.$baseMessage('最高价不能为0', 'error')
-        } else if (this.extraForm.priceMin == 0) {
-          this.$baseMessage('最低价不能为0', 'error')
-        }
-        this.$refs['extraForm'].validate(async (valid) => {
-          if (valid) {
-            let item = _.cloneDeep(this.extraForm)
-            item.tags = this.extraForm.tags.toString()
-            item.imgs = this.extraForm.imgs.toString()
-            item.priceMax = Number(item.priceMax)
-            item.priceMin = Number(item.priceMin)
-            const { data } = await setExtraInfo(item)
-            this.$baseMessage(data.message, 'success')
-            this.$emit('fetch-data')
-            this.close()
-          }
-        })
-      },
+      // save() {
+      //   if (this.extraForm.tags.length == 0) {
+      //     this.$baseMessage('请上传样图', 'error')
+      //     return 0
+      //   } else if (this.extraForm.priceMax == 0) {
+      //     this.$baseMessage('最高价不能为0', 'error')
+      //   } else if (this.extraForm.priceMin == 0) {
+      //     this.$baseMessage('最低价不能为0', 'error')
+      //   }
+      //   this.$refs['extraForm'].validate(async (valid) => {
+      //     if (valid) {
+      //       let item = _.cloneDeep(this.extraForm)
+      //       item.tags = this.extraForm.tags.toString()
+      //       item.imgs = this.extraForm.imgs.toString()
+      //       item.priceMax = Number(item.priceMax)
+      //       item.priceMin = Number(item.priceMin)
+      //       const { data } = await setExtraInfo(item)
+      //       this.$baseMessage(data.message, 'success')
+      //       this.$emit('fetch-data')
+      //       this.close()
+      //     }
+      //   })
+      // },
       async fetchBuildingTagData() {
         let pushData = {}
         pushData.type = 4
@@ -399,7 +395,7 @@
           id: item.imgId,
         })
         temp.estatesTags = item.estatesTagIds.split(',')
-        this.houseTypeForm = item
+        this.houseTypeForm = _.cloneDeep(item)
         this.dialogHouseTypeVisible = true
       },
       async removeHouseType(item) {

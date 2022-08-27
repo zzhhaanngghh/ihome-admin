@@ -2,13 +2,13 @@
   <div class="container">
     <el-card shadow="hover" class="card">
       <el-form label-width="100px" class="demo-dynamic">
-        <el-divider content-position="left">apk & gwt上传</el-divider>
+        <el-divider content-position="left">apk & wgt上传</el-divider>
         <el-col :span="12" :offset="4">
           <el-form-item label="apk上传：">
             <el-upload
               action="fakeIp"
               :file-list="apkList"
-              :auto-upload="false"
+              name="file"
               :http-request="uploadApk"
             >
               <el-button slot="trigger" size="small" type="primary">
@@ -18,15 +18,16 @@
           </el-form-item>
         </el-col>
         <el-col :span="12" :offset="4">
-          <el-form-item label="gwt上传：">
+          <el-form-item label="wgt上传：">
             <el-upload
               action="fakeIp"
               :file-list="gwtList"
               name="file"
               :http-request="uploadGwt"
+              :on-success="uploadSuccess"
             >
               <el-button slot="trigger" size="small" type="primary">
-                选取gwt
+                选取wgt
               </el-button>
             </el-upload>
           </el-form-item>
@@ -45,7 +46,7 @@
               </el-button>
             </el-popover>
           </el-form-item>
-          <el-form-item label="gwt:">
+          <el-form-item label="wgt:">
             <el-popover
               placement="right"
               title="链接地址"
@@ -79,6 +80,9 @@
     },
     mounted() {},
     methods: {
+      uploadSuccess() {
+        console.log()
+      },
       async showLinkTip(type) {
         const { data } = await downloadPkg(type)
         if (data.status === 0) {
@@ -88,16 +92,27 @@
           this.$baseMessage(data.message, 'error')
         }
       },
+      // formData.append('packageType', 'apk')
       async uploadApk(param) {
         console.log(param)
         const formData = new FormData()
         formData.append('packageType', 'apk')
         formData.append('file', param.file)
+        const loading = this.$loading({
+          lock: true,
+          text: '上传中...',
+          spinner: 'el-icon-loading',
+          background: 'rgba(0, 0, 0, 0.7)',
+        })
         const { data } = await uploadPkg(formData)
         if (data.status == 0) {
-          this.$baseMessage(data.message, 'success')
+          loading.text = '上传成功！'
+          // this.$baseMessage(data.message, 'success')
+          loading.close()
         } else {
-          this.$baseMessage(data.message, 'error')
+          // this.$baseMessage(data.message, 'error')
+          loading.text = '上传失败！'
+          loading.close()
         }
       },
       async uploadGwt(param) {
@@ -106,11 +121,21 @@
         formData.append('packageType', 'wgt')
         formData.append('file', param.file)
         console.log(formData)
+        const loading = this.$loading({
+          lock: true,
+          text: '上传中...',
+          spinner: 'el-icon-loading',
+          background: 'rgba(0, 0, 0, 0.7)',
+        })
         const { data } = await uploadPkg(formData)
         if (data.status == 0) {
-          this.$baseMessage(data.message, 'success')
+          loading.text = '上传成功！'
+          // this.$baseMessage(data.message, 'success')
+          loading.close()
         } else {
-          this.$baseMessage(data.message, 'error')
+          // this.$baseMessage(data.message, 'error')
+          loading.text = '上传失败！'
+          loading.close()
         }
       },
     },
