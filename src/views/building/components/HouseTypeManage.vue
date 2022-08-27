@@ -173,7 +173,7 @@
   } from '@/api/house'
   import _net from '../../../config/net.config'
   import { upload } from '@/api/upload'
-  import _ from 'lodash'
+  import _, { cloneDeep } from 'lodash'
   export default {
     name: 'AddHouseType',
     data() {
@@ -400,9 +400,10 @@
       },
       async removeHouseType(item) {
         this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-          let _pushForm = {}
-          _pushForm.businessRealEstateId = item.businessRealEstateId
-          _pushForm.houseTypeId = item.houseTypeId
+          let _pushForm = _.cloneDeep(item)
+          // _pushForm.businessRealEstateId = item.businessRealEstateId
+          // _pushForm.houseTypeId = item.houseTypeId
+          // _pushForm.id = item.id
           const { data } = await deleteHouseType(_pushForm)
           if (data.status == 0) {
             this.$baseMessage('删除成功！', 'success')
