@@ -58,9 +58,9 @@
           >
             登录
           </el-button>
-          <!-- <router-link to="/register">
-            <div style="margin-top: 20px">注册</div>
-          </router-link> -->
+          <router-link to="/register">
+            <div style="margin-top: 20px">忘记密码</div>
+          </router-link>
         </el-form>
       </el-col>
     </el-row>
@@ -143,8 +143,8 @@
       document.body.style.overflow = 'auto'
     },
     mounted() {
-      // this.form.phone = '18094711926'
-      // this.form.password = '123456'
+      this.form.phone = '18094711926'
+      this.form.password = '123456'
     },
     methods: {
       handlePassword() {

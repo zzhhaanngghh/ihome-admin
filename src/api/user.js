@@ -120,3 +120,20 @@ export function showDeveloperInfo(id) {
     params: { userId: id },
   })
 }
+
+export function getCodeByPhone(p) {
+  return request({
+    url: '/phoneCode',
+    method: 'get',
+    params: { phone: p },
+  })
+}
+//
+
+export function updateUserPasswordByPhoneCode(data) {
+  return request({
+    url: '/user/updateUserPasswordByPhoneCode',
+    method: 'post',
+    data,
+  })
+}

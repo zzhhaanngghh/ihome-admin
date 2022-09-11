@@ -33,9 +33,6 @@ export const constantRoutes = [
     component: () => import('@/views/404'),
     hidden: true,
   },
-]
-
-export const asyncRoutes = [
   {
     path: '/',
     component: Layout,
@@ -54,9 +51,18 @@ export const asyncRoutes = [
     ],
   },
   {
+    path: '*',
+    redirect: '/404',
+    hidden: true,
+  },
+]
+
+export const asyncRoutes = [
+  {
     path: '/users-management',
     component: Layout,
     redirect: 'noRedirect',
+    hidden: false,
     meta: {
       title: '用户管理',
       icon: 'users',
@@ -73,16 +79,6 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
-      // {
-      //   path: 'suggest',
-      //   name: 'UsersSuggest',
-      //   component: () => import('@/views/users/suggest'),
-      //   meta: {
-      //     title: '用户建议',
-      //     icon: 'hands-helping',
-      //     permissions: ['admin'],
-      //   },
-      // },
       {
         path: 'resident',
         name: 'UsersResident',
@@ -135,16 +131,6 @@ export const asyncRoutes = [
           permissions: ['admin'],
         },
       },
-      // {
-      //   path: 'project',
-      //   name: 'BuildingProject',
-      //   component: () => import('@/views/building/project'),
-      //   meta: {
-      //     title: '项目管理',
-      //     icon: 'project-diagram',
-      //     permissions: ['admin'],
-      //   },
-      // },
     ],
   },
   {
@@ -154,7 +140,6 @@ export const asyncRoutes = [
     meta: {
       title: '房屋管理',
       icon: 'home',
-      permissions: ['admin'],
     },
     children: [
       {
@@ -183,7 +168,7 @@ export const asyncRoutes = [
     redirect: 'noRedirect',
     meta: {
       title: '功能维护',
-      icon: 'cog',
+      icon: ' ',
       permissions: ['admin'],
     },
     children: [
@@ -371,9 +356,28 @@ export const asyncRoutes = [
     ],
   },
   {
-    path: '*',
-    redirect: '/404',
-    hidden: true,
+    path: '/personnelManagement',
+    component: Layout,
+    redirect: 'noRedirect',
+    hidden: false,
+    name: 'PersonnelManagement',
+    meta: { title: '管理员配置', icon: 'users-cog', permissions: ['admin'] },
+    children: [
+      {
+        path: 'userManagement',
+        name: 'UserManagement',
+        component: () =>
+          import('@/views/personnelManagement/userManagement/index'),
+        meta: { title: '管理员列表', icon: 'user-plus' },
+      },
+      {
+        path: 'roleManagement',
+        name: 'RoleManagement',
+        component: () =>
+          import('@/views/personnelManagement/roleManagement/index'),
+        meta: { title: '角色管理', icon: 'user-shield' },
+      },
+    ],
   },
 ]
 

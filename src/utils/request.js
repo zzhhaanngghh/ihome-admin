@@ -99,6 +99,9 @@ instance.interceptors.response.use(
           '请求异常拦截:' + JSON.stringify({ url: config.url, message }) ||
             'Error'
         )
+      } else if (status === 20009) {
+        // handleCode(20005, message)
+        return response
       } else {
         handleCode(20005, message)
         return response
