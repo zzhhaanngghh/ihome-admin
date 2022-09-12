@@ -27,7 +27,7 @@
 </template>
 
 <script>
-  import { addOrUpdateAdminRole, addMap } from '@/api/roleManagement'
+  import { addOrUpdateAdminRole } from '@/api/roleManagement'
   import { getAllMenu } from '@/api/menuManagement'
   import _ from 'lodash'
 

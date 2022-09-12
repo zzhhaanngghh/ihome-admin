@@ -15,7 +15,7 @@ export function addOrUpdateAdminRole(data) {
   })
 }
 //删除用户角色
-export function doDelete(data) {
+export function deleteAdminRole(data) {
   return request({
     url: '/menuMange/deleteAdminRole',
     method: 'post',
@@ -23,9 +23,9 @@ export function doDelete(data) {
   })
 }
 //菜单角色映射
-export function addMap(data) {
+export function addOrUpdateMenuRoleMap(data) {
   return request({
-    url: '/menuMange/addMenuRoleMap',
+    url: '/menuMange/addOrUpdateMenuRoleMap',
     method: 'post',
     data,
   })

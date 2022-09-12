@@ -158,7 +158,7 @@
             if (data.status == 0) {
               this.$baseMessage('删除成功！', 'success')
             } else {
-              this.$baseMessage(data.message, 'console.error();')
+              this.$baseMessage(data.message, 'error')
             }
             this.fetchData()
           })

@@ -23,21 +23,24 @@
       <el-table-column show-overflow-tooltip label="操作" width="200">
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
+          <el-button type="text" @click="handleMap(row)">映射菜单</el-button>
           <el-button type="text" @click="handleDelete(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
     <edit ref="edit" @fetch-data="fetchData"></edit>
+    <role-map-edit ref="roleEdit" @fetch-data="fetchData"></role-map-edit>
   </div>
 </template>
 
 <script>
-  import { getAllAdminRole, doDelete } from '@/api/roleManagement'
+  import { getAllAdminRole, deleteAdminRole } from '@/api/roleManagement'
   import Edit from './components/RoleManagementEdit'
+  import RoleMapEdit from './components/RoleMapEdit.vue'
 
   export default {
     name: 'RoleManagement',
-    components: { Edit },
+    components: { Edit, RoleMapEdit },
     data() {
       return {
         list: null,
@@ -57,6 +60,13 @@
       this.fetchData()
     },
     methods: {
+      handleMap(row) {
+        if (row.id) {
+          this.$refs['roleEdit'].showEdit(row)
+        } else {
+          this.$refs['roleEdit'].showEdit()
+        }
+      },
       handleEdit(row) {
         if (row.id) {
           this.$refs['edit'].showEdit(row)
@@ -67,9 +77,13 @@
       handleDelete(row) {
         if (row.id) {
           this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage(msg, 'success')
-            this.fetchData()
+            const { data } = await deleteAdminRole(row)
+            if (data.status === 0) {
+              this.$baseMessage(data.message, 'success')
+              this.fetchData()
+            } else {
+              this.$baseMessage(data.message, 'error')
+            }
           })
         }
       },

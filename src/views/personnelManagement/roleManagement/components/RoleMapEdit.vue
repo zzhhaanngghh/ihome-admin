@@ -15,7 +15,7 @@
           :data="data"
           show-checkbox
           node-key="id"
-          :default-checked-keys="[2]"
+          :default-checked-keys="defaultKeys"
         ></el-tree>
       </el-form-item>
     </el-form>
@@ -27,7 +27,7 @@
 </template>
 
 <script>
-  import { addOrUpdateAdminRole, addMap } from '@/api/roleManagement'
+  import { addOrUpdateMenuRoleMap, getMap } from '@/api/roleManagement'
   import { getAllMenu } from '@/api/menuManagement'
   import _ from 'lodash'
 
@@ -36,6 +36,7 @@
     data() {
       return {
         data: '',
+        defaultKeys: [],
         form: {
           adminRoleId: '',
           menuIds: [],
@@ -79,13 +80,21 @@
         }
       },
       showEdit(row) {
-        if (!row) {
-          this.title = '添加'
-        } else {
-          this.title = '编辑'
-          this.form = Object.assign({}, row)
+        if (row) {
+          this.title = '映射菜单'
+          this.form.adminRoleId = row.id
+          this.getSelectedMenu()
         }
         this.dialogFormVisible = true
+      },
+      async getSelectedMenu() {
+        const { data } = await getMap(this.form.adminRoleId)
+        if (data.status === 0) {
+          this.$baseMessage(data.message, 'success')
+          this.defaultKeys = data.body
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
       },
       close() {
         this.$refs['form'].resetFields()
@@ -99,7 +108,7 @@
             const selectedArray = this.$refs.tree.getCheckedKeys()
             console.log(selectedArray)
             this.form.menuIds = selectedArray
-            const { data } = await addMap(this.form)
+            const { data } = await addOrUpdateMenuRoleMap(this.form)
             if (data.status === 0) {
               this.$baseMessage(data.message, 'success')
               this.$emit('fetch-data')
