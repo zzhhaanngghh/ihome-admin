@@ -80,7 +80,13 @@
         <template #default="{ row }">
           <el-button type="text" @click="handleEdit(row)">编辑</el-button>
           <el-button type="text" @click="handleSet(row)">设置角色</el-button>
-          <el-button type="text" @click="handleDelete(row)">删除</el-button>
+          <el-button
+            v-if="row.userId != 1"
+            type="text"
+            @click="handleDelete(row)"
+          >
+            删除
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -99,7 +105,7 @@
 </template>
 
 <script>
-  import { getUserAdminRole, doDelete } from '@/api/userManagement'
+  import { getUserAdminRole } from '@/api/userManagement'
   import { getUserList, deleteUser } from '@/api/user'
   import Edit from './components/UserManagementEdit'
   import SetRoleEdit from './components/SetRoleEdit.vue'
@@ -134,8 +140,16 @@
     },
     methods: {
       async showRole(row) {
-        let userId = row.phone
+        let userId = row.userId
         const { data } = await getUserAdminRole(userId)
+        if (data.status === 0) {
+          let _list = data.body.map((item) => {
+            return item.roleName
+          })
+          this.roleList = _list.toString()
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
       },
       handleEdit(row) {
         if (row.roleId) {

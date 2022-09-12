@@ -34,7 +34,7 @@ export function addOrUpdateMenuRoleMap(data) {
 //获取菜单角色映射
 export function getMap(id) {
   return request({
-    url: '/menuMange/getMenuByRole',
+    url: '/menuMange/getMenuIdByRoleId',
     method: 'get',
     params: { roleId: id },
   })

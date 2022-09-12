@@ -1,9 +1,9 @@
 import request from '@/utils/request'
 
-export function getRouterList(data) {
+export function getRouterList(id) {
   return request({
-    url: '/menu/navigate',
-    method: 'post',
-    data,
+    url: '/menuMange/getUserMenu',
+    method: 'get',
+    params: { userId: id },
   })
 }

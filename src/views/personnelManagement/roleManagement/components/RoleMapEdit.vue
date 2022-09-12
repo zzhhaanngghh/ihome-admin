@@ -10,13 +10,15 @@
         <el-input v-model="form.roleName" autocomplete="off"></el-input>
       </el-form-item> -->
       <el-form-item label="菜单" prop="menu">
-        <el-tree
-          ref="tree"
-          :data="data"
-          show-checkbox
-          node-key="id"
-          :default-checked-keys="defaultKeys"
-        ></el-tree>
+        <div class="menuBody">
+          <el-tree
+            ref="tree"
+            :data="data"
+            show-checkbox
+            node-key="id"
+            :default-checked-keys="defaultKeys"
+          ></el-tree>
+        </div>
       </el-form-item>
     </el-form>
     <div slot="footer" class="dialog-footer">
@@ -50,6 +52,11 @@
         dialogFormVisible: false,
       }
     },
+    watch: {
+      defaultKeys(val) {
+        this.$refs.tree.setCheckedKeys(val)
+      },
+    },
     created() {
       this.initTree()
     },
@@ -79,27 +86,24 @@
           this.$baseMessage(data.message, 'error')
         }
       },
-      showEdit(row) {
+      async showEdit(row) {
         if (row) {
           this.title = '映射菜单'
           this.form.adminRoleId = row.id
-          this.getSelectedMenu()
+          const { data } = await getMap(this.form.adminRoleId)
+          if (data.status === 0) {
+            this.defaultKeys = data.body
+            console.log(this.defaultKeys)
+          } else {
+            this.$baseMessage(data.message, 'error')
+          }
         }
         this.dialogFormVisible = true
       },
-      async getSelectedMenu() {
-        const { data } = await getMap(this.form.adminRoleId)
-        if (data.status === 0) {
-          this.$baseMessage(data.message, 'success')
-          this.defaultKeys = data.body
-        } else {
-          this.$baseMessage(data.message, 'error')
-        }
-      },
       close() {
-        this.$refs['form'].resetFields()
-        this.form = this.$options.data().form
+        // this.$refs['form'].resetFields()
         this.dialogFormVisible = false
+        this.defaultKeys = []
       },
       save() {
         this.$refs['form'].validate(async (valid) => {
@@ -126,8 +130,9 @@
 </script>
 
 <style lang="scss" scoped>
-  // .menuStyle {
-  //   border: 1px solid #dddee6;
-  //   height: 400px;
-  // }
+  .menuBody {
+    border: 1px solid #dddee6;
+    height: 400px;
+    overflow: scroll;
+  }
 </style>

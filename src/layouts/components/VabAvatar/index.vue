@@ -37,14 +37,14 @@
           case 'logout':
             this.logout()
             break
-          case 'personalCenter':
-            this.personalCenter()
-            break
+          // case 'personalCenter':
+          //   this.personalCenter()
+          //   break
         }
       },
-      personalCenter() {
-        this.$router.push('/personalCenter/personalCenter')
-      },
+      // personalCenter() {
+      //   this.$router.push('/personalCenter/personalCenter')
+      // },
       logout() {
         this.$baseConfirm(
           '您确定要退出' + this.$baseTitle + '吗?',

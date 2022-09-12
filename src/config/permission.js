@@ -6,6 +6,7 @@ import store from '@/store'
 import VabProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import getPageTitle from '@/utils/pageTitle'
+
 import {
   authentication,
   loginInterception,
@@ -45,7 +46,7 @@ router.beforeResolve(async (to, from, next) => {
             permissions = ['admin']
           } else {
             // permissions = await store.dispatch('user/getUserInfo')
-            // await store.dispatch('user/getUserInfo')
+            await store.dispatch('user/getUserInfo')
             await store.dispatch('user/setPermissions', ['admin'])
             permissions = ['admin']
           }
@@ -54,11 +55,12 @@ router.beforeResolve(async (to, from, next) => {
           if (authentication === 'intelligence') {
             accessRoutes = await store.dispatch('routes/setRoutes', permissions)
           } else if (authentication === 'all') {
-            accessRoutes = await store.dispatch('routes/setAllRoutes')
+            await store.dispatch('routes/setAllRoutes')
           }
           accessRoutes.forEach((item) => {
             router.addRoute(item)
           })
+          // router.addRoutes(accessRoutes)
           next({ ...to, replace: true })
         } catch {
           await store.dispatch('user/resetAccessToken')

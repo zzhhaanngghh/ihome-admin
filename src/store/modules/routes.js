@@ -5,6 +5,9 @@
 import { asyncRoutes, constantRoutes } from '@/router'
 import { getRouterList } from '@/api/router'
 import { convertRouter, filterAsyncRoutes } from '@/utils/handleRoutes'
+import { getAsyncRoutes } from '@/utils/asyncRouter'
+
+import store from '@/store'
 
 const state = () => ({
   routes: [],
@@ -20,6 +23,7 @@ const mutations = {
   },
   setAllRoutes(state, routes) {
     state.routes = constantRoutes.concat(routes)
+    console.log(state.routes)
   },
   setPartialRoutes(state, routes) {
     state.partialRoutes = constantRoutes.concat(routes)
@@ -36,11 +40,16 @@ const actions = {
     return finallyAsyncRoutes
   },
   async setAllRoutes({ commit }) {
-    // let { data } = await getRouterList()
-    let data = []
-    data.push({ path: '*', redirect: '/404', hidden: true })
-    let accessRoutes = convertRouter(data)
+    let userId = store.getters['user/userId']
+    let { data } = await getRouterList(userId)
+    let routerList = []
+    if (data.status == 0) {
+      routerList = data.body.list
+    }
+    routerList.push({ path: '*', redirect: '/404', hidden: true })
+    let accessRoutes = getAsyncRoutes(routerList)
     commit('setAllRoutes', accessRoutes)
+    // console.log('尝试')
     return accessRoutes
   },
   setPartialRoutes({ commit }, accessRoutes) {
