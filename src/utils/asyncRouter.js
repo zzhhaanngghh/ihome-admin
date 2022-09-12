@@ -5,7 +5,7 @@ import Layout from '@/layouts'
 export function getAsyncRoutes(routes) {
   const res = []
   // 定义路由中需要的自定名
-  const keys = ['path', 'name', 'children', 'redirect', 'meta', 'hidden']
+  const keys = ['path', 'name', 'children', 'meta', 'hidden']
   // 遍历路由数组去重组可用的路由
   routes.forEach((item) => {
     const newItem = {}
@@ -18,7 +18,16 @@ export function getAsyncRoutes(routes) {
         // newItem.component = (resolve) =>
         //   require([`@/views/${item.component}`], resolve)
         // // 此处用reqiure比较好，import引入变量会有各种莫名的错误
-        // // newItem.component = (() => import(`@/views/${item.component}`));
+        // newItem.component = () => import(`@/views/${item.component}`)
+        const index = item.component.indexOf('views')
+        const end = item.component.indexOf("')")
+        let path = item.component.slice(index + 6, end)
+        // const path =
+        //   index > 0
+        //     ? item.component.slice(index, end)
+        //     : `views/${item.component}`
+        console.log(path)
+        newItem.component = () => import(`@/views/${path}`)
       }
     }
     for (const key in item) {

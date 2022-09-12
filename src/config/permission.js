@@ -55,7 +55,7 @@ router.beforeResolve(async (to, from, next) => {
           if (authentication === 'intelligence') {
             accessRoutes = await store.dispatch('routes/setRoutes', permissions)
           } else if (authentication === 'all') {
-            await store.dispatch('routes/setAllRoutes')
+            accessRoutes = await store.dispatch('routes/setAllRoutes')
           }
           accessRoutes.forEach((item) => {
             router.addRoute(item)
