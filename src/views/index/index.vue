@@ -18,10 +18,10 @@
           <td>登录账号</td>
           <td>{{ user.phone }}</td>
         </tr>
-        <tr>
+        <!-- <tr>
           <td>登录权限</td>
-          <td>{{ user.roleId }}</td>
-        </tr>
+          <td>{{ user.roleIds.toString() }}</td>
+        </tr> -->
       </table>
     </el-card>
   </div>

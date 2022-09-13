@@ -87,6 +87,13 @@
           >
             删除
           </el-button>
+          <el-button
+            v-if="row.userId != 1"
+            type="text"
+            @click="handleSetProject(row)"
+          >
+            绑定项目
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -101,6 +108,7 @@
     ></el-pagination>
     <edit ref="edit" @fetch-data="fetchData"></edit>
     <set-role-edit ref="roleEdit" @fetch-data="fetchData"></set-role-edit>
+    <set-project ref="set" @fetch-data="fetchData"></set-project>
   </div>
 </template>
 
@@ -109,10 +117,10 @@
   import { getUserList, deleteUser } from '@/api/user'
   import Edit from './components/UserManagementEdit'
   import SetRoleEdit from './components/SetRoleEdit.vue'
-
+  import SetProject from './components/SetProject.vue'
   export default {
     name: 'UserManagement',
-    components: { Edit, SetRoleEdit },
+    components: { Edit, SetRoleEdit, SetProject },
     data() {
       return {
         roleList: '',
@@ -139,6 +147,13 @@
       this.fetchData()
     },
     methods: {
+      handleSetProject(row) {
+        if (row.roleId) {
+          this.$refs['set'].showEdit(row)
+        } else {
+          this.$refs['set'].showEdit()
+        }
+      },
       async showRole(row) {
         let userId = row.userId
         const { data } = await getUserAdminRole(userId)

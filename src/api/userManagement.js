@@ -31,3 +31,24 @@ export function doDelete(data) {
     data,
   })
 }
+export function bindRelation(data) {
+  return request({
+    url: '/adminBusinessEstateMap/bindRelation',
+    method: 'post',
+    data,
+  })
+}
+export function deleteRelation(data) {
+  return request({
+    url: '/adminBusinessEstateMap/deleteRelation',
+    method: 'post',
+    data,
+  })
+}
+export function getRelation(data) {
+  return request({
+    url: '/adminBusinessEstateMap/getRelation',
+    method: 'post',
+    data,
+  })
+}
