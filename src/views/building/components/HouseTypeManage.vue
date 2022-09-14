@@ -318,6 +318,7 @@
         console.log('准备关闭')
         // this.$refs['extraForm'].resetFields()
         this.dialogFormVisible = false
+        this.list = []
         this.extraForm = {
           estateId: '',
           imgs: [],

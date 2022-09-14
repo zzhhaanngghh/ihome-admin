@@ -13,7 +13,7 @@
           src="https://s1.328888.xyz/2022/04/17/iBRyQ.jpg"
           alt=""
         />
-        {{ title }}
+        爱芯房系统管理
       </span>
     </router-link>
   </div>

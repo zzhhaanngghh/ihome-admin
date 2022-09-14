@@ -92,7 +92,7 @@
           this.form.adminRoleId = row.id
           const { data } = await getMap(this.form.adminRoleId)
           if (data.status === 0) {
-            this.defaultKeys = data.body
+            this.defaultKeys = data.body.filter((x) => x > 9)
             console.log(this.defaultKeys)
           } else {
             this.$baseMessage(data.message, 'error')

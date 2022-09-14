@@ -172,6 +172,10 @@
         .vab-main {
           width: 88%;
           margin: auto;
+          .el-menu--horizontal > .el-menu-item.is-active {
+            background-color: #41b584 !important;
+            border-bottom: 3px solid #41b584 !important;
+          }
         }
 
         .fixed-header {
