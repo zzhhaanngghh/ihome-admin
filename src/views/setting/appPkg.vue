@@ -33,31 +33,15 @@
           </el-form-item>
         </el-col>
         <el-col :span="12" :offset="4">
-          <el-form-item label="apk:">
-            <el-popover
-              placement="right"
-              title="链接地址"
-              width="200"
-              trigger="click"
-              :content="downloadLinkAddress"
-            >
-              <el-button slot="reference" @click="showLinkTip('apk')">
-                获取最新链接
-              </el-button>
-            </el-popover>
+          <el-form-item label="apk地址:">
+            <el-tag>
+              http://aixinfang-app-1.oss-cn-beijing.aliyuncs.com/app_android.apk
+            </el-tag>
           </el-form-item>
-          <el-form-item label="wgt:">
-            <el-popover
-              placement="right"
-              title="链接地址"
-              width="200"
-              trigger="click"
-              :content="downloadLinkAddress"
-            >
-              <el-button slot="reference" @click="showLinkTip('wgt')">
-                获取最新链接
-              </el-button>
-            </el-popover>
+          <el-form-item label="wgt地址:">
+            <el-tag>
+              http://aixinfang-app-1.oss-cn-beijing.aliyuncs.com/app_android.wgt
+            </el-tag>
           </el-form-item>
         </el-col>
       </el-form>

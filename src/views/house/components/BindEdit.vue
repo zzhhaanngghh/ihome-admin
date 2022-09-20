@@ -139,7 +139,7 @@
     name: 'BindEdit',
     data() {
       return {
-        setStatus: {},
+        // setStatus: {},
         textarea: '通过审核',
         form: {
           realEstate: {
@@ -163,7 +163,8 @@
           this.title = '添加'
         } else {
           this.title = '审核表单'
-          this.setStatus = row
+          console.log(row)
+          // this.setStatus = _.cloneDeep(row)
           this.form = _.cloneDeep(row)
         }
         this.dialogFormVisible = true
@@ -174,26 +175,25 @@
         this.$emit('fetch-data')
       },
       async confirm(value) {
-        let _form = this.form.realEstateReview
+        let _form = _.cloneDeep(this.form.realEstateReview)
         _form.evaluate = this.textarea
         _form.userId = this.form.userInfo.userId
         _form.reviewStatus = value ? 3 : 2
         const time = new Date()
         _form.reviewTime = parseTime(time)
         const { data } = await reviewRealEstate(_form)
-        console.log(data)
         if (data.status === 0) {
-          this.dialogFormVisible = false
-          this.setStatus.realEstateReview.reviewStatus = 2
+          // this.setStatus.realEstateReview.reviewStatus = 2
           this.$emit('fetch-data')
+          this.dialogFormVisible = false
         } else {
-          this.setStatus.realEstateReview.reviewStatus = 3
-          if (value) {
-            this.$emit('fetch-data')
-            this.dialogFormVisible = false
-          } else {
-            this.$baseMessage(data.message, 'error')
-          }
+          // this.setStatus.realEstateReview.reviewStatus = 3
+          // if (value) {
+          //   this.$emit('fetch-data')
+          //   this.dialogFormVisible = false
+          // } else {
+          this.$baseMessage(data.message, 'error')
+          // }
         }
       },
     },

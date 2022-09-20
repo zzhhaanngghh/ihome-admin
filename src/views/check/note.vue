@@ -9,7 +9,7 @@
       >
         <el-form-item>
           <el-select
-            v-model="queryForm.type"
+            v-model="queryForm.queryBean.type"
             placeholder="类别筛选"
             @change="changeSelect"
           >
@@ -19,7 +19,7 @@
         </el-form-item>
         <el-form-item>
           <el-select
-            v-model.trim="queryForm.statusList"
+            v-model.trim="queryForm.queryBean.statusList"
             multiple
             collapse-tags
             :style="{ width: '100%' }"
@@ -55,14 +55,17 @@
       :height="height"
     >
       <el-table-column
-        v-if="queryForm.type == 1 || queryForm.type == '项目大事记'"
+        v-if="
+          queryForm.queryBean.type == 1 ||
+          queryForm.queryBean.type == '项目大事记'
+        "
         show-overflow-tooltip
         label="地产名称"
         prop="propertyName"
         width="120"
       ></el-table-column>
       <el-table-column
-        v-if="queryForm.type == 2"
+        v-if="queryForm.queryBean.type == 2"
         show-overflow-tooltip
         label="地产名称"
         prop="estateName"
@@ -75,7 +78,7 @@
         width="120"
       ></el-table-column>
       <el-table-column
-        v-if="queryForm.type == 2"
+        v-if="queryForm.queryBean.type == 2"
         show-overflow-tooltip
         label="目标位置"
         width="200"
@@ -157,21 +160,22 @@
         </template>
       </el-table-column>
     </el-table>
-    <!-- <el-pagination
+    <el-pagination
       :background="background"
-      :current-page="queryForm.pageNum"
+      :current-page="queryForm.queryBean.pageNum"
       :layout="layout"
-      :page-size="queryForm.pageSize"
+      :page-size="queryForm.queryBean.pageSize"
       :total="total"
       @current-change="handleCurrentChange"
       @size-change="handleSizeChange"
-    ></el-pagination> -->
+    ></el-pagination>
     <check-note ref="check" @fetch-data="fetchData"></check-note>
   </div>
 </template>
 <script>
-  import { getEventList, modSingleItem } from '@/api/houseNode'
+  import { getEventPageList, modSingleItem } from '@/api/houseNode'
   import _ from 'lodash'
+  import { data } from 'vue-echarts'
   import CheckNote from './components/CheckNote.vue'
   export default {
     name: 'Note',
@@ -203,14 +207,12 @@
         background: true,
         elementLoadingText: '正在加载...',
         queryForm: {
-          // pageNum: 1,
-          // pageSize: 10,
-          // queryBean: {
-          //   type: '房屋节点',
-          //
-          // },
-          type: '项目大事记',
-          statusList: [4, 1, 2, 3],
+          pageNum: 1,
+          pageSize: 10,
+          queryBean: {
+            type: '项目大事记',
+            statusList: [4, 1, 2, 3],
+          },
         },
       }
     },
@@ -263,30 +265,31 @@
         const { data } = await modSingleItem(temp)
         this.fetchData()
       },
-      // handleSizeChange(val) {
-      //   this.queryForm.pageSize = val
-      //   this.fetchData()
-      // },
-      // handleCurrentChange(val) {
-      //   this.queryForm.pageNum = val
-      //   this.fetchData()
-      // },
+      handleSizeChange(val) {
+        this.queryForm.pageSize = val
+        this.fetchData()
+      },
+      handleCurrentChange(val) {
+        this.queryForm.pageNum = val
+        this.fetchData()
+      },
       handleQuery() {
-        // this.queryForm.pageNum = 1
+        this.queryForm.pageNum = 1
         this.fetchData()
       },
       async fetchData() {
         let temp = _.cloneDeep(this.queryForm)
-        if (this.queryForm.type == '项目大事记') {
-          temp.type = 1
+        if (this.queryForm.queryBean.type == '项目大事记') {
+          temp.queryBean.type = 1
         } else {
-          temp.type = Number(this.queryForm.type)
+          temp.queryBean.type = Number(this.queryForm.queryBean.type)
         }
         this.listLoading = true
-        temp.rootPartId = '1'
-        const { data } = await getEventList(temp)
-        const { body } = data
-        this.list = body
+        temp.queryBean.rootPartId = '1'
+        const { data } = await getEventPageList(temp)
+        const { body: result } = data
+        this.list = result.data
+        this.total = result.totalSize
         this.$baseNotify('进度数据获取完毕！', '成功', 'success', 'top-right')
         setTimeout(() => {
           this.listLoading = false

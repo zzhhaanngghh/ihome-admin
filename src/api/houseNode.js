@@ -8,6 +8,14 @@ export function getEventList(data) {
     data,
   })
 }
+// 查询列表分页
+export function getEventPageList(data) {
+  return request({
+    url: '/estateChronicleEvent/getPageList',
+    method: 'post',
+    data,
+  })
+}
 // 修改单个信息
 export function modSingleItem(data) {
   return request({
