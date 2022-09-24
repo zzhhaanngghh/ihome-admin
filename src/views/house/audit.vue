@@ -16,6 +16,13 @@
           />
         </el-form-item>
         <el-form-item>
+          <el-input
+            v-model.trim="queryForm.queryBean.projectName"
+            placeholder="项目名称"
+            clearable
+          />
+        </el-form-item>
+        <el-form-item>
           <el-select
             v-model="queryForm.queryBean.reviewStatus"
             placeholder="审核状态"
