@@ -43,7 +43,7 @@
 <script>
   import vabQuill from '@/plugins/vabQuill'
   import _constant from '../../config/net.config'
-  import { modUserAgreement, addUserAgreement, setInfo } from '@/api/info'
+  import { modUserAgreement, getUserAgreement, setInfo } from '@/api/info'
   import { upload } from '@/api/upload'
 
   // 工具栏配置
@@ -74,7 +74,6 @@
       return {
         quillUpdateImg: false, // 根据图片上传状态来确定是否显示loading动画，刚开始是false,不显示
         serverUrl: _constant.baseURL + '/file/upload', // 这里写你要上传的图片服务器地址
-        showImg: false,
         options: {
           theme: 'snow',
           bounds: document.body,
@@ -125,18 +124,32 @@
     watch: {
       'form.module': {
         handler(newName, oldName) {
-          console.log(newName)
-          if (newName == '1') {
-            this.showImg = true
-          } else {
-            this.showImg = false
+          if (newName == '') {
+            return
           }
+          this.getContent(newName)
         },
         immediate: true,
         deep: true,
       },
     },
     methods: {
+      async getContent(id) {
+        let agreementId = ''
+        if (id == 2) {
+          agreementId =
+            'fecmzvefuiezpvhdfwsocbvpcdzroruxnbaynnczphyagouiayrwtbzhuhbuhuem'
+        } else {
+          agreementId =
+            'zknboyaitksthudndlvrxrsivbeddfkiggvftvhvizauasdzfbwxykgdldbbutaq'
+        }
+        const { data } = await getUserAgreement(agreementId)
+        if (data.status == 0) {
+          this.form.content = data.body.text ? data.body.text : ''
+        } else {
+          this.$baseMessage(data.message, 'error')
+        }
+      },
       // // 上传组件获得的图片地址反渲染近富文本中
       // handleSuccess(res) {
       //   // 获取富文本组件实例

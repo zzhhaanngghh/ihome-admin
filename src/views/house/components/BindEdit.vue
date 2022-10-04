@@ -182,9 +182,10 @@
         const time = new Date()
         _form.reviewTime = parseTime(time)
         const { data } = await reviewRealEstate(_form)
-        if (data.status === 0) {
+        if (data.status == 0) {
           // this.setStatus.realEstateReview.reviewStatus = 2
           this.$emit('fetch-data')
+          this.$baseMessage(data.message, 'success')
           this.dialogFormVisible = false
         } else {
           // this.setStatus.realEstateReview.reviewStatus = 3

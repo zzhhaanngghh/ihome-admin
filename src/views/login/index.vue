@@ -143,8 +143,8 @@
       document.body.style.overflow = 'auto'
     },
     mounted() {
-      // this.form.phone = '18094711926'
-      // this.form.password = '123456'
+      this.form.phone = '18094711926'
+      this.form.password = '123456'
     },
     methods: {
       handlePassword() {

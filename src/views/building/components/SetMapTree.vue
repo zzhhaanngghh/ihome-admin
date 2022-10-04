@@ -46,10 +46,14 @@
         bandedData: [],
       }
     },
+    watch: {
+      checkedData(val) {
+        this.setCheckedKeys(checkedData)
+      },
+    },
     created() {
       this.fetchTree()
     },
-
     methods: {
       async save() {
         this.item.partIdList = this.value
@@ -71,8 +75,8 @@
       setCheckedNodes() {
         this.$refs.tree.setCheckedNodes()
       },
-      setCheckedKeys() {
-        this.$refs.tree.setCheckedKeys([3])
+      setCheckedKeys(array) {
+        this.$refs.tree.setCheckedKeys(array)
       },
       resetChecked() {
         this.$refs.tree.setCheckedKeys([])
@@ -132,10 +136,6 @@
             temp.push(element)
           }
           this.checkedData = temp
-          // this.$nextTick(() => {
-          //   console.log('nextTick')
-          //   this.$refs['tree'].addToRight()
-          // })
         } else {
           this.$baseMessage(res.message, 'error')
         }

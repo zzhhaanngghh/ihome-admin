@@ -188,19 +188,19 @@
       handleEdit(row) {
         this.$refs['edit'].showEdit(row)
       },
-      handleDelete(row) {
-        if (row.userInfo.userId) {
-          this.$baseConfirm('你确定要删除当前项吗', null, async () => {
-            // const { msg } = await doDelete({ ids: row.id })
-            this.$baseMessage('尚未做删除功能！', 'warning')
-            // this.$baseMessage(msg, 'success')
-            this.fetchData()
-          })
-        } else {
-          this.$baseMessage('删除失败', 'error')
-          return false
-        }
-      },
+      // handleDelete(row) {
+      //   if (row.userInfo.userId) {
+      //     this.$baseConfirm('你确定要删除当前项吗', null, async () => {
+      //       // const { msg } = await doDelete({ ids: row.id })
+      //       this.$baseMessage('尚未做删除功能！', 'warning')
+      //       // this.$baseMessage(msg, 'success')
+      //       this.fetchData()
+      //     })
+      //   } else {
+      //     this.$baseMessage('删除失败', 'error')
+      //     return false
+      //   }
+      // },
       handleSizeChange(val) {
         this.queryForm.pageSize = val
         this.fetchData()

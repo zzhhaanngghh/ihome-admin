@@ -10,11 +10,11 @@
       >
         <img
           class="user-avatar"
-          src="https://s1.328888.xyz/2022/04/17/iBRyQ.jpg"
+          src="https://s1.328888.xyz/2022/10/04/PoJyo.jpg"
           alt=""
         />
-        爱芯房系统管理
       </span>
+      爱芯房系统管理
     </router-link>
   </div>
 </template>

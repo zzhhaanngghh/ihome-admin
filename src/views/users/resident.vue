@@ -1,7 +1,5 @@
 <template>
   <div class="list-container">
-    <el-divider>驻场人员管理</el-divider>
-
     <vab-query-form>
       <vab-query-form-left-panel :span="12">
         <el-button icon="el-icon-plus" type="primary" @click="handleEdit">

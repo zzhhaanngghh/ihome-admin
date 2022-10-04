@@ -1,6 +1,5 @@
 <template>
   <div class="roleManagement-container">
-    <el-divider content-position="left">角色管理</el-divider>
     <vab-query-form>
       <vab-query-form-left-panel :span="12">
         <el-button icon="el-icon-plus" type="primary" @click="handleEdit">

@@ -1,6 +1,5 @@
 <template>
   <div class="list-container">
-    <el-divider>展示所有已添加好的房屋信息，可操作查询</el-divider>
     <vab-query-form>
       <el-form
         ref="form"

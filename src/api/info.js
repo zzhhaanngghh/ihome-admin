@@ -36,3 +36,11 @@ export function modUserAgreement(data) {
     data,
   })
 }
+// 新建协议
+export function getUserAgreement(id) {
+  return request({
+    url: '/user/userAgreement',
+    method: 'get',
+    params: { agreeId: id },
+  })
+}
