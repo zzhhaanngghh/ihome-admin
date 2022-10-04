@@ -49,7 +49,7 @@
         show-overflow-tooltip
         label="开盘时间"
         prop="base.openingQuotation"
-        width="110px"
+        width="200px"
       ></el-table-column>
       <el-table-column
         show-overflow-tooltip

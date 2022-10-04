@@ -136,11 +136,7 @@
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="审核" width="200">
         <template #default="{ row }">
-          <el-button
-            type="primary"
-            icon="el-icon-circle-check"
-            @click="handleEdit(row)"
-          ></el-button>
+          <el-button type="primary" @click="handleEdit(row)">详情</el-button>
           <!-- <el-button
             v-if="row.eventStatus == 2"
             type="primary"

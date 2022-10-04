@@ -154,11 +154,7 @@ qualityId (string, optional): 质量问题id -->
       ></el-table-column>
       <el-table-column show-overflow-tooltip label="审核" width="200">
         <template #default="{ row }">
-          <el-button
-            type="primary"
-            icon="el-icon-circle-check"
-            @click="handleEdit(row)"
-          ></el-button>
+          <el-button type="primary" @click="handleEdit(row)">详情</el-button>
           <!-- <el-button
             v-if="row.issuesStatus == 2 || row.issuesStatus == 11"
             type="primary"
@@ -239,7 +235,7 @@ qualityId (string, optional): 质量问题id -->
           pageSize: 10,
           queryBean: {
             issuesType: '质量问题',
-            statusList: [4, 2, 3],
+            statusList: [4, 2, 3, 11],
           },
         },
       }

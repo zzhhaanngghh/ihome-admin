@@ -9,14 +9,17 @@
     >
       <el-card class="card-form" shadow="hover">
         <el-divider>基本信息</el-divider>
-        <el-col :span="6">
+        <el-col :span="7">
           <el-form-item label="开盘时间" prop="openingQuotation">
             <el-date-picker
               v-model.trim="formatFormData.base.openingQuotation"
-              format="yyyy-MM-dd"
-              value-format="yyyy-MM-dd"
+              format="yyyy-MM-dd hh:mm:ss"
+              value-format="yyyy-MM-dd hh:mm:ss"
               :style="{ width: '100%' }"
               placeholder="请选择开盘时间"
+              type="datetime"
+              align="right"
+              :picker-options="pickerOptions"
               clearable
             ></el-date-picker>
           </el-form-item>
@@ -31,7 +34,7 @@
             ></el-input>
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="11">
           <el-form-item label="项目状态" prop="estateStatus">
             <el-radio-group
               v-model.trim="formatFormData.estateStatus"
@@ -278,6 +281,32 @@
     components: { DevelopDialog },
     data() {
       return {
+        pickerOptions: {
+          shortcuts: [
+            {
+              text: '今天',
+              onClick(picker) {
+                picker.$emit('pick', new Date())
+              },
+            },
+            {
+              text: '昨天',
+              onClick(picker) {
+                const date = new Date()
+                date.setTime(date.getTime() - 3600 * 1000 * 24)
+                picker.$emit('pick', date)
+              },
+            },
+            {
+              text: '一周前',
+              onClick(picker) {
+                const date = new Date()
+                date.setTime(date.getTime() - 3600 * 1000 * 24 * 7)
+                picker.$emit('pick', date)
+              },
+            },
+          ],
+        },
         formatFormData: {
           base: {
             openingQuotation: '',

@@ -148,8 +148,15 @@
       </el-descriptions-item>
       <el-descriptions-item>
         <template slot="label">
+          <i class="el-icon-chat-line-square"></i>
+          反馈描述
+        </template>
+        <el-tag size="small">{{ form.feedBack }}</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item>
+        <template slot="label">
           <i class="el-icon-picture-outline"></i>
-          现场情况复查
+          现场情况反馈
         </template>
         <div v-if="form.issueImages2 != null">
           <el-row :gutter="20">
