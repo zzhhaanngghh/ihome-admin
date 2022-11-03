@@ -152,7 +152,7 @@
         console.log(formData)
         const { data } = await upload(formData)
         if (data.status == 0) {
-          // let base = 'https://app.aixinfang.vip'
+          // let base = 'https://47.103.39.18'
           let base = _net.baseURL
           const element = base + '/file/download?fileId=' + data.body.fileId
           this.pixList1.push({ url: element, id: data.body.fileId })
@@ -168,7 +168,7 @@
         console.log(formData)
         const { data } = await upload(formData)
         if (data.status == 0) {
-          // let base = 'https://app.aixinfang.vip'
+          // let base = 'https://47.103.39.18'
           let base = _net.baseURL
           const element = base + '/file/download?fileId=' + data.body.fileId
           this.pixList2.push({ url: element, id: data.body.fileId })
@@ -184,7 +184,7 @@
         console.log(formData)
         const { data } = await upload(formData)
         if (data.status == 0) {
-          // let base = 'https://app.aixinfang.vip'
+          // let base = 'https://47.103.39.18'
           let base = _net.baseURL
           const element = base + '/file/download?fileId=' + data.body.fileId
           this.pixList3.push({ url: element, id: data.body.fileId })

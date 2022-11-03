@@ -8,11 +8,7 @@
         :class="{ 'hidden-xs-only': layout === 'horizontal' }"
         :title="title"
       >
-        <img
-          class="user-avatar"
-          src="https://s1.328888.xyz/2022/10/04/PoJyo.jpg"
-          alt=""
-        />
+        <img class="user-avatar" src="../../../assets/logo.jpg" alt="" />
       </span>
       爱芯房系统管理
     </router-link>

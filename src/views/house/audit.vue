@@ -123,7 +123,7 @@
         </template>
       </el-table-column>
     </el-table>
-    <bind-edit ref="edit"></bind-edit>
+    <bind-edit ref="edit" @fetch-data="fetchData"></bind-edit>
     <el-pagination
       :background="background"
       :current-page="queryForm.pageNum"

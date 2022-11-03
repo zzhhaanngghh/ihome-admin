@@ -47,7 +47,7 @@ module.exports = {
   devServer: {
     proxy: {
       '/': {
-        target: 'https://app.aixinfang.vip',
+        target: 'https://47.103.39.18',
         ws: true,
         changeOrigin: true,
       },

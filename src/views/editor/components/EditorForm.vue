@@ -157,7 +157,7 @@
         formData.append('file', param.file)
         this.quillUpdateImg = true
         const { data } = await upload(formData)
-        // let base = 'https://app.aixinfang.vip'
+        // let base = 'https://47.103.39.18'
         // let base = 'https://note.zjut.club'
         let base = _net.baseURL
         let _imageUrl = base + '/file/download?fileId=' + data.body.fileId

@@ -199,7 +199,7 @@
         console.log(formData)
         this.quillUpdateImg = true
         const { data } = await upload(formData)
-        // let base = 'https://app.aixinfang.vip'
+        // let base = 'https://47.103.39.18'
         let base = _constant.baseURL
         let imageUrl = base + '/file/download?fileId=' + data.body.fileId
 

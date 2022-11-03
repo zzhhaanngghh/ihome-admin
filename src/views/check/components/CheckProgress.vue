@@ -155,7 +155,7 @@
     computed: {
       transfer(id) {
         return function (id) {
-          // let base = 'https://app.aixinfang.vip'
+          // let base = 'https://47.103.39.18'
           let base = _net.baseURL
           return base + '/file/download?fileId=' + id
         }
